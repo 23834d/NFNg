@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Canvas Stopwatch | NFNG PowerTool</title>
+    <meta name="description" content="Beautiful stopwatch with lap time tracking and smooth canvas animation. Precise time measurement for all your timing needs.">
+    <meta name="keywords" content="stopwatch, timer, lap timer, time measurement, canvas animation">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0ea5a4;
+            --primary-light: #6ee7e7;
+            --secondary: #0c8f8b;
+            --accent: #ff6a3d;
+            --dark: #0f172a;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --gray-light: #e2e8f0;
+            --success: #10b981;
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --card-shadow: 0 10px 25px rgba(2, 6, 23, 0.1);
+            --glass-bg: rgba(255, 255, 255, 0.25);
+            --glass-border: rgba(255, 255, 255, 0.18);
+            --transition: all 0.3s ease;
+        }
+
+        .dark-mode {
+            --primary: #6ee7e7;
+            --primary-light: #0ea5a4;
+            --secondary: #0c8f8b;
+            --accent: #ff6a3d;
+            --dark: #f8fafc;
+            --light: #0f172a;
+            --gray: #94a3b8;
+            --gray-light: #1e293b;
+            --card-bg: rgba(15, 23, 42, 0.95);
+            --card-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            --glass-bg: rgba(15, 23, 42, 0.5);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            color: var(--dark);
+            line-height: 1.6;
+            transition: var(--transition);
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .dark-mode body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        }
+
+        /* Header & Navigation */
+        header {
+            position: sticky;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--glass-border);
+            transition: var(--transition);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 800;
+            font-size: 1.8rem;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 12px rgba(14, 165, 164, 0.3);
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.2;
+        }
+
+        .logo-main {
+            font-size: 1.8rem;
+        }
+
+        .logo-sub {
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--gray);
+            letter-spacing: 2px;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            font-size: 1.3rem;
+            color: var(--dark);
+            cursor: pointer;
+            transition: var(--transition);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--card-bg);
+            box-shadow: var(--card-shadow);
+        }
+
+        .theme-toggle:hover {
+            color: var(--primary);
+            transform: rotate(15deg);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--dark);
+            cursor: pointer;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--card-bg);
+            box-shadow: var(--card-shadow);
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .tool-container {
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            background: var(--card-bg);
+            color: var(--primary);
+            border-radius: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            margin-bottom: 30px;
+            transition: var(--transition);
+            box-shadow: var(--card-shadow);
+            backdrop-filter: blur(10px);
+        }
+
+        .back-button:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .tool-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tool-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--primary-light));
+        }
+
+        .tool-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .tool-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            color: white;
+            font-size: 1.8rem;
+            box-shadow: 0 8px 20px rgba(14, 165, 164, 0.3);
+        }
+
+        .tool-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .tool-description {
+            color: var(--gray);
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+            text-align: center;
+        }
+
+        .canvas-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        #stopwatch-canvas {
+            background: var(--light);
+            border-radius: 50%;
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+        }
+
+        .time-display {
+            text-align: center;
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin: 25px 0;
+            font-variant-numeric: tabular-nums;
+            font-family: 'Poppins', monospace;
+            text-shadow: 0 2px 10px rgba(14, 165, 164, 0.2);
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .button {
+            padding: 15px 25px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            min-width: 120px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .button.primary {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 8px 20px rgba(14, 165, 164, 0.3);
+        }
+
+        .button.primary:hover:not(:disabled) {
+            background: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(14, 165, 164, 0.4);
+        }
+
+        .button.secondary {
+            background: var(--card-bg);
+            color: var(--primary);
+            border: 1px solid var(--gray-light);
+            box-shadow: var(--card-shadow);
+        }
+
+        .button.secondary:hover:not(:disabled) {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+            border-color: var(--primary);
+        }
+
+        .button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        .lap-times {
+            margin-top: 30px;
+            max-height: 250px;
+            overflow-y: auto;
+            border: 1px solid var(--gray-light);
+            border-radius: 16px;
+            padding: 20px;
+            background: var(--light);
+            box-shadow: var(--card-shadow);
+        }
+
+        .lap-header {
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--dark);
+            display: flex;
+            justify-content: space-between;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--primary-light);
+        }
+
+        .lap-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--gray-light);
+            transition: var(--transition);
+        }
+
+        .lap-item:hover {
+            background: var(--card-bg);
+            border-radius: 8px;
+            padding-left: 10px;
+            padding-right: 10px;
+        }
+
+        .lap-item:last-child {
+            border-bottom: none;
+        }
+
+        .lap-number {
+            color: var(--gray);
+            font-weight: 600;
+        }
+
+        .lap-time {
+            font-weight: 700;
+            color: var(--primary);
+            font-family: 'Poppins', monospace;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            margin-top: auto;
+        }
+
+        .dark-mode footer {
+            background: #0a0a1a;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-bottom {
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: flex;
+            }
+            
+            .tool-card {
+                padding: 30px;
+            }
+            
+            .tool-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .tool-icon {
+                margin-right: 0;
+                margin-bottom: 15px;
+            }
+            
+            .tool-title {
+                font-size: 1.7rem;
+            }
+            
+            .time-display {
+                font-size: 2.8rem;
+            }
+            
+            .button-group {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .button {
+                width: 100%;
+                max-width: 250px;
+            }
+            
+            #stopwatch-canvas {
+                width: 280px !important;
+                height: 280px !important;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .tool-card {
+                padding: 25px;
+            }
+            
+            .tool-title {
+                font-size: 1.5rem;
+            }
+            
+            .time-display {
+                font-size: 2.2rem;
+            }
+            
+            .main-content {
+                padding: 20px 15px;
+            }
+            
+            #stopwatch-canvas {
+                width: 250px !important;
+                height: 250px !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-bolt"></i>
+                </div>
+                <div class="logo-text">
+                    <span class="logo-main">NFNG PowerTool</span>
+                    <span class="logo-sub">NEW FOR NEW GEN</span>
+                </div>
+            </a>
+            
+            <div class="nav-actions">
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-sun"></i>
+                </button>
+                
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="tool-container">
+            <a href="index.html" class="back-button">
+                <i class="fas fa-arrow-left"></i> Back to All Tools
+            </a>
+            
+            <div class="tool-card">
+                <div class="tool-header">
+                    <div class="tool-icon">
+                        <i class="fas fa-stopwatch"></i>
+                    </div>
+                    <h1 class="tool-title">Canvas Stopwatch</h1>
+                </div>
+                
+                <p class="tool-description">A beautiful stopwatch with lap time tracking. Features a smooth canvas animation and precise time measurement for all your timing needs.</p>
+                
+                <div class="canvas-container">
+                    <canvas id="stopwatch-canvas" width="300" height="300"></canvas>
+                </div>
+                
+                <div class="time-display" id="time-display">00:00.00</div>
+                
+                <div class="button-group">
+                    <button class="button primary" id="start-button">
+                        <i class="fas fa-play"></i> Start
+                    </button>
+                    <button class="button secondary" id="pause-button" disabled>
+                        <i class="fas fa-pause"></i> Pause
+                    </button>
+                    <button class="button secondary" id="lap-button" disabled>
+                        <i class="fas fa-flag"></i> Lap
+                    </button>
+                    <button class="button secondary" id="reset-button">
+                        <i class="fas fa-stop"></i> Reset
+                    </button>
+                </div>
+                
+                <div class="lap-times" id="lap-times">
+                    <div class="lap-header">
+                        <span>Lap</span>
+                        <span>Time</span>
+                    </div>
+                    <div id="lap-list"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-bottom">
+                <p>&copy; 2023 NFNG PowerTool. All rights reserved. | New For New Generation</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const canvas = document.getElementById('stopwatch-canvas');
+            const ctx = canvas.getContext('2d');
+            const timeDisplay = document.getElementById('time-display');
+            const startButton = document.getElementById('start-button');
+            const pauseButton = document.getElementById('pause-button');
+            const lapButton = document.getElementById('lap-button');
+            const resetButton = document.getElementById('reset-button');
+            const lapList = document.getElementById('lap-list');
+            
+            // Theme Toggle
+            const themeToggle = document.getElementById('themeToggle');
+            const themeIcon = themeToggle.querySelector('i');
+            
+            // Set light mode as default
+            document.body.classList.remove('dark-mode');
+            themeIcon.classList.remove('fa-moon');
+            themeIcon.classList.add('fa-sun');
+            localStorage.setItem('theme', 'light');
+            
+            themeToggle.addEventListener('click', () => {
+                document.body.classList.toggle('dark-mode');
+                
+                if (document.body.classList.contains('dark-mode')) {
+                    themeIcon.classList.remove('fa-sun');
+                    themeIcon.classList.add('fa-moon');
+                    localStorage.setItem('theme', 'dark');
+                } else {
+                    themeIcon.classList.remove('fa-moon');
+                    themeIcon.classList.add('fa-sun');
+                    localStorage.setItem('theme', 'light');
+                }
+                
+                // Redraw canvas with new theme
+                drawStopwatch();
+            });
+            
+            let startTime = 0;
+            let elapsedTime = 0;
+            let timerInterval = null;
+            let isRunning = false;
+            let lapCount = 1;
+            
+            // Set canvas size for high DPI displays
+            function setupCanvas() {
+                const dpr = window.devicePixelRatio || 1;
+                const rect = canvas.getBoundingClientRect();
+                
+                canvas.width = rect.width * dpr;
+                canvas.height = rect.height * dpr;
+                ctx.scale(dpr, dpr);
+                
+                drawStopwatch();
+            }
+            
+            // Draw the stopwatch face
+            function drawStopwatch() {
+                const width = canvas.width / (window.devicePixelRatio || 1);
+                const height = canvas.height / (window.devicePixelRatio || 1);
+                const centerX = width / 2;
+                const centerY = height / 2;
+                const radius = Math.min(centerX, centerY) - 10;
+                
+                // Clear canvas
+                ctx.clearRect(0, 0, width, height);
+                
+                // Draw outer circle
+                ctx.beginPath();
+                ctx.arc(centerX, centerY, radius, 0, 2 * Math.PI);
+                ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--light').trim();
+                ctx.fill();
+                ctx.lineWidth = 4;
+                ctx.strokeStyle = getComputedStyle(document.documentElement).getPropertyValue('--gray-light').trim();
+                ctx.stroke();
+                
+                // Draw center circle
+                ctx.beginPath();
+                ctx.arc(centerX, centerY, 8, 0, 2 * Math.PI);
+                ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--primary').trim();
+                ctx.fill();
+                
+                // Draw markers
+                for (let i = 0; i < 60; i++) {
+                    const angle = (i * 6) * Math.PI / 180;
+                    const markerLength = i % 5 === 0 ? 15 : 5;
+                    const markerWidth = i % 5 === 0 ? 3 : 1;
+                    const start = radius - markerLength;
+                    
+                    ctx.beginPath();
+                    ctx.lineWidth = markerWidth;
+                    ctx.strokeStyle = i % 5 === 0 ? 
+                        getComputedStyle(document.documentElement).getPropertyValue('--dark').trim() : 
+                        getComputedStyle(document.documentElement).getPropertyValue('--gray').trim();
+                    ctx.moveTo(centerX + start * Math.sin(angle), centerY - start * Math.cos(angle));
+                    ctx.lineTo(centerX + (radius - 2) * Math.sin(angle), centerY - (radius - 2) * Math.cos(angle));
+                    ctx.stroke();
+                }
+                
+                // Draw hand based on current time
+                if (isRunning) {
+                    const seconds = (elapsedTime / 1000) % 60;
+                    const angle = (seconds * 6) * Math.PI / 180;
+                    
+                    ctx.beginPath();
+                    ctx.lineWidth = 4;
+                    ctx.strokeStyle = getComputedStyle(document.documentElement).getPropertyValue('--primary').trim();
+                    ctx.moveTo(centerX, centerY);
+                    ctx.lineTo(centerX + (radius - 20) * Math.sin(angle), centerY - (radius - 20) * Math.cos(angle));
+                    ctx.stroke();
+                }
+            }
+            
+            // Format time for display
+            function formatTime(ms) {
+                const totalSeconds = Math.floor(ms / 1000);
+                const hours = Math.floor(totalSeconds / 3600);
+                const minutes = Math.floor((totalSeconds % 3600) / 60);
+                const seconds = totalSeconds % 60;
+                const milliseconds = Math.floor((ms % 1000) / 10);
+                
+                if (hours > 0) {
+                    return `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                } else {
+                    return `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}.${milliseconds.toString().padStart(2, '0')}`;
+                }
+            }
+            
+            // Update the time display
+            function updateTime() {
+                const currentTime = Date.now();
+                elapsedTime = currentTime - startTime;
+                timeDisplay.textContent = formatTime(elapsedTime);
+                drawStopwatch();
+            }
+            
+            // Start the stopwatch
+            function startStopwatch() {
+                if (!isRunning) {
+                    startTime = Date.now() - elapsedTime;
+                    timerInterval = setInterval(updateTime, 10);
+                    isRunning = true;
+                    
+                    startButton.disabled = true;
+                    pauseButton.disabled = false;
+                    lapButton.disabled = false;
+                    resetButton.disabled = false;
+                }
+            }
+            
+            // Pause the stopwatch
+            function pauseStopwatch() {
+                if (isRunning) {
+                    clearInterval(timerInterval);
+                    isRunning = false;
+                    
+                    startButton.disabled = false;
+                    pauseButton.disabled = true;
+                }
+            }
+            
+            // Reset the stopwatch
+            function resetStopwatch() {
+                clearInterval(timerInterval);
+                elapsedTime = 0;
+                isRunning = false;
+                lapCount = 1;
+                
+                timeDisplay.textContent = formatTime(0);
+                lapList.innerHTML = '';
+                drawStopwatch();
+                
+                startButton.disabled = false;
+                pauseButton.disabled = true;
+                lapButton.disabled = true;
+            }
+            
+            // Record a lap time
+            function recordLap() {
+                if (isRunning) {
+                    const lapItem = document.createElement('div');
+                    lapItem.className = 'lap-item';
+                    lapItem.innerHTML = `
+                        <span class="lap-number">Lap ${lapCount}</span>
+                        <span class="lap-time">${formatTime(elapsedTime)}</span>
+                    `;
+                    
+                    lapList.prepend(lapItem);
+                    lapCount++;
+                }
+            }
+            
+            // Event listeners
+            startButton.addEventListener('click', startStopwatch);
+            pauseButton.addEventListener('click', pauseStopwatch);
+            resetButton.addEventListener('click', resetStopwatch);
+            lapButton.addEventListener('click', recordLap);
+            
+            // Initialize
+            setupCanvas();
+            window.addEventListener('resize', setupCanvas);
+        });
+    </script>
+</body>
+</html>

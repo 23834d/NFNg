@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free AI Tools | NFNG PowerTool</title>
+    <meta name="description" content="Discover the latest and most useful AI websites and tools for 2025. All tools are carefully curated and available for free or with generous free tiers.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0ea5a4;
+            --primary-light: #6ee7e7;
+            --secondary: #0c8f8b;
+            --accent: #ff6a3d;
+            --dark: #0f172a;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --gray-light: #e2e8f0;
+            --success: #10b981;
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --card-shadow: 0 10px 25px rgba(2, 6, 23, 0.1);
+            --glass-bg: rgba(255, 255, 255, 0.25);
+            --glass-border: rgba(255, 255, 255, 0.18);
+            --transition: all 0.3s ease;
+        }
+
+        .dark-mode {
+            --primary: #6ee7e7;
+            --primary-light: #0ea5a4;
+            --secondary: #0c8f8b;
+            --accent: #ff6a3d;
+            --dark: #f8fafc;
+            --light: #0f172a;
+            --gray: #94a3b8;
+            --gray-light: #1e293b;
+            --card-bg: rgba(15, 23, 42, 0.95);
+            --card-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            --glass-bg: rgba(15, 23, 42, 0.5);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            color: var(--dark);
+            line-height: 1.6;
+            transition: var(--transition);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        .dark-mode body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        }
+
+        /* Preloader */
+        #preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--light);
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.5s ease;
+        }
+
+        .loader {
+            width: 50px;
+            height: 50px;
+            border: 5px solid var(--gray-light);
+            border-top: 5px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Header & Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--glass-border);
+            transition: var(--transition);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.3rem;
+            box-shadow: 0 4px 12px rgba(14, 165, 164, 0.3);
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.2;
+        }
+
+        .logo-main {
+            font-size: 1.5rem;
+        }
+
+        .logo-sub {
+            font-size: 0.6rem;
+            font-weight: 600;
+            color: var(--gray);
+            letter-spacing: 1.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            position: relative;
+            padding: 8px 0;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--primary);
+            transition: var(--transition);
+            border-radius: 3px;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            color: var(--dark);
+            cursor: pointer;
+            transition: var(--transition);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--card-bg);
+            box-shadow: var(--card-shadow);
+        }
+
+        .theme-toggle:hover {
+            color: var(--primary);
+            transform: rotate(15deg);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.3rem;
+            color: var(--dark);
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--card-bg);
+            box-shadow: var(--card-shadow);
+        }
+
+        /* Main Content */
+        .main-container {
+            max-width: 1200px;
+            margin: 100px auto 60px;
+            padding: 0 20px;
+        }
+
+        .tool-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 20px;
+            background: var(--card-bg);
+            color: var(--primary);
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            margin-right: 20px;
+            transition: var(--transition);
+            box-shadow: var(--card-shadow);
+            backdrop-filter: blur(10px);
+        }
+
+        .back-button:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .tool-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            color: white;
+            font-size: 1.8rem;
+            box-shadow: 0 8px 20px rgba(14, 165, 164, 0.3);
+        }
+
+        .tool-title {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--dark);
+            margin-bottom: 8px;
+        }
+
+        .tool-description {
+            color: var(--gray);
+            font-size: 1.1rem;
+            max-width: 600px;
+        }
+
+        /* Tool Card */
+        .tool-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tool-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--primary-light));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.5s ease;
+        }
+
+        .tool-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        /* Search Container */
+        .search-container {
+            margin: 25px 0;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 15px 20px 15px 50px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            background: var(--card-bg);
+            color: var(--dark);
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .search-input:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px var(--primary-light);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray);
+            font-size: 1.2rem;
+        }
+
+        /* Category Filters */
+        .category-filters {
+            display: flex;
+            gap: 10px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .category-filter {
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            background: var(--card-bg);
+            color: var(--dark);
+            box-shadow: var(--card-shadow);
+        }
+
+        .category-filter.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Tools Grid */
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+
+        .ai-tool-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ai-tool-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(31, 38, 135, 0.2);
+        }
+
+        .ai-tool-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--primary-light));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.5s ease;
+        }
+
+        .ai-tool-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .tool-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .tool-icon-small {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            color: white;
+            font-size: 1.2rem;
+            font-weight: bold;
+            box-shadow: 0 4px 12px rgba(14, 165, 164, 0.3);
+        }
+
+        .tool-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .tool-category {
+            font-size: 0.8rem;
+            color: var(--gray);
+            background: var(--light);
+            padding: 4px 10px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-top: 5px;
+        }
+
+        .tool-description-small {
+            color: var(--gray);
+            margin-bottom: 15px;
+            flex-grow: 1;
+            line-height: 1.5;
+        }
+
+        .tool-features {
+            margin: 15px 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tool-feature {
+            background: var(--light);
+            color: var(--gray);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .tool-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 20px;
+            background: var(--primary);
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: var(--transition);
+            text-align: center;
+            justify-content: center;
+            margin-top: 10px;
+        }
+
+        .tool-link:hover {
+            background: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(14, 165, 164, 0.4);
+        }
+
+        .status-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 700;
+        }
+
+        .status-free {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .status-freemium {
+            background: #fffbeb;
+            color: #ca8a04;
+        }
+
+        .status-paid {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+
+        .status-waitlist {
+            background: #e0e7ff;
+            color: #4338ca;
+        }
+
+        .powered-by {
+            font-size: 0.75rem;
+            color: var(--gray);
+            text-align: right;
+            margin-top: 10px;
+        }
+
+        .update-note {
+            text-align: center;
+            margin: 30px 0;
+            padding: 20px;
+            background: var(--card-bg);
+            border-radius: 15px;
+            color: var(--gray);
+            box-shadow: var(--card-shadow);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .dark-mode footer {
+            background: #0a0a1a;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .nav-links {
+                gap: 20px;
+            }
+            
+            .tools-grid {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: flex;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: var(--card-bg);
+                backdrop-filter: blur(15px);
+                flex-direction: column;
+                padding: 20px;
+                gap: 15px;
+                transform: translateY(-100%);
+                opacity: 0;
+                transition: var(--transition);
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+                border-top: 1px solid var(--glass-border);
+                z-index: 999;
+            }
+            
+            .nav-links.active {
+                display: flex;
+                transform: translateY(0);
+                opacity: 1;
+            }
+            
+            .tool-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .tool-icon {
+                margin-bottom: 15px;
+            }
+            
+            .tools-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .category-filters {
+                overflow-x: auto;
+                padding-bottom: 10px;
+                justify-content: flex-start;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .main-container {
+                margin: 80px auto 40px;
+            }
+            
+            .tool-card {
+                padding: 20px;
+            }
+            
+            .ai-tool-card {
+                padding: 20px;
+            }
+            
+            .nav-container {
+                padding: 0 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Preloader -->
+    <div id="preloader">
+        <div class="loader"></div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-bolt"></i>
+                </div>
+                <div class="logo-text">
+                    <span class="logo-main">NFNG PowerTool</span>
+                    <span class="logo-sub">NEW FOR NEW GEN</span>
+                </div>
+            </a>
+            
+            <nav class="nav-links">
+                <a href="index.html"><i class="fas fa-home"></i> Home</a>
+                <a href="index.html#tools"><i class="fas fa-tools"></i> Tools</a>
+                <a href="index.html#new-features"><i class="fas fa-star"></i> Features</a>
+                <a href="blog.html"><i class="fas fa-blog"></i> Blog</a>
+                <a href="index.html#about"><i class="fas fa-info-circle"></i> About</a>
+            </nav>
+            
+            <div class="nav-actions">
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-sun"></i>
+                </button>
+                
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="main-container">
+        <div class="tool-header">
+            <a href="index.html" class="back-button">
+                <i class="fas fa-arrow-left"></i> Back to Home
+            </a>
+            
+            <div class="tool-icon">
+                <i class="fas fa-robot"></i>
+            </div>
+            <div>
+                <h1 class="tool-title">Free AI Tools</h1>
+                <p class="tool-description">Discover the latest and most useful AI websites and tools for 2025. All tools are carefully curated and available for free or with generous free tiers.</p>
+            </div>
+        </div>
+        
+        <div class="tool-card">
+            <div class="search-container">
+                <span class="search-icon"><i class="fas fa-search"></i></span>
+                <input type="text" id="searchInput" class="search-input" placeholder="Search AI tools by name, category, or description...">
+            </div>
+            
+            <div class="category-filters" id="categoryFilters">
+                <button class="category-filter active" data-category="all">All Tools</button>
+                <button class="category-filter" data-category="video">Video Generation</button>
+                <button class="category-filter" data-category="audio">Audio & Voice</button>
+                <button class="category-filter" data-category="writing">Writing & Content</button>
+                <button class="category-filter" data-category="design">Design & Art</button>
+                <button class="category-filter" data-category="chatbot">Chatbots & Assistants</button>
+                <button class="category-filter" data-category="development">Development</button>
+            </div>
+            
+            <div class="tools-grid" id="toolsGrid">
+                <!-- AI Tools will be dynamically inserted here -->
+            </div>
+            
+            <div class="update-note">
+                <i class="fas fa-bolt"></i> We keep updating this list with new AI tools! Check back regularly for the latest additions.
+            </div>
+            
+            <div style="text-align: center; margin-top: 30px;">
+                <a href="index.html" class="back-button">
+                    <i class="fas fa-arrow-left"></i> Back to Main Page
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-bottom">
+            <p>&copy; 2023 NFNG PowerTool. All rights reserved. | New For New Generation</p>
+        </div>
+    </footer>
+
+    <script>
+        // Preloader
+        window.addEventListener('load', function() {
+            const preloader = document.getElementById('preloader');
+            preloader.style.opacity = '0';
+            setTimeout(() => {
+                preloader.style.display = 'none';
+            }, 500);
+        });
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.querySelector('.nav-links');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.nav-links') && !e.target.closest('.mobile-menu-btn')) {
+                navLinks.classList.remove('active');
+            }
+        });
+
+        // Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = themeToggle.querySelector('i');
+        
+        // Set light mode as default
+        document.body.classList.remove('dark-mode');
+        themeIcon.classList.remove('fa-moon');
+        themeIcon.classList.add('fa-sun');
+        localStorage.setItem('theme', 'light');
+        
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            
+            if (document.body.classList.contains('dark-mode')) {
+                themeIcon.classList.remove('fa-sun');
+                themeIcon.classList.add('fa-moon');
+                localStorage.setItem('theme', 'dark');
+            } else {
+                themeIcon.classList.remove('fa-moon');
+                themeIcon.classList.add('fa-sun');
+                localStorage.setItem('theme', 'light');
+            }
+        });
+
+        // AI Tools data with verified working links
+        const aiTools = [
+            // Newly added tools based on user request
+            {
+                name: "DeepSeek",
+                url: "https://www.deepseek.com/en",
+                description: "Advanced AI assistant with powerful reasoning, coding, and tool usage capabilities. Free access to DeepSeek-V3.1 with smart tools and sharp reasoning.",
+                category: "chatbot",
+                features: ["Code Assistance", "Reasoning", "Multi-platform"],
+                status: "free"
+            },
+            {
+                name: "Hugging Face",
+                url: "https://huggingface.co/",
+                description: "Platform with thousands of AI models, datasets, and tools for machine learning and AI development.",
+                category: "development",
+                features: ["AI Models", "Datasets", "Spaces"],
+                status: "freemium"
+            },
+            {
+                name: "Qwen Chat",
+                url: "https://chat.qwen.ai/",
+                description: "Advanced AI chatbot with strong capabilities in conversation, coding, and creative tasks.",
+                category: "chatbot",
+                features: ["Conversation", "Coding", "Multimodal"],
+                status: "free"
+            },
+            {
+                name: "Google AI Studio",
+                url: "https://aistudio.google.com/prompts/new_chat",
+                description: "Google's platform for prototyping with Gemini models and building AI-powered applications.",
+                category: "development",
+                features: ["Gemini Models", "Prototyping", "API Access"],
+                status: "freemium"
+            },
+            {
+                name: "Leonardo AI",
+                url: "https://leonardo.ai/",
+                description: "AI platform for creating game assets, art, and high-quality visual content with generative AI.",
+                category: "design",
+                features: ["Game Assets", "Art Generation", "3D Models"],
+                status: "freemium"
+            },
+            {
+                name: "DaVinci AI",
+                url: "https://www.blackmagicdesign.com/ca/products/davinciresolve/whatsnew",
+                description: "Professional video editing suite with powerful AI tools for all stages of video production workflow.",
+                category: "video",
+                features: ["Video Editing", "Color Grading", "Audio Processing"],
+                status: "freemium"
+            },
+            {
+                name: "DeepAI",
+                url: "https://deepai.org/",
+                description: "All-in-one creative AI platform for generating images, editing photos, creating videos, and composing music.",
+                category: "design",
+                features: ["Image Generation", "Video Creation", "Music Composition"],
+                status: "freemium"
+            },
+            {
+                name: "Grok",
+                url: "https://grok.com/",
+                description: "Truth-seeking AI companion with advanced capabilities in reasoning, coding, and visual processing.",
+                category: "chatbot",
+                features: ["Real-time Search", "Document Analysis", "Code Assistance"],
+                status: "paid"
+            },
+            {
+                name: "Shopify Logo Maker",
+                url: "https://www.shopify.com/tools/logo-maker",
+                description: "Free logo maker with over 13K design possibilities. Create professional logos without design experience.",
+                category: "design",
+                features: ["Logo Templates", "Customization", "High-Resolution"],
+                status: "free"
+            },
+            {
+                name: "Tat.ink",
+                url: "https://tat.ink/",
+                description: "Creative platform for AI-powered design and art generation with unique visual styles.",
+                category: "design",
+                features: ["Art Generation", "Style Transfer", "Creative Tools"],
+                status: "freemium"
+            },
+            {
+                name: "NVIDIA GET3D",
+                url: "https://research.nvidia.com/labs/toronto-ai/GET3D/",
+                description: "Generative model for high-quality 3D textured shapes learned from images with complex topology.",
+                category: "design",
+                features: ["3D Generation", "Textured Meshes", "High Fidelity"],
+                status: "free"
+            },
+            {
+                name: "Waver Video",
+                url: "http://www.waver.video/",
+                description: "AI video creation platform that helps create engaging video content quickly and easily.",
+                category: "video",
+                features: ["Video Templates", "AI Assistance", "Easy Editing"],
+                status: "freemium"
+            },
+            // Previously included tools
+            {
+                name: "Adobe Firefly",
+                url: "https://www.adobe.com/in/products/firefly.html",
+                description: "Create images, video, audio and vector graphics with Adobe's generative AI models.",
+                category: "design",
+                features: ["Text-to-Image", "Generative Fill", "Commercial Use"],
+                status: "freemium"
+            },
+            {
+                name: "Sora",
+                url: "https://openai.com/sora/",
+                description: "OpenAI's text-to-video model that creates realistic scenes from text instructions.",
+                category: "video",
+                features: ["Text-to-Video", "High Quality", "Complex Scenes"],
+                status: "paid"
+            },
+            {
+                name: "Pika 2.2",
+                url: "https://pika.art/",
+                description: "AI-powered video creation tool that generates and edits videos with text prompts.",
+                category: "video",
+                features: ["Text-to-Video", "Image-to-Video", "Video Editing"],
+                status: "freemium"
+            },
+            {
+                name: "Descript",
+                url: "https://www.descript.com/",
+                description: "AI-powered audio and video editing tool that transcribes, edits, and enhances media files.",
+                category: "audio",
+                features: ["Audio Editing", "Transcription", "Podcast Tools"],
+                status: "freemium"
+            },
+            {
+                name: "Runway",
+                url: "https://runwayml.com/",
+                description: "Creative suite with AI tools for video editing, image generation, and multimedia content.",
+                category: "video",
+                features: ["Gen-2", "Motion Brush", "Real-Time Collaboration"],
+                status: "freemium"
+            },
+            {
+                name: "Canva Magic Studio",
+                url: "https://www.canva.com/magic-studio/",
+                description: "AI-powered design tools within Canva for creating visuals, presentations, and videos.",
+                category: "design",
+                features: ["Magic Design", "Text-to-Image", "AI Presentation"],
+                status: "freemium"
+            },
+            {
+                name: "Luma Dream Machine",
+                url: "https://lumalabs.ai/dream-machine",
+                description: "AI model that generates high-quality, realistic videos from text descriptions.",
+                category: "video",
+                features: ["Text-to-Video", "Realistic Output", "Fast Generation"],
+                status: "waitlist"
+            },
+            {
+                name: "Murf AI",
+                url: "https://murf.ai/",
+                description: "AI voice generator with realistic text-to-speech voices for videos and presentations.",
+                category: "audio",
+                features: ["Realistic Voices", "Voice Cloning", "120+ Voices"],
+                status: "freemium"
+            },
+            {
+                name: "Synthesia",
+                url: "https://www.synthesia.io/",
+                description: "Create professional videos with AI avatars in minutes without filming.",
+                category: "video",
+                features: ["AI Avatars", "Text-to-Video", "110+ Languages"],
+                status: "paid"
+            },
+            {
+                name: "ChatGPT",
+                url: "https://chat.openai.com/",
+                description: "OpenAI's conversational AI assistant for various tasks and creative projects.",
+                category: "chatbot",
+                features: ["Conversation", "Content Creation", "Problem Solving"],
+                status: "freemium"
+            },
+            {
+                name: "Claude AI",
+                url: "https://claude.ai/",
+                description: "Next-gen AI chatbot for writing, analysis, and complex reasoning tasks.",
+                category: "chatbot",
+                features: ["Writing", "Analysis", "Long Context"],
+                status: "freemium"
+            },
+            {
+                name: "MidJourney",
+                url: "https://midjourney.com/",
+                description: "Advanced AI art generator that creates stunning images from text prompts.",
+                category: "design",
+                features: ["Art Generation", "Style Variations", "High Quality"],
+                status: "paid"
+            },
+            {
+                name: "Google Veo",
+                url: "https://deepmind.google/models/veo/",
+                description: "State-of-the-art video generation model from Google that creates high-quality videos.",
+                category: "video",
+                features: ["High Quality", "Realistic Physics", "Audio Generation"],
+                status: "waitlist"
+            }
+        ];
+
+        // Function to render AI tools
+        function renderTools(tools) {
+            const toolsGrid = document.getElementById('toolsGrid');
+            toolsGrid.innerHTML = '';
+            
+            if (tools.length === 0) {
+                toolsGrid.innerHTML = '<div style="grid-column: 1 / -1; text-align: center; padding: 40px; color: var(--gray);">No tools found matching your search. Try different keywords.</div>';
+                return;
+            }
+            
+            tools.forEach(tool => {
+                const toolCard = document.createElement('div');
+                toolCard.className = 'ai-tool-card';
+                toolCard.dataset.category = tool.category;
+                
+                // Get initials for icon
+                let initials = tool.name.split(' ').map(word => word[0]).join('').toUpperCase();
+                if (initials.length > 3) initials = initials.substring(0, 3);
+                
+                // Status badge
+                let statusBadge = '';
+                if (tool.status === "free") {
+                    statusBadge = '<div class="status-badge status-free">Free</div>';
+                } else if (tool.status === "freemium") {
+                    statusBadge = '<div class="status-badge status-freemium">Freemium</div>';
+                } else if (tool.status === "paid") {
+                    statusBadge = '<div class="status-badge status-paid">Paid</div>';
+                } else if (tool.status === "waitlist") {
+                    statusBadge = '<div class="status-badge status-waitlist">Waitlist</div>';
+                }
+                
+                toolCard.innerHTML = `
+                    ${statusBadge}
+                    <div class="tool-header">
+                        <div class="tool-icon-small">${initials}</div>
+                        <div>
+                            <div class="tool-name">${tool.name}</div>
+                            <div class="tool-category">${getCategoryName(tool.category)}</div>
+                        </div>
+                    </div>
+                    <p class="tool-description-small">${tool.description}</p>
+                    <div class="tool-features">
+                        ${tool.features.map(feature => `<div class="tool-feature">${feature}</div>`).join('')}
+                    </div>
+                    <a href="${tool.url}" target="_blank" rel="noopener" class="tool-link">
+                        <i class="fas fa-external-link-alt"></i> Visit Official Site
+                    </a>
+                    <div class="powered-by">Powered by ${tool.name}</div>
+                `;
+                
+                toolsGrid.appendChild(toolCard);
+            });
+        }
+        
+        // Function to get category name from slug
+        function getCategoryName(categorySlug) {
+            const categories = {
+                'video': 'Video Generation',
+                'audio': 'Audio & Voice',
+                'writing': 'Writing & Content',
+                'design': 'Design & Art',
+                'chatbot': 'Chatbots & Assistants',
+                'development': 'Development',
+                'productivity': 'Productivity'
+            };
+            return categories[categorySlug] || 'Other';
+        }
+        
+        // Function to filter tools
+        function filterTools() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const activeCategory = document.querySelector('.category-filter.active').dataset.category;
+            
+            const filteredTools = aiTools.filter(tool => {
+                const matchesSearch = tool.name.toLowerCase().includes(searchTerm) || 
+                                    tool.description.toLowerCase().includes(searchTerm) ||
+                                    tool.features.some(f => f.toLowerCase().includes(searchTerm));
+                
+                const matchesCategory = activeCategory === 'all' || tool.category === activeCategory;
+                
+                return matchesSearch && matchesCategory;
+            });
+            
+            renderTools(filteredTools);
+        }
+        
+        // Set up category filters
+        document.querySelectorAll('.category-filter').forEach(filter => {
+            filter.addEventListener('click', function() {
+                document.querySelectorAll('.category-filter').forEach(f => f.classList.remove('active'));
+                this.classList.add('active');
+                filterTools();
+            });
+        });
+        
+        // Initial render
+        renderTools(aiTools);
+        
+        // Add event listener for search
+        document.getElementById('searchInput').addEventListener('input', filterTools);
+    </script>
+</body>
+</html>

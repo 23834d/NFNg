@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Math Worksheet Generator - NFNG PowerTool | Custom Math Practice Sheets</title>
+    <meta name="description" content="Create custom math worksheets with multiple operations, difficulty levels, and printable formats. Perfect for teachers, parents, and students.">
+    <meta name="keywords" content="math worksheet, math practice, worksheet generator, math problems, printable worksheets">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0ea5a4;
+            --primary-light: #6ee7e7;
+            --secondary: #0c8f8b;
+            --accent: #ff6a3d;
+            --dark: #0f172a;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --gray-light: #e2e8f0;
+            --success: #10b981;
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --card-shadow: 0 10px 25px rgba(2, 6, 23, 0.1);
+            --glass-bg: rgba(255, 255, 255, 0.25);
+            --glass-border: rgba(255, 255, 255, 0.18);
+            --transition: all 0.3s ease;
+        }
+
+        .dark-mode {
+            --primary: #6ee7e7;
+            --primary-light: #0ea5a4;
+            --secondary: #0c8f8b;
+            --accent: #ff6a3d;
+            --dark: #f8fafc;
+            --light: #0f172a;
+            --gray: #94a3b8;
+            --gray-light: #1e293b;
+            --card-bg: rgba(15, 23, 42, 0.95);
+            --card-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            --glass-bg: rgba(15, 23, 42, 0.5);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            color: var(--dark);
+            line-height: 1.6;
+            transition: var(--transition);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .dark-mode body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        }
+
+        /* Header & Navigation */
+        header {
+            position: sticky;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--glass-border);
+            transition: var(--transition);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 800;
+            font-size: 1.8rem;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 12px rgba(14, 165, 164, 0.3);
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.2;
+        }
+
+        .logo-main {
+            font-size: 1.8rem;
+        }
+
+        .logo-sub {
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--gray);
+            letter-spacing: 2px;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            font-size: 1.3rem;
+            color: var(--dark);
+            cursor: pointer;
+            transition: var(--transition);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--card-bg);
+            box-shadow: var(--card-shadow);
+        }
+
+        .theme-toggle:hover {
+            color: var(--primary);
+            transform: rotate(15deg);
+        }
+
+        /* Main Content */
+        .main-container {
+            flex: 1;
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 20px;
+            background-color: var(--card-bg);
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            border-radius: 10px;
+            font-weight: 600;
+            text-decoration: none;
+            margin-bottom: 25px;
+            transition: var(--transition);
+            cursor: pointer;
+            box-shadow: var(--card-shadow);
+        }
+
+        .back-button:hover {
+            background-color: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: var(--card-shadow);
+            margin-bottom: 30px;
+            transition: var(--transition);
+        }
+
+        .tool-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .tool-emoji {
+            font-size: 40px;
+            margin-right: 15px;
+            color: var(--primary);
+        }
+
+        .tool-title {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .tool-description {
+            color: var(--gray);
+            margin-bottom: 25px;
+            line-height: 1.6;
+            font-size: 1.1rem;
+        }
+
+        /* Stats Section */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: var(--card-shadow);
+        }
+
+        .stat-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--gray);
+            font-weight: 600;
+        }
+
+        /* Settings Grid */
+        .settings-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+
+        .setting-group {
+            margin-bottom: 20px;
+        }
+
+        .setting-label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        .setting-select, .setting-input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid var(--gray-light);
+            border-radius: 10px;
+            font-size: 15px;
+            background: var(--card-bg);
+            color: var(--dark);
+            transition: var(--transition);
+        }
+
+        .setting-select:focus, .setting-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(14, 165, 164, 0.2);
+        }
+
+        .checkbox-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px;
+            background: var(--card-bg);
+            border: 2px solid var(--gray-light);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .checkbox-label:hover {
+            border-color: var(--primary-light);
+        }
+
+        .checkbox-label.active {
+            background: rgba(14, 165, 164, 0.1);
+            border-color: var(--primary);
+        }
+
+        .checkbox-label input {
+            display: none;
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+
+        .action-btn {
+            padding: 16px 28px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: var(--card-shadow);
+            border: none;
+        }
+
+        .action-btn.primary {
+            background-color: var(--primary);
+            color: white;
+            box-shadow: 0 5px 15px rgba(14, 165, 164, 0.3);
+        }
+
+        .action-btn.primary:hover {
+            background-color: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(14, 165, 164, 0.4);
+        }
+
+        .action-btn.secondary {
+            background-color: var(--card-bg);
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .action-btn.secondary:hover {
+            background-color: rgba(14, 165, 164, 0.1);
+            transform: translateY(-3px);
+        }
+
+        .action-btn:disabled {
+            background-color: var(--gray-light);
+            color: var(--gray);
+            border-color: var(--gray-light);
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .action-btn:disabled:hover {
+            background-color: var(--gray-light);
+            transform: none;
+        }
+
+        /* Worksheet Container */
+        .worksheet-container {
+            margin-top: 30px;
+            display: none;
+        }
+
+        .worksheet {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: var(--card-shadow);
+            margin-bottom: 25px;
+        }
+
+        .worksheet-header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--gray-light);
+        }
+
+        .worksheet-title {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .worksheet-subtitle {
+            color: var(--gray);
+            font-size: 1.1rem;
+        }
+
+        .problems-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .problem {
+            padding: 20px;
+            border: 1px solid var(--gray-light);
+            border-radius: 12px;
+            background: var(--card-bg);
+            transition: var(--transition);
+        }
+
+        .problem:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .problem-text {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .problem-number {
+            font-weight: 700;
+            color: var(--primary);
+            margin-right: 10px;
+            min-width: 25px;
+        }
+
+        .answer-input {
+            width: 100px;
+            padding: 10px;
+            border: 1px solid var(--gray-light);
+            border-radius: 8px;
+            text-align: center;
+            font-size: 1.1rem;
+            background: var(--card-bg);
+            color: var(--dark);
+        }
+
+        .answer-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(14, 165, 164, 0.2);
+        }
+
+        /* Worksheet Actions */
+        .worksheet-actions {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        /* Answer Sheet */
+        .answer-sheet {
+            margin-top: 30px;
+            display: none;
+        }
+
+        .answer-key {
+            background: rgba(14, 165, 164, 0.05);
+            border-left: 4px solid var(--primary);
+            padding: 25px;
+            border-radius: 16px;
+        }
+
+        .answer-title {
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .answer-list {
+            columns: 2;
+            column-gap: 30px;
+        }
+
+        .answer-item {
+            margin-bottom: 12px;
+            break-inside: avoid;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .answer-number {
+            font-weight: 700;
+            color: var(--primary);
+            min-width: 25px;
+        }
+
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            margin-top: auto;
+        }
+
+        .dark-mode footer {
+            background: #0a0a1a;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--primary-light);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: var(--gray);
+            text-decoration: none;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-light);
+            transform: translateX(5px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 900px) {
+            .problems-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .answer-list {
+                columns: 1;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .settings-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .checkbox-group {
+                grid-template-columns: 1fr;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+            
+            .worksheet-actions {
+                flex-direction: column;
+            }
+            
+            .main-container {
+                padding: 20px 15px;
+            }
+            
+            .card {
+                padding: 25px;
+            }
+            
+            .worksheet {
+                padding: 25px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .tool-title {
+                font-size: 1.7rem;
+            }
+            
+            .worksheet-title {
+                font-size: 1.5rem;
+            }
+            
+            .problem-text {
+                font-size: 1.1rem;
+            }
+        }
+
+        /* Print Styles */
+        @media print {
+            header, .back-button, .action-buttons, .worksheet-actions, .answer-sheet, footer {
+                display: none !important;
+            }
+            
+            body {
+                background: white !important;
+                color: black !important;
+            }
+            
+            .card, .worksheet {
+                box-shadow: none !important;
+                border: 1px solid #ddd !important;
+            }
+            
+            .worksheet-container {
+                display: block !important;
+                margin-top: 0 !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-bolt"></i>
+                </div>
+                <div class="logo-text">
+                    <span class="logo-main">NFNG PowerTool</span>
+                    <span class="logo-sub">NEW FOR NEW GEN</span>
+                </div>
+            </a>
+            
+            <div class="nav-actions">
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-sun"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="main-container">
+        <a href="index.html" class="back-button">
+            <i class="fas fa-arrow-left"></i> Back to All Tools
+        </a>
+        
+        <div class="card">
+            <div class="tool-header">
+                <div class="tool-emoji">
+                    <i class="fas fa-calculator"></i>
+                </div>
+                <div>
+                    <h1 class="tool-title">Math Worksheet Generator</h1>
+                    <p class="tool-description">Create custom math worksheets with multiple operations, difficulty levels, and printable formats. Perfect for teachers, parents, and students.</p>
+                </div>
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-plus-minus"></i>
+                    </div>
+                    <div class="stat-number">4</div>
+                    <div class="stat-label">Operations</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-sliders-h"></i>
+                    </div>
+                    <div class="stat-number">4</div>
+                    <div class="stat-label">Difficulty Levels</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-print"></i>
+                    </div>
+                    <div class="stat-number">Print</div>
+                    <div class="stat-label">Ready</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-key"></i>
+                    </div>
+                    <div class="stat-number">Answer</div>
+                    <div class="stat-label">Key Included</div>
+                </div>
+            </div>
+            
+            <div class="settings-grid">
+                <div class="setting-group">
+                    <label class="setting-label">Worksheet Title</label>
+                    <input type="text" class="setting-input" id="worksheet-title" value="Math Practice Worksheet">
+                </div>
+                
+                <div class="setting-group">
+                    <label class="setting-label">Number of Problems</label>
+                    <select class="setting-select" id="problem-count">
+                        <option value="10">10 Problems</option>
+                        <option value="15" selected>15 Problems</option>
+                        <option value="20">20 Problems</option>
+                        <option value="25">25 Problems</option>
+                        <option value="30">30 Problems</option>
+                    </select>
+                </div>
+                
+                <div class="setting-group">
+                    <label class="setting-label">Difficulty Level</label>
+                    <select class="setting-select" id="difficulty">
+                        <option value="easy">Easy (Numbers 1-10)</option>
+                        <option value="medium" selected>Medium (Numbers 1-20)</option>
+                        <option value="hard">Hard (Numbers 1-50)</option>
+                        <option value="expert">Expert (Numbers 1-100)</option>
+                    </select>
+                </div>
+                
+                <div class="setting-group">
+                    <label class="setting-label">Problem Types</label>
+                    <div class="checkbox-group">
+                        <label class="checkbox-label active" id="addition-label">
+                            <input type="checkbox" id="addition" checked> 
+                            <i class="fas fa-plus"></i> Addition
+                        </label>
+                        <label class="checkbox-label active" id="subtraction-label">
+                            <input type="checkbox" id="subtraction" checked> 
+                            <i class="fas fa-minus"></i> Subtraction
+                        </label>
+                        <label class="checkbox-label" id="multiplication-label">
+                            <input type="checkbox" id="multiplication"> 
+                            <i class="fas fa-times"></i> Multiplication
+                        </label>
+                        <label class="checkbox-label" id="division-label">
+                            <input type="checkbox" id="division"> 
+                            <i class="fas fa-divide"></i> Division
+                        </label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="action-buttons">
+                <button class="action-btn primary" id="generate-btn">
+                    <i class="fas fa-magic"></i> Generate Worksheet
+                </button>
+                <button class="action-btn secondary" id="answer-key-btn" disabled>
+                    <i class="fas fa-key"></i> Show Answer Key
+                </button>
+            </div>
+            
+            <div class="worksheet-container" id="worksheet-container">
+                <div class="worksheet" id="worksheet">
+                    <div class="worksheet-header">
+                        <h2 class="worksheet-title" id="worksheet-title-display">Math Practice Worksheet</h2>
+                        <p class="worksheet-subtitle" id="worksheet-subtitle">Practice makes perfect!</p>
+                    </div>
+                    
+                    <div class="problems-grid" id="problems-container">
+                        <!-- Problems will be generated here -->
+                    </div>
+                    
+                    <div class="worksheet-actions">
+                        <button class="action-btn primary" onclick="window.print()">
+                            <i class="fas fa-print"></i> Print Worksheet
+                        </button>
+                        <button class="action-btn secondary" id="new-worksheet-btn">
+                            <i class="fas fa-redo"></i> New Worksheet
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="answer-sheet" id="answer-sheet">
+                    <div class="answer-key">
+                        <div class="answer-title">
+                            <i class="fas fa-key"></i> Answer Key
+                        </div>
+                        <div class="answer-list" id="answer-list">
+                            <!-- Answers will be generated here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>NFNG PowerTool</h3>
+                <p>Your one-stop solution for all online tools. Completely free, forever. New tools added every week!</p>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+                    <li><a href="index.html#tools"><i class="fas fa-chevron-right"></i> All Tools</a></li>
+                    <li><a href="index.html#new-features"><i class="fas fa-chevron-right"></i> New Features</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Support</h3>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Help Center</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Privacy Policy</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Terms of Service</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Report Issue</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2023 NFNG PowerTool. All rights reserved. | New For New Generation</p>
+        </div>
+    </footer>
+
+    <script>
+        // Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = themeToggle.querySelector('i');
+        
+        // Set light mode as default
+        document.body.classList.remove('dark-mode');
+        themeIcon.classList.remove('fa-moon');
+        themeIcon.classList.add('fa-sun');
+        localStorage.setItem('theme', 'light');
+        
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            
+            if (document.body.classList.contains('dark-mode')) {
+                themeIcon.classList.remove('fa-sun');
+                themeIcon.classList.add('fa-moon');
+                localStorage.setItem('theme', 'dark');
+            } else {
+                themeIcon.classList.remove('fa-moon');
+                themeIcon.classList.add('fa-sun');
+                localStorage.setItem('theme', 'light');
+            }
+        });
+
+        // Math Worksheet Generator
+        document.addEventListener('DOMContentLoaded', function() {
+            // DOM elements
+            const generateBtn = document.getElementById('generate-btn');
+            const answerKeyBtn = document.getElementById('answer-key-btn');
+            const newWorksheetBtn = document.getElementById('new-worksheet-btn');
+            const worksheetContainer = document.getElementById('worksheet-container');
+            const problemsContainer = document.getElementById('problems-container');
+            const answerSheet = document.getElementById('answer-sheet');
+            const answerList = document.getElementById('answer-list');
+            const worksheetTitleDisplay = document.getElementById('worksheet-title-display');
+            const worksheetSubtitle = document.getElementById('worksheet-subtitle');
+            
+            // Checkbox labels
+            const additionLabel = document.getElementById('addition-label');
+            const subtractionLabel = document.getElementById('subtraction-label');
+            const multiplicationLabel = document.getElementById('multiplication-label');
+            const divisionLabel = document.getElementById('division-label');
+            
+            // Worksheet data
+            let problems = [];
+            let answers = [];
+            
+            // Checkbox label interactions
+            additionLabel.addEventListener('click', function() {
+                this.classList.toggle('active');
+                document.getElementById('addition').checked = this.classList.contains('active');
+            });
+            
+            subtractionLabel.addEventListener('click', function() {
+                this.classList.toggle('active');
+                document.getElementById('subtraction').checked = this.classList.contains('active');
+            });
+            
+            multiplicationLabel.addEventListener('click', function() {
+                this.classList.toggle('active');
+                document.getElementById('multiplication').checked = this.classList.contains('active');
+            });
+            
+            divisionLabel.addEventListener('click', function() {
+                this.classList.toggle('active');
+                document.getElementById('division').checked = this.classList.contains('active');
+            });
+            
+            // Generate worksheet function
+            generateBtn.addEventListener('click', function() {
+                // Get user selections
+                const title = document.getElementById('worksheet-title').value;
+                const problemCount = parseInt(document.getElementById('problem-count').value);
+                const difficulty = document.getElementById('difficulty').value;
+                const addition = document.getElementById('addition').checked;
+                const subtraction = document.getElementById('subtraction').checked;
+                const multiplication = document.getElementById('multiplication').checked;
+                const division = document.getElementById('division').checked;
+                
+                // Validate at least one operation is selected
+                if (!addition && !subtraction && !multiplication && !division) {
+                    alert('Please select at least one operation type.');
+                    return;
+                }
+                
+                // Set number ranges based on difficulty
+                let min, max;
+                switch(difficulty) {
+                    case 'easy':
+                        min = 1;
+                        max = 10;
+                        break;
+                    case 'medium':
+                        min = 1;
+                        max = 20;
+                        break;
+                    case 'hard':
+                        min = 1;
+                        max = 50;
+                        break;
+                    case 'expert':
+                        min = 1;
+                        max = 100;
+                        break;
+                }
+                
+                // Generate problems
+                problems = [];
+                answers = [];
+                
+                // Create array of selected operations
+                const operations = [];
+                if (addition) operations.push('+');
+                if (subtraction) operations.push('-');
+                if (multiplication) operations.push('×');
+                if (division) operations.push('÷');
+                
+                for (let i = 1; i <= problemCount; i++) {
+                    // Randomly select an operation
+                    const operation = operations[Math.floor(Math.random() * operations.length)];
+                    
+                    let a, b, problemText, answer;
+                    
+                    switch(operation) {
+                        case '+':
+                            a = Math.floor(Math.random() * (max - min + 1)) + min;
+                            b = Math.floor(Math.random() * (max - min + 1)) + min;
+                            problemText = `${a} + ${b} = `;
+                            answer = a + b;
+                            break;
+                        case '-':
+                            a = Math.floor(Math.random() * (max - min + 1)) + min;
+                            b = Math.floor(Math.random() * (max - min + 1)) + min;
+                            // Ensure we don't get negative numbers
+                            if (a < b) [a, b] = [b, a];
+                            problemText = `${a} - ${b} = `;
+                            answer = a - b;
+                            break;
+                        case '×':
+                            a = Math.floor(Math.random() * (max - min + 1)) + min;
+                            b = Math.floor(Math.random() * (Math.min(12, max) - min + 1)) + min;
+                            problemText = `${a} × ${b} = `;
+                            answer = a * b;
+                            break;
+                        case '÷':
+                            b = Math.floor(Math.random() * (Math.min(12, max) - min + 1)) + min;
+                            answer = Math.floor(Math.random() * (Math.floor(max/b) - min + 1)) + min;
+                            a = b * answer;
+                            problemText = `${a} ÷ ${b} = `;
+                            break;
+                    }
+                    
+                    problems.push({ id: i, text: problemText, answer: answer });
+                    answers.push({ id: i, answer: answer });
+                }
+                
+                // Update worksheet title
+                worksheetTitleDisplay.textContent = title;
+                
+                // Update worksheet subtitle based on difficulty
+                let subtitleText = "Practice makes perfect!";
+                switch(difficulty) {
+                    case 'easy': subtitleText = "Beginner level problems"; break;
+                    case 'medium': subtitleText = "Intermediate level problems"; break;
+                    case 'hard': subtitleText = "Advanced level problems"; break;
+                    case 'expert': subtitleText = "Expert level problems"; break;
+                }
+                worksheetSubtitle.textContent = subtitleText;
+                
+                // Display problems
+                problemsContainer.innerHTML = '';
+                problems.forEach(problem => {
+                    const problemElement = document.createElement('div');
+                    problemElement.className = 'problem';
+                    problemElement.innerHTML = `
+                        <div class="problem-text">
+                            <span class="problem-number">${problem.id}.</span> ${problem.text}
+                            <input type="number" class="answer-input" id="answer-${problem.id}">
+                        </div>
+                    `;
+                    problemsContainer.appendChild(problemElement);
+                });
+                
+                // Display answers
+                answerList.innerHTML = '';
+                answers.forEach(answer => {
+                    const answerElement = document.createElement('div');
+                    answerElement.className = 'answer-item';
+                    answerElement.innerHTML = `
+                        <span class="answer-number">${answer.id}.</span> 
+                        <span>${answer.answer}</span>
+                    `;
+                    answerList.appendChild(answerElement);
+                });
+                
+                // Show worksheet and enable answer key button
+                worksheetContainer.style.display = 'block';
+                answerKeyBtn.disabled = false;
+                answerSheet.style.display = 'none';
+                
+                // Scroll to worksheet
+                worksheetContainer.scrollIntoView({ behavior: 'smooth' });
+            });
+            
+            // Toggle answer key
+            answerKeyBtn.addEventListener('click', function() {
+                if (answerSheet.style.display === 'none') {
+                    answerSheet.style.display = 'block';
+                    answerKeyBtn.innerHTML = '<i class="fas fa-eye-slash"></i> Hide Answer Key';
+                } else {
+                    answerSheet.style.display = 'none';
+                    answerKeyBtn.innerHTML = '<i class="fas fa-key"></i> Show Answer Key';
+                }
+            });
+            
+            // New worksheet button
+            newWorksheetBtn.addEventListener('click', function() {
+                // Reset all answer inputs
+                problems.forEach(problem => {
+                    const answerInput = document.getElementById(`answer-${problem.id}`);
+                    if (answerInput) answerInput.value = '';
+                });
+                
+                // Hide answer key
+                answerSheet.style.display = 'none';
+                answerKeyBtn.innerHTML = '<i class="fas fa-key"></i> Show Answer Key';
+                
+                // Scroll to top
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>

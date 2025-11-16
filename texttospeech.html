@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Text to Speech - NFNG PowerTool | Convert Text to Natural Speech</title>
+    <meta name="description" content="Convert your text to natural sounding speech with our free Text to Speech tool. Adjust voice, speed, pitch, and volume for perfect audio output.">
+    <meta name="keywords" content="text to speech, TTS, speech synthesis, voice generator, free online tool">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0ea5a4;
+            --primary-light: #6ee7e7;
+            --secondary: #0c8f8b;
+            --accent: #ff6a3d;
+            --dark: #0f172a;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --gray-light: #e2e8f0;
+            --success: #10b981;
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --card-shadow: 0 10px 25px rgba(2, 6, 23, 0.1);
+            --glass-bg: rgba(255, 255, 255, 0.25);
+            --glass-border: rgba(255, 255, 255, 0.18);
+            --transition: all 0.3s ease;
+        }
+
+        .dark-mode {
+            --primary: #6ee7e7;
+            --primary-light: #0ea5a4;
+            --secondary: #0c8f8b;
+            --accent: #ff6a3d;
+            --dark: #f8fafc;
+            --light: #0f172a;
+            --gray: #94a3b8;
+            --gray-light: #1e293b;
+            --card-bg: rgba(15, 23, 42, 0.95);
+            --card-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            --glass-bg: rgba(15, 23, 42, 0.5);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            color: var(--dark);
+            line-height: 1.6;
+            transition: var(--transition);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .dark-mode body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        }
+
+        /* Header & Navigation */
+        header {
+            position: relative;
+            width: 100%;
+            z-index: 1000;
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--glass-border);
+            transition: var(--transition);
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 12px rgba(14, 165, 164, 0.3);
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.2;
+        }
+
+        .logo-main {
+            font-size: 1.5rem;
+        }
+
+        .logo-sub {
+            font-size: 0.6rem;
+            font-weight: 600;
+            color: var(--gray);
+            letter-spacing: 1.5px;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            color: var(--dark);
+            cursor: pointer;
+            transition: var(--transition);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--card-bg);
+            box-shadow: var(--card-shadow);
+        }
+
+        .theme-toggle:hover {
+            color: var(--primary);
+            transform: rotate(15deg);
+        }
+
+        .back-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .back-btn:hover {
+            background: var(--secondary);
+            transform: translateY(-3px);
+        }
+
+        /* Main Container */
+        .container {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: var(--card-shadow);
+            max-width: 1000px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .tool-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .tool-title {
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 2.5rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .tool-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.8rem;
+            box-shadow: 0 8px 20px rgba(14, 165, 164, 0.3);
+        }
+
+        .tool-description {
+            color: var(--gray);
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+            font-weight: 500;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .app-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .controls {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .preview {
+            flex: 1;
+            min-width: 300px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(5px);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: var(--card-shadow);
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        input, select, button, textarea {
+            width: 100%;
+            padding: 14px;
+            border-radius: 10px;
+            border: 2px solid var(--gray-light);
+            font-size: 1rem;
+            transition: var(--transition);
+            background: var(--card-bg);
+            color: var(--dark);
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(14, 165, 164, 0.2);
+        }
+
+        button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            transition: var(--transition);
+        }
+
+        button:hover {
+            background: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        button:disabled {
+            background: var(--gray);
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        button.secondary {
+            background: var(--gray-light);
+            color: var(--dark);
+        }
+
+        button.secondary:hover:not(:disabled) {
+            background: var(--gray);
+            color: white;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .slider-container {
+            margin-bottom: 15px;
+        }
+
+        .slider-value {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 5px;
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+
+        .slider {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 8px;
+            border-radius: 5px;
+            background: var(--gray-light);
+            outline: none;
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--primary);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .slider::-webkit-slider-thumb:hover {
+            background: var(--secondary);
+            transform: scale(1.2);
+        }
+
+        .button-group {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .button-large {
+            grid-column: span 2;
+            padding: 16px;
+            font-size: 1.1rem;
+        }
+
+        .play-status {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 20px;
+            padding: 16px;
+            border-radius: 12px;
+            background: var(--glass-bg);
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .status-speaking {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+        }
+
+        .status-paused {
+            background: rgba(245, 158, 11, 0.1);
+            color: #f59e0b;
+        }
+
+        .status-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: currentColor;
+        }
+
+        .pulse {
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.4; }
+            100% { opacity: 1; }
+        }
+
+        .sample-text-button {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .sample-text-button:hover {
+            background: #e55a2e;
+            transform: translateY(-2px);
+        }
+
+        .preset-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        .preset-btn {
+            flex: 1;
+            min-width: 120px;
+            padding: 10px;
+            font-size: 0.9rem;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .social-icons a {
+            color: var(--primary);
+            font-size: 1.5rem;
+            transition: var(--transition);
+        }
+
+        .social-icons a:hover {
+            color: var(--accent);
+            transform: translateY(-5px);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 40px 20px 20px;
+            border-radius: 15px;
+            margin-top: 50px;
+        }
+
+        .dark-mode footer {
+            background: #0a0a1a;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--primary-light);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: var(--gray);
+            text-decoration: none;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-light);
+            transform: translateX(5px);
+        }
+
+        .footer-links a i {
+            font-size: 0.8rem;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .app-container {
+                flex-direction: column;
+            }
+            
+            .controls, .preview {
+                width: 100%;
+            }
+            
+            .options-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .tool-title {
+                font-size: 2rem;
+            }
+            
+            .tool-icon {
+                width: 50px;
+                height: 50px;
+                font-size: 1.5rem;
+            }
+            
+            .nav-container {
+                padding: 0 15px;
+            }
+            
+            .logo-main {
+                font-size: 1.3rem;
+            }
+            
+            .button-group {
+                grid-template-columns: 1fr;
+            }
+            
+            .button-large {
+                grid-column: span 1;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .container {
+                padding: 20px;
+            }
+            
+            .tool-title {
+                font-size: 1.8rem;
+            }
+            
+            .form-group {
+                padding: 15px;
+            }
+            
+            .preset-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-bolt"></i>
+                </div>
+                <div class="logo-text">
+                    <span class="logo-main">NFNG PowerTool</span>
+                    <span class="logo-sub">NEW FOR NEW GEN</span>
+                </div>
+            </a>
+            
+            <div class="nav-actions">
+                <a href="index.html" class="back-btn">
+                    <i class="fas fa-arrow-left"></i> Back to Tools
+                </a>
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-sun"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="tool-header">
+            <h1 class="tool-title">
+                <div class="tool-icon">
+                    <i class="fas fa-volume-up"></i>
+                </div>
+                Text to Speech
+            </h1>
+            <p class="tool-description">Convert your text to natural sounding speech. Adjust voice settings for the perfect audio output.</p>
+        </div>
+        
+        <div class="app-container">
+            <div class="controls">
+                <div class="form-group">
+                    <label for="input-text">Text to Speak</label>
+                    <textarea id="input-text" placeholder="Enter the text you want to convert to speech..." autocomplete="off"></textarea>
+                    <button class="sample-text-button" id="sample-text-btn">
+                        <i class="fas fa-magic"></i> Load Sample Text
+                    </button>
+                </div>
+                
+                <div class="form-group">
+                    <label>Voice Settings</label>
+                    <div class="options-grid">
+                        <div class="option-group">
+                            <label for="voice-select">Voice</label>
+                            <select id="voice-select">
+                                <option value="">Loading voices...</option>
+                            </select>
+                        </div>
+                        
+                        <div class="option-group">
+                            <label for="language-select">Language</label>
+                            <select id="language-select">
+                                <option value="en">English</option>
+                                <option value="es">Spanish</option>
+                                <option value="fr">French</option>
+                                <option value="de">German</option>
+                                <option value="it">Italian</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="slider-container">
+                        <label for="rate-slider">Speech Rate</label>
+                        <input type="range" class="slider" id="rate-slider" min="0.5" max="2" step="0.1" value="1">
+                        <div class="slider-value">
+                            <span>Slow</span>
+                            <span id="rate-value">1.0</span>
+                            <span>Fast</span>
+                        </div>
+                    </div>
+                    
+                    <div class="slider-container">
+                        <label for="pitch-slider">Pitch</label>
+                        <input type="range" class="slider" id="pitch-slider" min="0.5" max="2" step="0.1" value="1">
+                        <div class="slider-value">
+                            <span>Low</span>
+                            <span id="pitch-value">1.0</span>
+                            <span>High</span>
+                        </div>
+                    </div>
+                    
+                    <div class="slider-container">
+                        <label for="volume-slider">Volume</label>
+                        <input type="range" class="slider" id="volume-slider" min="0" max="1" step="0.1" value="1">
+                        <div class="slider-value">
+                            <span>Quiet</span>
+                            <span id="volume-value">1.0</span>
+                            <span>Loud</span>
+                        </div>
+                    </div>
+                    
+                    <div class="preset-buttons">
+                        <button class="preset-btn secondary" data-preset="normal">Normal</button>
+                        <button class="preset-btn secondary" data-preset="fast">Fast Speech</button>
+                        <button class="preset-btn secondary" data-preset="dramatic">Dramatic</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="preview">
+                <div class="form-group">
+                    <label>Speech Controls</label>
+                    <div class="button-group">
+                        <button class="button button-large" id="speak-button">
+                            <i class="fas fa-play"></i> Speak Text
+                        </button>
+                        <button class="button secondary" id="pause-button" disabled>
+                            <i class="fas fa-pause"></i> Pause
+                        </button>
+                        <button class="button secondary" id="resume-button" disabled>
+                            <i class="fas fa-play"></i> Resume
+                        </button>
+                        <button class="button secondary" id="stop-button" disabled>
+                            <i class="fas fa-stop"></i> Stop
+                        </button>
+                    </div>
+                    
+                    <div class="play-status" id="play-status">
+                        <div class="status-indicator" id="status-indicator"></div>
+                        <span id="status-text">Ready to speak</span>
+                    </div>
+                </div>
+                
+                <div class="social-icons">
+                    <a href="#" title="Share on Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" title="Share on Facebook"><i class="fab fa-facebook"></i></a>
+                    <a href="#" title="Share on WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    <a href="#" title="Share via Email"><i class="fas fa-envelope"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>NFNG PowerTool</h3>
+                <p>Your one-stop solution for all online tools. Completely free, forever. New tools added every week!</p>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+                    <li><a href="index.html#tools"><i class="fas fa-chevron-right"></i> All Tools</a></li>
+                    <li><a href="index.html#new-features"><i class="fas fa-chevron-right"></i> New Features</a></li>
+                    <li><a href="blog.html"><i class="fas fa-chevron-right"></i> Blog</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Support</h3>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Help Center</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Privacy Policy</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Terms of Service</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Report Issue</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Connect</h3>
+                <ul class="footer-links">
+                    <li><a href="https://youtube.com/@nfng-v?si=z8EMT9f3tN2AgN9d" target="_blank" rel="noopener noreferrer"><i class="fas fa-chevron-right"></i> YouTube</a></li>
+                    <li><a href="https://www.instagram.com/nfng_v1?igsh=MTdjNmNrbnE1dHdqNA==" target="_blank" rel="noopener noreferrer"><i class="fas fa-chevron-right"></i> Instagram</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Telegram</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2023 NFNG PowerTool. All rights reserved. | New For New Generation</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const inputText = document.getElementById('input-text');
+            const voiceSelect = document.getElementById('voice-select');
+            const languageSelect = document.getElementById('language-select');
+            const rateSlider = document.getElementById('rate-slider');
+            const rateValue = document.getElementById('rate-value');
+            const pitchSlider = document.getElementById('pitch-slider');
+            const pitchValue = document.getElementById('pitch-value');
+            const volumeSlider = document.getElementById('volume-slider');
+            const volumeValue = document.getElementById('volume-value');
+            const speakButton = document.getElementById('speak-button');
+            const pauseButton = document.getElementById('pause-button');
+            const resumeButton = document.getElementById('resume-button');
+            const stopButton = document.getElementById('stop-button');
+            const playStatus = document.getElementById('play-status');
+            const statusText = document.getElementById('status-text');
+            const statusIndicator = document.getElementById('status-indicator');
+            const sampleTextBtn = document.getElementById('sample-text-btn');
+            const presetButtons = document.querySelectorAll('.preset-btn');
+            const themeToggle = document.getElementById('themeToggle');
+            const themeIcon = themeToggle.querySelector('i');
+            
+            let speechSynthesis = window.speechSynthesis;
+            let speechUtterance = null;
+            let voices = [];
+            
+            // Sample text
+            const sampleText = "Welcome to NFNG PowerTool's Text to Speech converter. This tool allows you to convert any text into spoken words. You can adjust the voice, speech rate, pitch, and volume to customize how your text sounds. Try typing your own text and pressing the Speak button to hear it!";
+            
+            // Theme Toggle
+            document.body.classList.remove('dark-mode');
+            themeIcon.classList.remove('fa-moon');
+            themeIcon.classList.add('fa-sun');
+            localStorage.setItem('theme', 'light');
+            
+            themeToggle.addEventListener('click', () => {
+                document.body.classList.toggle('dark-mode');
+                
+                if (document.body.classList.contains('dark-mode')) {
+                    themeIcon.classList.remove('fa-sun');
+                    themeIcon.classList.add('fa-moon');
+                    localStorage.setItem('theme', 'dark');
+                } else {
+                    themeIcon.classList.remove('fa-moon');
+                    themeIcon.classList.add('fa-sun');
+                    localStorage.setItem('theme', 'light');
+                }
+            });
+            
+            // Check browser support
+            if (!speechSynthesis) {
+                alert("Sorry, your browser doesn't support the Speech Synthesis API. Please try using a modern browser like Chrome, Edge, or Safari.");
+                speakButton.disabled = true;
+                speakButton.innerHTML = '<i class="fas fa-exclamation-triangle"></i> Not Supported';
+            }
+            
+            // Function to populate voices
+            function loadVoices() {
+                voices = speechSynthesis.getVoices();
+                voiceSelect.innerHTML = '';
+                
+                // Filter voices by selected language
+                const selectedLanguage = languageSelect.value;
+                const filteredVoices = voices.filter(voice => voice.lang.startsWith(selectedLanguage));
+                
+                if (filteredVoices.length > 0) {
+                    filteredVoices.forEach(voice => {
+                        const option = document.createElement('option');
+                        option.value = voice.name;
+                        option.textContent = `${voice.name} (${voice.lang})`;
+                        voiceSelect.appendChild(option);
+                    });
+                } else {
+                    // Fallback to all voices if no filtered voices are found
+                    voices.forEach(voice => {
+                        const option = document.createElement('option');
+                        option.value = voice.name;
+                        option.textContent = `${voice.name} (${voice.lang})`;
+                        voiceSelect.appendChild(option);
+                    });
+                }
+            }
+            
+            // Load voices when they are available
+            if (speechSynthesis.onvoiceschanged !== undefined) {
+                speechSynthesis.onvoiceschanged = loadVoices;
+            }
+            
+            // Initial load
+            loadVoices();
+            
+            // Update range value displays
+            rateSlider.addEventListener('input', function() {
+                rateValue.textContent = this.value;
+            });
+            
+            pitchSlider.addEventListener('input', function() {
+                pitchValue.textContent = this.value;
+            });
+            
+            volumeSlider.addEventListener('input', function() {
+                volumeValue.textContent = this.value;
+            });
+            
+            // Language change handler
+            languageSelect.addEventListener('change', loadVoices);
+            
+            // Preset buttons
+            presetButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const preset = this.dataset.preset;
+                    applyPreset(preset);
+                });
+            });
+            
+            function applyPreset(preset) {
+                switch(preset) {
+                    case 'normal':
+                        rateSlider.value = 1;
+                        pitchSlider.value = 1;
+                        volumeSlider.value = 1;
+                        break;
+                    case 'fast':
+                        rateSlider.value = 1.5;
+                        pitchSlider.value = 1.2;
+                        volumeSlider.value = 0.9;
+                        break;
+                    case 'dramatic':
+                        rateSlider.value = 0.8;
+                        pitchSlider.value = 0.7;
+                        volumeSlider.value = 1;
+                        break;
+                }
+                
+                // Update display values
+                rateValue.textContent = rateSlider.value;
+                pitchValue.textContent = pitchSlider.value;
+                volumeValue.textContent = volumeSlider.value;
+            }
+            
+            // Speak function
+            function speakText() {
+                const text = inputText.value.trim();
+                
+                if (!text) {
+                    alert('Please enter some text to speak.');
+                    return;
+                }
+                
+                // Stop any current speech
+                if (speechSynthesis.speaking) {
+                    speechSynthesis.cancel();
+                }
+                
+                // Create new utterance
+                speechUtterance = new SpeechSynthesisUtterance(text);
+                
+                // Set voice if selected
+                const selectedVoice = voices.find(voice => voice.name === voiceSelect.value);
+                if (selectedVoice) {
+                    speechUtterance.voice = selectedVoice;
+                }
+                
+                // Set rate, pitch, and volume
+                speechUtterance.rate = parseFloat(rateSlider.value);
+                speechUtterance.pitch = parseFloat(pitchSlider.value);
+                speechUtterance.volume = parseFloat(volumeSlider.value);
+                
+                // Event listeners for the utterance
+                speechUtterance.onstart = function() {
+                    playStatus.className = 'play-status status-speaking';
+                    statusText.textContent = 'Speaking...';
+                    statusIndicator.classList.add('pulse');
+                    speakButton.disabled = true;
+                    pauseButton.disabled = false;
+                    stopButton.disabled = false;
+                    resumeButton.disabled = true;
+                };
+                
+                speechUtterance.onend = function() {
+                    playStatus.className = 'play-status';
+                    statusText.textContent = 'Ready to speak';
+                    statusIndicator.classList.remove('pulse');
+                    speakButton.disabled = false;
+                    pauseButton.disabled = true;
+                    resumeButton.disabled = true;
+                    stopButton.disabled = true;
+                };
+                
+                speechUtterance.onpause = function() {
+                    playStatus.className = 'play-status status-paused';
+                    statusText.textContent = 'Paused';
+                    statusIndicator.classList.remove('pulse');
+                    pauseButton.disabled = true;
+                    resumeButton.disabled = false;
+                };
+                
+                speechUtterance.onresume = function() {
+                    playStatus.className = 'play-status status-speaking';
+                    statusText.textContent = 'Speaking...';
+                    statusIndicator.classList.add('pulse');
+                    pauseButton.disabled = false;
+                    resumeButton.disabled = true;
+                };
+                
+                speechUtterance.onerror = function(event) {
+                    console.error('Speech synthesis error:', event);
+                    playStatus.className = 'play-status';
+                    statusText.textContent = 'Error occurred';
+                    statusIndicator.classList.remove('pulse');
+                    speakButton.disabled = false;
+                    pauseButton.disabled = true;
+                    resumeButton.disabled = true;
+                    stopButton.disabled = true;
+                    alert('An error occurred while trying to speak the text. Please try again.');
+                };
+                
+                // Speak the text
+                speechSynthesis.speak(speechUtterance);
+            }
+            
+            // Pause function
+            function pauseSpeech() {
+                if (speechSynthesis.speaking && !speechSynthesis.paused) {
+                    speechSynthesis.pause();
+                }
+            }
+            
+            // Resume function
+            function resumeSpeech() {
+                if (speechSynthesis.speaking && speechSynthesis.paused) {
+                    speechSynthesis.resume();
+                }
+            }
+            
+            // Stop function
+            function stopSpeech() {
+                if (speechSynthesis.speaking) {
+                    speechSynthesis.cancel();
+                    playStatus.className = 'play-status';
+                    statusText.textContent = 'Ready to speak';
+                    statusIndicator.classList.remove('pulse');
+                    speakButton.disabled = false;
+                    pauseButton.disabled = true;
+                    resumeButton.disabled = true;
+                    stopButton.disabled = true;
+                }
+            }
+            
+            // Load sample text
+            function loadSampleText() {
+                inputText.value = sampleText;
+            }
+            
+            // Event listeners
+            speakButton.addEventListener('click', speakText);
+            pauseButton.addEventListener('click', pauseSpeech);
+            resumeButton.addEventListener('click', resumeSpeech);
+            stopButton.addEventListener('click', stopSpeech);
+            sampleTextBtn.addEventListener('click', loadSampleText);
+        });
+    </script>
+</body>
+</html>

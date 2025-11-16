@@ -1,0 +1,1343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keyboard Shortcuts Trainer - NFNG PowerTool | Master Keyboard Efficiency</title>
+    <meta name="description" content="Free Keyboard Shortcuts Trainer - Practice and master essential keyboard shortcuts for Windows, Mac, browsers, and popular applications. Improve your productivity with our interactive training tool.">
+    <meta name="keywords" content="keyboard shortcuts trainer, keyboard practice, shortcut training, productivity tools, typing practice, computer shortcuts">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0ea5a4;
+            --primary-light: #6ee7e7;
+            --secondary: #0c8f8b;
+            --accent: #ff6a3d;
+            --dark: #0f172a;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --gray-light: #e2e8f0;
+            --success: #10b981;
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --card-shadow: 0 10px 25px rgba(2, 6, 23, 0.1);
+            --glass-bg: rgba(255, 255, 255, 0.25);
+            --glass-border: rgba(255, 255, 255, 0.18);
+            --transition: all 0.3s ease;
+        }
+
+        .dark-mode {
+            --primary: #6ee7e7;
+            --primary-light: #0ea5a4;
+            --secondary: #0c8f8b;
+            --accent: #ff6a3d;
+            --dark: #f8fafc;
+            --light: #0f172a;
+            --gray: #94a3b8;
+            --gray-light: #1e293b;
+            --card-bg: rgba(15, 23, 42, 0.95);
+            --card-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            --glass-bg: rgba(15, 23, 42, 0.5);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            color: var(--dark);
+            line-height: 1.6;
+            transition: var(--transition);
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .dark-mode body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        }
+
+        /* Header & Navigation */
+        header {
+            position: sticky;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--glass-border);
+            transition: var(--transition);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 800;
+            font-size: 1.8rem;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 12px rgba(14, 165, 164, 0.3);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.2;
+        }
+
+        .logo-main {
+            font-size: 1.8rem;
+        }
+
+        .logo-sub {
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--gray);
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 35px;
+        }
+
+        .nav-links a {
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            position: relative;
+            padding: 8px 0;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--primary);
+            transition: var(--transition);
+            border-radius: 3px;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            font-size: 1.3rem;
+            color: var(--dark);
+            cursor: pointer;
+            transition: var(--transition);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--card-bg);
+            box-shadow: var(--card-shadow);
+        }
+
+        .theme-toggle:hover {
+            color: var(--primary);
+            transform: rotate(15deg);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--dark);
+            cursor: pointer;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--card-bg);
+            box-shadow: var(--card-shadow);
+        }
+
+        /* Tool Container */
+        .tool-container {
+            max-width: 1200px;
+            width: 100%;
+            margin: 40px auto;
+            padding: 0 20px;
+            flex: 1;
+        }
+
+        .tool-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .tool-title {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .tool-subtitle {
+            font-size: 1.2rem;
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Tool Content */
+        .tool-content {
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        @media (max-width: 992px) {
+            .tool-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .practice-area {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: var(--card-shadow);
+        }
+
+        .dashboard {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 25px;
+            background: var(--glass-bg);
+            padding: 20px;
+            border-radius: 15px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .stats {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .stat-box {
+            background: var(--glass-bg);
+            padding: 15px 20px;
+            border-radius: 12px;
+            text-align: center;
+            min-width: 120px;
+            backdrop-filter: blur(10px);
+        }
+
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .controls {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            background: linear-gradient(to bottom, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(14, 165, 164, 0.3);
+        }
+
+        button.secondary {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        button.secondary:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .keyboard-container {
+            background: var(--glass-bg);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            backdrop-filter: blur(10px);
+        }
+
+        .keyboard {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 20px;
+            position: relative;
+            box-shadow: var(--card-shadow);
+        }
+
+        .key-row {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 8px;
+        }
+
+        .key {
+            background: linear-gradient(to bottom, var(--gray-light), var(--gray));
+            color: var(--dark);
+            height: 50px;
+            min-width: 50px;
+            margin: 4px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            box-shadow: 0 4px 0 rgba(0, 0, 0, 0.2);
+            transition: all 0.1s ease;
+            user-select: none;
+            font-size: 0.9rem;
+        }
+
+        .key.pressed {
+            background: linear-gradient(to bottom, var(--accent), #ff8a65);
+            color: white;
+            transform: translateY(4px);
+            box-shadow: 0 0 0 rgba(0, 0, 0, 0.2);
+        }
+
+        .key.correct {
+            background: linear-gradient(to bottom, var(--success), #34d399);
+            color: white;
+        }
+
+        .key.incorrect {
+            background: linear-gradient(to bottom, #fc8181, #f56565);
+            color: white;
+        }
+
+        .key.space {
+            width: 300px;
+        }
+
+        .key.enter {
+            width: 100px;
+        }
+
+        .key.shift {
+            width: 100px;
+        }
+
+        .key.tab {
+            width: 70px;
+        }
+
+        .key.caps {
+            width: 80px;
+        }
+
+        .key.ctrl, .key.alt, .key.win {
+            width: 60px;
+        }
+
+        .key.backspace {
+            width: 80px;
+        }
+
+        .challenge-area {
+            background: var(--glass-bg);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            backdrop-filter: blur(10px);
+        }
+
+        .challenge {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            text-align: center;
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+
+        .shortcut-display {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            font-size: 1.8rem;
+            letter-spacing: 5px;
+            margin-bottom: 20px;
+            box-shadow: var(--card-shadow);
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .feedback {
+            text-align: center;
+            font-size: 1.2rem;
+            min-height: 30px;
+            margin-top: 15px;
+            font-weight: 600;
+        }
+
+        .feedback.correct {
+            color: var(--success);
+        }
+
+        .feedback.incorrect {
+            color: #f56565;
+        }
+
+        .feedback.hint {
+            color: var(--accent);
+        }
+
+        /* Sidebar */
+        .sidebar {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: var(--card-shadow);
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+
+        .sidebar h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sidebar h3 i {
+            font-size: 1.3rem;
+        }
+
+        .category-tabs {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .category-tab {
+            padding: 15px 20px;
+            background: var(--glass-bg);
+            border: none;
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: left;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--dark);
+        }
+
+        .category-tab.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .category-tab i {
+            font-size: 1.2rem;
+        }
+
+        .instructions {
+            background: var(--glass-bg);
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 25px;
+        }
+
+        .instructions h4 {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--primary);
+        }
+
+        .instructions ul {
+            list-style-position: inside;
+            padding: 0;
+        }
+
+        .instructions li {
+            margin-bottom: 10px;
+            line-height: 1.5;
+            padding-left: 10px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 20px 30px;
+            margin-top: auto;
+        }
+
+        .dark-mode footer {
+            background: #0a0a1a;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 50px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.4rem;
+            margin-bottom: 25px;
+            color: var(--primary-light);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+
+        .footer-links a {
+            color: var(--gray);
+            text-decoration: none;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-light);
+            transform: translateX(5px);
+        }
+
+        .footer-links a i {
+            font-size: 0.9rem;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: flex;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background: var(--card-bg);
+                backdrop-filter: blur(15px);
+                flex-direction: column;
+                padding: 25px;
+                gap: 20px;
+                transform: translateY(-100%);
+                opacity: 0;
+                transition: var(--transition);
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+                border-top: 1px solid var(--glass-border);
+            }
+            
+            .nav-links.active {
+                transform: translateY(0);
+                opacity: 1;
+            }
+            
+            .tool-title {
+                font-size: 2.2rem;
+            }
+            
+            .tool-subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .key {
+                height: 40px;
+                min-width: 40px;
+                font-size: 0.8rem;
+            }
+            
+            .key.space {
+                width: 200px;
+            }
+            
+            .key.shift, .key.enter {
+                width: 80px;
+            }
+            
+            .dashboard {
+                flex-direction: column;
+                gap: 15px;
+                align-items: center;
+            }
+            
+            .stats {
+                justify-content: center;
+            }
+            
+            .controls {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .tool-title {
+                font-size: 1.9rem;
+            }
+
+            .tool-subtitle {
+                font-size: 1rem;
+            }
+            
+            .key {
+                height: 35px;
+                min-width: 35px;
+                font-size: 0.7rem;
+            }
+            
+            .shortcut-display {
+                font-size: 1.4rem;
+                letter-spacing: 3px;
+            }
+            
+            .stat-box {
+                min-width: 100px;
+                padding: 12px 15px;
+            }
+            
+            .nav-container {
+                padding: 0 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-bolt"></i>
+                </div>
+                <div class="logo-text">
+                    <span class="logo-main">NFNG PowerTool</span>
+                    <span class="logo-sub">NEW FOR NEW GEN</span>
+                </div>
+            </a>
+            
+            <nav class="nav-links">
+                <a href="index.html"><i class="fas fa-home"></i> Home</a>
+                <a href="index.html#tools"><i class="fas fa-tools"></i> All Tools</a>
+                <a href="index.html#new-features"><i class="fas fa-star"></i> New Features</a>
+                <a href="blog.html"><i class="fas fa-blog"></i> Blog</a>
+                <a href="index.html#about"><i class="fas fa-info-circle"></i> About</a>
+            </nav>
+            
+            <div class="nav-actions">
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-sun"></i>
+                </button>
+                
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Tool Container -->
+    <div class="tool-container">
+        <div class="tool-header">
+            <h1 class="tool-title">Keyboard Shortcuts Trainer</h1>
+            <p class="tool-subtitle">Practice and master essential keyboard shortcuts for Windows, Mac, browsers, and popular applications. Improve your productivity with our interactive training tool.</p>
+        </div>
+        
+        <div class="tool-content">
+            <div class="practice-area">
+                <div class="dashboard">
+                    <div class="stats">
+                        <div class="stat-box">
+                            <div class="stat-value" id="score">0</div>
+                            <div class="stat-label">Score</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-value" id="completed">0</div>
+                            <div class="stat-label">Completed</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-value" id="accuracy">100%</div>
+                            <div class="stat-label">Accuracy</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-value" id="streak">0</div>
+                            <div class="stat-label">Streak</div>
+                        </div>
+                    </div>
+                    
+                    <div class="controls">
+                        <button id="resetBtn">
+                            <i class="fas fa-redo"></i> Reset Practice
+                        </button>
+                        <button id="hintBtn" class="secondary">
+                            <i class="fas fa-lightbulb"></i> Show Hint
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="keyboard-container">
+                    <div class="keyboard">
+                        <div class="key-row">
+                            <div class="key" data-key="Esc">Esc</div>
+                            <div class="key" data-key="F1">F1</div>
+                            <div class="key" data-key="F2">F2</div>
+                            <div class="key" data-key="F3">F3</div>
+                            <div class="key" data-key="F4">F4</div>
+                            <div class="key" data-key="F5">F5</div>
+                            <div class="key" data-key="F6">F6</div>
+                            <div class="key" data-key="F7">F7</div>
+                            <div class="key" data-key="F8">F8</div>
+                            <div class="key" data-key="F9">F9</div>
+                            <div class="key" data-key="F10">F10</div>
+                            <div class="key" data-key="F11">F11</div>
+                            <div class="key" data-key="F12">F12</div>
+                        </div>
+                        
+                        <div class="key-row">
+                            <div class="key" data-key="`">`</div>
+                            <div class="key" data-key="1">1</div>
+                            <div class="key" data-key="2">2</div>
+                            <div class="key" data-key="3">3</div>
+                            <div class="key" data-key="4">4</div>
+                            <div class="key" data-key="5">5</div>
+                            <div class="key" data-key="6">6</div>
+                            <div class="key" data-key="7">7</div>
+                            <div class="key" data-key="8">8</div>
+                            <div class="key" data-key="9">9</div>
+                            <div class="key" data-key="0">0</div>
+                            <div class="key" data-key="-">-</div>
+                            <div class="key" data-key="=">=</div>
+                            <div class="key backspace" data-key="Backspace">Backspace</div>
+                        </div>
+                        
+                        <div class="key-row">
+                            <div class="key tab" data-key="Tab">Tab</div>
+                            <div class="key" data-key="Q">Q</div>
+                            <div class="key" data-key="W">W</div>
+                            <div class="key" data-key="E">E</div>
+                            <div class="key" data-key="R">R</div>
+                            <div class="key" data-key="T">T</div>
+                            <div class="key" data-key="Y">Y</div>
+                            <div class="key" data-key="U">U</div>
+                            <div class="key" data-key="I">I</div>
+                            <div class="key" data-key="O">O</div>
+                            <div class="key" data-key="P">P</div>
+                            <div class="key" data-key="[">[</div>
+                            <div class="key" data-key="]">]</div>
+                            <div class="key" data-key="\\">\\</div>
+                        </div>
+                        
+                        <div class="key-row">
+                            <div class="key caps" data-key="Caps">Caps</div>
+                            <div class="key" data-key="A">A</div>
+                            <div class="key" data-key="S">S</div>
+                            <div class="key" data-key="D">D</div>
+                            <div class="key" data-key="F">F</div>
+                            <div class="key" data-key="G">G</div>
+                            <div class="key" data-key="H">H</div>
+                            <div class="key" data-key="J">J</div>
+                            <div class="key" data-key="K">K</div>
+                            <div class="key" data-key="L">L</div>
+                            <div class="key" data-key=";">;</div>
+                            <div class="key" data-key="'">'</div>
+                            <div class="key enter" data-key="Enter">Enter</div>
+                        </div>
+                        
+                        <div class="key-row">
+                            <div class="key shift" data-key="Shift">Shift</div>
+                            <div class="key" data-key="Z">Z</div>
+                            <div class="key" data-key="X">X</div>
+                            <div class="key" data-key="C">C</div>
+                            <div class="key" data-key="V">V</div>
+                            <div class="key" data-key="B">B</div>
+                            <div class="key" data-key="N">N</div>
+                            <div class="key" data-key="M">M</div>
+                            <div class="key" data-key=",">,</div>
+                            <div class="key" data-key=".">.</div>
+                            <div class="key" data-key="/">/</div>
+                            <div class="key shift" data-key="Shift">Shift</div>
+                        </div>
+                        
+                        <div class="key-row">
+                            <div class="key ctrl" data-key="Ctrl">Ctrl</div>
+                            <div class="key win" data-key="Win">Win</div>
+                            <div class="key alt" data-key="Alt">Alt</div>
+                            <div class="key space" data-key=" ">Space</div>
+                            <div class="key alt" data-key="Alt">Alt</div>
+                            <div class="key win" data-key="Win">Win</div>
+                            <div class="key" data-key="Context">▤</div>
+                            <div class="key ctrl" data-key="Ctrl">Ctrl</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="challenge-area">
+                    <div class="challenge">
+                        Practice the keyboard shortcut for: <span id="current-shortcut"></span>
+                    </div>
+                    
+                    <div class="shortcut-display" id="shortcut-display">
+                        Press the keys...
+                    </div>
+                    
+                    <div class="feedback" id="feedback"></div>
+                </div>
+            </div>
+            
+            <div class="sidebar">
+                <h3><i class="fas fa-layer-group"></i> Shortcut Categories</h3>
+                <div class="category-tabs">
+                    <button class="category-tab active" data-category="general">
+                        <i class="fas fa-desktop"></i> General Shortcuts
+                    </button>
+                    <button class="category-tab" data-category="browser">
+                        <i class="fas fa-globe"></i> Browser Shortcuts
+                    </button>
+                    <button class="category-tab" data-category="text">
+                        <i class="fas fa-font"></i> Text Editing
+                    </button>
+                    <button class="category-tab" data-category="windows">
+                        <i class="fab fa-windows"></i> Windows OS
+                    </button>
+                    <button class="category-tab" data-category="mac">
+                        <i class="fab fa-apple"></i> macOS
+                    </button>
+                </div>
+                
+                <div class="instructions">
+                    <h4><i class="fas fa-info-circle"></i> How to Use</h4>
+                    <ul>
+                        <li>Select a category from the sidebar</li>
+                        <li>Look at the practice area to see which shortcut to practice</li>
+                        <li>Press the correct key combination on your keyboard</li>
+                        <li>The keys will light up when pressed correctly</li>
+                        <li>You'll get feedback on your accuracy</li>
+                        <li>Press "Show Hint" if you need help with a shortcut</li>
+                        <li>Your score and accuracy are tracked at the top</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>NFNG PowerTool</h3>
+                <p>Your one-stop solution for all online tools. Completely free, forever. New tools added every week!</p>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+                    <li><a href="index.html#tools"><i class="fas fa-chevron-right"></i> Tools</a></li>
+                    <li><a href="index.html#new-features"><i class="fas fa-chevron-right"></i> New Features</a></li>
+                    <li><a href="blog.html"><i class="fas fa-chevron-right"></i> Blog</a></li>
+                    <li><a href="index.html#about"><i class="fas fa-chevron-right"></i> About</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Support</h3>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Help Center</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Privacy Policy</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Terms of Service</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Report Issue</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Connect</h3>
+                <ul class="footer-links">
+                    <li><a href="https://youtube.com/@nfng-v?si=z8EMT9f3tN2AgN9d" target="_blank" rel="noopener noreferrer"><i class="fas fa-chevron-right"></i> YouTube</a></li>
+                    <li><a href="https://www.instagram.com/nfng_v1?igsh=MTdjNmNrbnE1dHdqNA==" target="_blank" rel="noopener noreferrer"><i class="fas fa-chevron-right"></i> Instagram</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Telegram</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2023 NFNG PowerTool. All rights reserved. | New For New Generation</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // DOM elements
+            const keys = document.querySelectorAll('.key');
+            const shortcutDisplay = document.getElementById('shortcut-display');
+            const feedbackEl = document.getElementById('feedback');
+            const scoreEl = document.getElementById('score');
+            const completedEl = document.getElementById('completed');
+            const accuracyEl = document.getElementById('accuracy');
+            const streakEl = document.getElementById('streak');
+            const resetBtn = document.getElementById('resetBtn');
+            const hintBtn = document.getElementById('hintBtn');
+            const currentShortcutEl = document.getElementById('current-shortcut');
+            const categoryTabs = document.querySelectorAll('.category-tab');
+            const themeToggle = document.getElementById('themeToggle');
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const navLinks = document.querySelector('.nav-links');
+            
+            // Practice data organized by categories
+            const shortcuts = {
+                general: [
+                    { name: 'Copy', keys: ['Ctrl', 'C'], description: 'Copy selected content' },
+                    { name: 'Paste', keys: ['Ctrl', 'V'], description: 'Paste copied content' },
+                    { name: 'Cut', keys: ['Ctrl', 'X'], description: 'Cut selected content' },
+                    { name: 'Undo', keys: ['Ctrl', 'Z'], description: 'Undo last action' },
+                    { name: 'Redo', keys: ['Ctrl', 'Y'], description: 'Redo last action' },
+                    { name: 'Save', keys: ['Ctrl', 'S'], description: 'Save current document' },
+                    { name: 'Select All', keys: ['Ctrl', 'A'], description: 'Select all content' },
+                    { name: 'Find', keys: ['Ctrl', 'F'], description: 'Open find dialog' },
+                    { name: 'Print', keys: ['Ctrl', 'P'], description: 'Print current document' },
+                    { name: 'New', keys: ['Ctrl', 'N'], description: 'Create new document/window' }
+                ],
+                browser: [
+                    { name: 'New Tab', keys: ['Ctrl', 'T'], description: 'Open a new browser tab' },
+                    { name: 'Close Tab', keys: ['Ctrl', 'W'], description: 'Close current tab' },
+                    { name: 'Reopen Tab', keys: ['Ctrl', 'Shift', 'T'], description: 'Reopen recently closed tab' },
+                    { name: 'Next Tab', keys: ['Ctrl', 'Tab'], description: 'Switch to next tab' },
+                    { name: 'Previous Tab', keys: ['Ctrl', 'Shift', 'Tab'], description: 'Switch to previous tab' },
+                    { name: 'Refresh', keys: ['Ctrl', 'R'], description: 'Refresh current page' },
+                    { name: 'Hard Refresh', keys: ['Ctrl', 'Shift', 'R'], description: 'Refresh ignoring cache' },
+                    { name: 'Address Bar', keys: ['Ctrl', 'L'], description: 'Focus address bar' },
+                    { name: 'Bookmarks', keys: ['Ctrl', 'Shift', 'B'], description: 'Show/hide bookmarks bar' },
+                    { name: 'History', keys: ['Ctrl', 'H'], description: 'Open history page' }
+                ],
+                text: [
+                    { name: 'Bold', keys: ['Ctrl', 'B'], description: 'Apply bold formatting' },
+                    { name: 'Italic', keys: ['Ctrl', 'I'], description: 'Apply italic formatting' },
+                    { name: 'Underline', keys: ['Ctrl', 'U'], description: 'Apply underline formatting' },
+                    { name: 'Find', keys: ['Ctrl', 'F'], description: 'Open find dialog' },
+                    { name: 'Replace', keys: ['Ctrl', 'H'], description: 'Open find and replace' },
+                    { name: 'Go To', keys: ['Ctrl', 'G'], description: 'Go to specific line or page' },
+                    { name: 'Select Word', keys: ['Ctrl', 'D'], description: 'Select current word' },
+                    { name: 'Select Line', keys: ['Ctrl', 'L'], description: 'Select current line' },
+                    { name: 'Indent', keys: ['Tab'], description: 'Indent selected text' },
+                    { name: 'Outdent', keys: ['Shift', 'Tab'], description: 'Outdent selected text' }
+                ],
+                windows: [
+                    { name: 'Task Manager', keys: ['Ctrl', 'Shift', 'Esc'], description: 'Open Task Manager' },
+                    { name: 'Lock Computer', keys: ['Win', 'L'], description: 'Lock your computer' },
+                    { name: 'Run Dialog', keys: ['Win', 'R'], description: 'Open Run dialog' },
+                    { name: 'File Explorer', keys: ['Win', 'E'], description: 'Open File Explorer' },
+                    { name: 'Settings', keys: ['Win', 'I'], description: 'Open Settings' },
+                    { name: 'Action Center', keys: ['Win', 'A'], description: 'Open Action Center' },
+                    { name: 'Project', keys: ['Win', 'P'], description: 'Open project settings' },
+                    { name: 'Search', keys: ['Win', 'S'], description: 'Open Search' },
+                    { name: 'Virtual Desktops', keys: ['Win', 'Tab'], description: 'Open Task View' },
+                    { name: 'Minimize All', keys: ['Win', 'M'], description: 'Minimize all windows' }
+                ],
+                mac: [
+                    { name: 'Copy', keys: ['Cmd', 'C'], description: 'Copy selected content' },
+                    { name: 'Paste', keys: ['Cmd', 'V'], description: 'Paste copied content' },
+                    { name: 'Cut', keys: ['Cmd', 'X'], description: 'Cut selected content' },
+                    { name: 'Undo', keys: ['Cmd', 'Z'], description: 'Undo last action' },
+                    { name: 'Redo', keys: ['Cmd', 'Shift', 'Z'], description: 'Redo last action' },
+                    { name: 'Save', keys: ['Cmd', 'S'], description: 'Save current document' },
+                    { name: 'Select All', keys: ['Cmd', 'A'], description: 'Select all content' },
+                    { name: 'Find', keys: ['Cmd', 'F'], description: 'Open find dialog' },
+                    { name: 'Hide App', keys: ['Cmd', 'H'], description: 'Hide current application' },
+                    { name: 'Quit App', keys: ['Cmd', 'Q'], description: 'Quit current application' }
+                ]
+            };
+            
+            // State variables
+            let currentCategory = 'general';
+            let currentShortcutIndex = 0;
+            let score = 0;
+            let completed = 0;
+            let correctAttempts = 0;
+            let totalAttempts = 0;
+            let currentStreak = 0;
+            let pressedKeys = new Set();
+            let isPracticing = true;
+            
+            // Initialize the practice
+            initPractice();
+            
+            // Event listeners
+            document.addEventListener('keydown', handleKeyDown);
+            document.addEventListener('keyup', handleKeyUp);
+            resetBtn.addEventListener('click', resetPractice);
+            hintBtn.addEventListener('click', showHint);
+            categoryTabs.forEach(tab => {
+                tab.addEventListener('click', () => switchCategory(tab.dataset.category));
+            });
+            themeToggle.addEventListener('click', toggleTheme);
+            mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+            
+            // Initialize practice
+            function initPractice() {
+                updateShortcutDisplay();
+                updateStats();
+            }
+            
+            // Handle key down events
+            function handleKeyDown(e) {
+                if (!isPracticing) return;
+                
+                const key = getKeyFromEvent(e);
+                pressedKeys.add(key);
+                
+                // Highlight the pressed key
+                highlightKey(key, 'pressed');
+                
+                // Check if the current shortcut is completed
+                checkShortcut();
+            }
+            
+            // Handle key up events
+            function handleKeyUp(e) {
+                const key = getKeyFromEvent(e);
+                pressedKeys.delete(key);
+                
+                // Remove highlight from the key
+                highlightKey(key, null);
+            }
+            
+            // Get standardized key name from keyboard event
+            function getKeyFromEvent(e) {
+                if (e.key === ' ') return 'Space';
+                if (e.key === 'Control') return 'Ctrl';
+                if (e.key === 'Alt') return 'Alt';
+                if (e.key === 'Meta') return currentCategory === 'mac' ? 'Cmd' : 'Win';
+                if (e.key === 'Shift') return 'Shift';
+                if (e.key === 'Enter') return 'Enter';
+                if (e.key === 'Backspace') return 'Backspace';
+                if (e.key === 'Tab') return 'Tab';
+                if (e.key === 'CapsLock') return 'Caps';
+                if (e.key === 'Escape') return 'Esc';
+                if (e.key === 'ContextMenu') return 'Context';
+                
+                // Function keys
+                if (e.key.startsWith('F') && e.key.length > 1) {
+                    const fnNum = parseInt(e.key.substring(1));
+                    if (fnNum >= 1 && fnNum <= 12) return `F${fnNum}`;
+                }
+                
+                // For letter keys, return uppercase
+                if (e.key.length === 1 && e.key.match(/[a-z]/i)) {
+                    return e.key.toUpperCase();
+                }
+                
+                return e.key;
+            }
+            
+            // Highlight a key with a specific class
+            function highlightKey(key, className) {
+                keys.forEach(k => {
+                    if (k.dataset.key === key) {
+                        k.className = 'key';
+                        if (className) {
+                            k.classList.add(className);
+                        }
+                    }
+                });
+            }
+            
+            // Check if the current shortcut is completed
+            function checkShortcut() {
+                const currentShortcut = shortcuts[currentCategory][currentShortcutIndex];
+                const pressedArray = Array.from(pressedKeys);
+                
+                // Check if all required keys are pressed
+                const allKeysPressed = currentShortcut.keys.every(key => 
+                    pressedArray.includes(key)
+                );
+                
+                // Check if no extra keys are pressed
+                const noExtraKeys = pressedArray.every(key => 
+                    currentShortcut.keys.includes(key)
+                );
+                
+                if (allKeysPressed && noExtraKeys) {
+                    // Correct shortcut
+                    correctAttempts++;
+                    totalAttempts++;
+                    currentStreak++;
+                    score += 10 * currentStreak; // Bonus points for streaks
+                    completed++;
+                    
+                    // Highlight the correct keys
+                    currentShortcut.keys.forEach(key => {
+                        highlightKey(key, 'correct');
+                    });
+                    
+                    // Provide feedback
+                    feedbackEl.textContent = `Correct! +${10 * currentStreak} points`;
+                    feedbackEl.className = 'feedback correct';
+                    
+                    // Move to next shortcut after a delay
+                    isPracticing = false;
+                    setTimeout(() => {
+                        currentShortcutIndex = (currentShortcutIndex + 1) % shortcuts[currentCategory].length;
+                        pressedKeys.clear();
+                        updateShortcutDisplay();
+                        isPracticing = true;
+                    }, 1500);
+                    
+                    updateStats();
+                } else if (pressedKeys.size >= currentShortcut.keys.length) {
+                    // Incorrect combination
+                    totalAttempts++;
+                    currentStreak = 0;
+                    
+                    // Highlight the incorrect keys
+                    Array.from(pressedKeys).forEach(key => {
+                        highlightKey(key, 'incorrect');
+                    });
+                    
+                    // Provide feedback
+                    feedbackEl.textContent = 'Incorrect. Try again.';
+                    feedbackEl.className = 'feedback incorrect';
+                    
+                    updateStats();
+                }
+            }
+            
+            // Update the shortcut display
+            function updateShortcutDisplay() {
+                const currentShortcut = shortcuts[currentCategory][currentShortcutIndex];
+                currentShortcutEl.textContent = currentShortcut.name;
+                shortcutDisplay.textContent = currentShortcut.keys.join(' + ');
+                feedbackEl.textContent = '';
+                feedbackEl.className = 'feedback';
+            }
+            
+            // Update statistics
+            function updateStats() {
+                scoreEl.textContent = score;
+                completedEl.textContent = completed;
+                streakEl.textContent = currentStreak;
+                
+                const accuracy = totalAttempts > 0 
+                    ? Math.round((correctAttempts / totalAttempts) * 100) 
+                    : 100;
+                accuracyEl.textContent = `${accuracy}%`;
+            }
+            
+            // Reset practice
+            function resetPractice() {
+                score = 0;
+                completed = 0;
+                correctAttempts = 0;
+                totalAttempts = 0;
+                currentStreak = 0;
+                currentShortcutIndex = 0;
+                pressedKeys.clear();
+                
+                // Remove all highlights
+                keys.forEach(key => {
+                    key.className = 'key';
+                });
+                
+                updateShortcutDisplay();
+                updateStats();
+                
+                feedbackEl.textContent = 'Practice reset. Ready to go!';
+                feedbackEl.className = 'feedback';
+            }
+            
+            // Show hint for current shortcut
+            function showHint() {
+                const currentShortcut = shortcuts[currentCategory][currentShortcutIndex];
+                feedbackEl.textContent = currentShortcut.description;
+                feedbackEl.className = 'feedback hint';
+            }
+            
+            // Switch category
+            function switchCategory(category) {
+                currentCategory = category;
+                currentShortcutIndex = 0;
+                pressedKeys.clear();
+                
+                // Update active tab
+                categoryTabs.forEach(tab => {
+                    if (tab.dataset.category === category) {
+                        tab.classList.add('active');
+                    } else {
+                        tab.classList.remove('active');
+                    }
+                });
+                
+                // Update keyboard for Mac if needed
+                if (category === 'mac') {
+                    document.querySelectorAll('.key[data-key="Win"]').forEach(key => {
+                        key.textContent = 'Cmd';
+                        key.dataset.key = 'Cmd';
+                    });
+                } else {
+                    document.querySelectorAll('.key[data-key="Cmd"]').forEach(key => {
+                        key.textContent = 'Win';
+                        key.dataset.key = 'Win';
+                    });
+                }
+                
+                // Remove all highlights
+                keys.forEach(key => {
+                    key.className = 'key';
+                });
+                
+                updateShortcutDisplay();
+                updateStats();
+                
+                feedbackEl.textContent = `Switched to ${category} shortcuts`;
+                feedbackEl.className = 'feedback';
+            }
+            
+            // Toggle theme
+            function toggleTheme() {
+                document.body.classList.toggle('dark-mode');
+                const themeIcon = themeToggle.querySelector('i');
+                
+                if (document.body.classList.contains('dark-mode')) {
+                    themeIcon.classList.remove('fa-sun');
+                    themeIcon.classList.add('fa-moon');
+                    localStorage.setItem('theme', 'dark');
+                } else {
+                    themeIcon.classList.remove('fa-moon');
+                    themeIcon.classList.add('fa-sun');
+                    localStorage.setItem('theme', 'light');
+                }
+            }
+            
+            // Toggle mobile menu
+            function toggleMobileMenu() {
+                navLinks.classList.toggle('active');
+            }
+            
+            // Check for saved theme preference
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark') {
+                document.body.classList.add('dark-mode');
+                themeToggle.querySelector('i').classList.remove('fa-sun');
+                themeToggle.querySelector('i').classList.add('fa-moon');
+            }
+        });
+    </script>
+</body>
+</html>

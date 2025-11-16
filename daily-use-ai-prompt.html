@@ -1,0 +1,1347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Use AI Prompts | NFNG PowerTool</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0ea5a4;
+            --primary-light: #6ee7e7;
+            --secondary: #0c8f8b;
+            --accent: #ff6a3d;
+            --dark: #0f172a;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --gray-light: #e2e8f0;
+            --success: #10b981;
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --card-shadow: 0 10px 25px rgba(2, 6, 23, 0.1);
+            --glass-bg: rgba(255, 255, 255, 0.25);
+            --glass-border: rgba(255, 255, 255, 0.18);
+            --transition: all 0.3s ease;
+        }
+
+        .dark-mode {
+            --primary: #6ee7e7;
+            --primary-light: #0ea5a4;
+            --secondary: #0c8f8b;
+            --accent: #ff6a3d;
+            --dark: #f8fafc;
+            --light: #0f172a;
+            --gray: #94a3b8;
+            --gray-light: #1e293b;
+            --card-bg: rgba(15, 23, 42, 0.95);
+            --card-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            --glass-bg: rgba(15, 23, 42, 0.5);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            color: var(--dark);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition);
+        }
+
+        .dark-mode body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        }
+        
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 20px;
+            flex: 1;
+        }
+        
+        /* Header */
+        header {
+            position: sticky;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--glass-border);
+            transition: var(--transition);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 800;
+            font-size: 1.8rem;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 12px rgba(14, 165, 164, 0.3);
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.2;
+        }
+
+        .logo-main {
+            font-size: 1.8rem;
+        }
+
+        .logo-sub {
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--gray);
+            letter-spacing: 2px;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            font-size: 1.3rem;
+            color: var(--dark);
+            cursor: pointer;
+            transition: var(--transition);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--card-bg);
+            box-shadow: var(--card-shadow);
+        }
+
+        .theme-toggle:hover {
+            color: var(--primary);
+            transform: rotate(15deg);
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 20px;
+            background: var(--card-bg);
+            color: var(--primary);
+            border-radius: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            box-shadow: var(--card-shadow);
+            backdrop-filter: blur(10px);
+        }
+        
+        .back-btn:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+        
+        .tool-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tool-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--primary-light));
+        }
+        
+        .tool-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .tool-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            color: white;
+            font-size: 1.8rem;
+            box-shadow: 0 8px 20px rgba(14, 165, 164, 0.3);
+        }
+        
+        .tool-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 10px;
+        }
+        
+        .tool-description {
+            color: var(--gray);
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+        
+        .search-container {
+            margin-bottom: 24px;
+            position: relative;
+        }
+        
+        .search-input {
+            width: 100%;
+            padding: 15px 20px 15px 50px;
+            border: 1px solid var(--gray-light);
+            border-radius: 12px;
+            font-size: 16px;
+            outline: none;
+            transition: var(--transition);
+            background: var(--card-bg);
+            color: var(--dark);
+        }
+        
+        .search-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(14, 165, 164, 0.2);
+        }
+        
+        .search-icon {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray);
+        }
+        
+        .categories {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+        
+        .category-btn {
+            padding: 12px 20px;
+            background: var(--light);
+            color: var(--dark);
+            border: 1px solid var(--gray-light);
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: var(--transition);
+            box-shadow: var(--card-shadow);
+        }
+        
+        .category-btn:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+            border-color: var(--primary);
+        }
+        
+        .category-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(14, 165, 164, 0.3);
+        }
+        
+        .prompts-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 20px;
+        }
+        
+        .prompt-card {
+            background: var(--card-bg);
+            border: 1px solid var(--gray-light);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: var(--transition);
+            box-shadow: var(--card-shadow);
+        }
+        
+        .prompt-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(31, 38, 135, 0.2);
+        }
+        
+        .prompt-header {
+            padding: 20px;
+            border-bottom: 1px solid var(--gray-light);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .prompt-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        .prompt-icon {
+            color: var(--gray);
+            transition: transform 0.3s ease;
+        }
+        
+        .prompt-icon.expanded {
+            transform: rotate(180deg);
+        }
+        
+        .prompt-description {
+            padding: 0 20px 20px;
+            color: var(--gray);
+            font-size: 14px;
+        }
+        
+        .prompt-content {
+            padding: 20px;
+            background: var(--light);
+            border-top: 1px solid var(--gray-light);
+            display: none;
+        }
+        
+        .prompt-text {
+            background: var(--card-bg);
+            border: 1px solid var(--gray-light);
+            border-radius: 12px;
+            padding: 20px;
+            font-family: monospace;
+            white-space: pre-wrap;
+            margin-bottom: 16px;
+            max-height: 200px;
+            overflow-y: auto;
+            color: var(--dark);
+        }
+        
+        .copy-btn {
+            padding: 12px 20px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            transition: var(--transition);
+            box-shadow: 0 4px 12px rgba(14, 165, 164, 0.3);
+        }
+        
+        .copy-btn:hover {
+            background: var(--secondary);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(14, 165, 164, 0.4);
+        }
+        
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            margin-top: auto;
+        }
+
+        .dark-mode footer {
+            background: #0a0a1a;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-bottom {
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--primary);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(14, 165, 164, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: var(--transition);
+            z-index: 1000;
+        }
+        
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        @media (max-width: 768px) {
+            .prompts-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .categories {
+                overflow-x: auto;
+                padding-bottom: 8px;
+            }
+
+            .tool-card {
+                padding: 30px;
+            }
+            
+            .tool-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .tool-icon {
+                margin-right: 0;
+                margin-bottom: 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .tool-card {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-bolt"></i>
+                </div>
+                <div class="logo-text">
+                    <span class="logo-main">NFNG PowerTool</span>
+                    <span class="logo-sub">NEW FOR NEW GEN</span>
+                </div>
+            </a>
+            
+            <div class="nav-actions">
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-sun"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <a href="index.html" class="back-btn">
+            <i class="fas fa-arrow-left"></i>
+            Back to Home
+        </a>
+        
+        <div class="tool-card">
+            <div class="tool-header">
+                <div class="tool-icon">
+                    <i class="fas fa-lightbulb"></i>
+                </div>
+                <div>
+                    <h1 class="tool-title">Daily Use AI Prompts</h1>
+                    <p class="tool-description">
+                        Discover 100+ useful AI prompts for everyday tasks. Copy your favorites with one click.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="search-container">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" class="search-input" id="search-input" placeholder="Search prompts...">
+            </div>
+            
+            <div class="categories">
+                <button class="category-btn active" data-category="all">All Categories</button>
+                <button class="category-btn" data-category="study">📚 Study</button>
+                <button class="category-btn" data-category="business">💼 Business</button>
+                <button class="category-btn" data-category="writing">✍️ Writing</button>
+                <button class="category-btn" data-category="social">📱 Social Media</button>
+                <button class="category-btn" data-category="creativity">🎨 Creativity</button>
+                <button class="category-btn" data-category="coding">💻 Coding</button>
+                <button class="category-btn" data-category="lifestyle">🌿 Lifestyle</button>
+            </div>
+            
+            <div class="prompts-container" id="prompts-container">
+                <!-- Prompts will be generated here -->
+            </div>
+        </div>
+    </div>
+    
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toast-message">Prompt copied to clipboard!</span>
+    </div>
+    
+    <footer>
+        <div class="footer-content">
+            <div class="footer-bottom">
+                <p>&copy; 2023 NFNG PowerTool. All rights reserved. | New For New Generation</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Your original 100 prompts JavaScript code goes here EXACTLY as you had it
+        document.addEventListener('DOMContentLoaded', function() {
+            // 100 AI Prompts across all categories - YOUR ORIGINAL CODE
+            const prompts = [
+                // Study & Learning (15 prompts)
+                {
+                    category: 'study',
+                    title: 'Explain Complex Topic Simply',
+                    description: 'Get easy-to-understand explanations of complex subjects',
+                    prompt: 'Explain [topic] as if I\'m 12 years old. Use simple language and relatable examples.'
+                },
+                {
+                    category: 'study',
+                    title: 'Text Summarization',
+                    description: 'Convert long texts into concise bullet points',
+                    prompt: 'Summarize this text into bullet points: [paste text]. Focus on the key ideas and main conclusions.'
+                },
+                {
+                    category: 'study',
+                    title: 'Study Plan Creator',
+                    description: 'Create a personalized study schedule',
+                    prompt: 'Create a 2-week study plan for learning [subject]. Include daily topics, resources, and practice exercises.'
+                },
+                {
+                    category: 'study',
+                    title: 'Flashcard Generator',
+                    description: 'Create study flashcards from your notes',
+                    prompt: 'Create 10 flashcards from these notes: [paste notes]. Format them as question and answer pairs.'
+                },
+                {
+                    category: 'study',
+                    title: 'Research Paper Helper',
+                    description: 'Get help understanding academic papers',
+                    prompt: 'Explain the key findings and methodology of this research paper in simple terms: [paper title or abstract].'
+                },
+                {
+                    category: 'study',
+                    title: 'Language Learning Practice',
+                    description: 'Generate language exercises',
+                    prompt: 'Create 5 conversation practice questions for a beginner learning [language] with English translations.'
+                },
+                {
+                    category: 'study',
+                    title: 'Math Problem Solver',
+                    description: 'Get step-by-step math solutions',
+                    prompt: 'Solve this math problem and explain each step: [math problem].'
+                },
+                {
+                    category: 'study',
+                    title: 'Historical Event Explanation',
+                    description: 'Understand historical events in context',
+                    prompt: 'Explain the historical significance of [event] and its impact on today\'s world.'
+                },
+                {
+                    category: 'study',
+                    title: 'Science Concept Clarifier',
+                    description: 'Understand complex scientific concepts',
+                    prompt: 'Explain [scientific concept] using everyday analogies that a non-scientist would understand.'
+                },
+                {
+                    category: 'study',
+                    title: 'Vocabulary Builder',
+                    description: 'Learn new words with examples',
+                    prompt: 'Provide definitions, synonyms, and example sentences for these 10 advanced vocabulary words: [word list].'
+                },
+                {
+                    category: 'study',
+                    title: 'Essay Outline Generator',
+                    description: 'Create structured essay outlines',
+                    prompt: 'Create a detailed outline for an essay about [topic] with an introduction, 3 main points, and a conclusion.'
+                },
+                {
+                    category: 'study',
+                    title: 'Presentation Preparation',
+                    description: 'Prepare for academic presentations',
+                    prompt: 'Help me prepare a 10-minute presentation about [topic]. Suggest key points and visual aids.'
+                },
+                {
+                    category: 'study',
+                    title: 'Thesis Statement Helper',
+                    description: 'Craft effective thesis statements',
+                    prompt: 'Help me create a strong thesis statement for a paper about [topic] that takes a clear position.'
+                },
+                {
+                    category: 'study',
+                    title: 'Learning Style Assessment',
+                    description: 'Identify optimal learning approaches',
+                    prompt: 'Based on my preference for [learning activities], what learning strategies would work best for me?'
+                },
+                {
+                    category: 'study',
+                    title: 'Exam Preparation',
+                    description: 'Create effective exam study plans',
+                    prompt: 'Create a study plan for my upcoming [subject] exam. Include spaced repetition and practice tests.'
+                },
+
+                // Business & Marketing (15 prompts)
+                {
+                    category: 'business',
+                    title: 'Social Media Campaign',
+                    description: 'Create a targeted social media strategy',
+                    prompt: 'Create a social media campaign for [product] targeting [audience]. Include post ideas, hashtags, and a content calendar.'
+                },
+                {
+                    category: 'business',
+                    title: 'Cold Email Template',
+                    description: 'Write professional outreach emails',
+                    prompt: 'Write a professional cold email offering [service] to [target audience]. Keep it concise and highlight the key benefits.'
+                },
+                {
+                    category: 'business',
+                    title: 'Business Plan Outline',
+                    description: 'Create a structured business plan',
+                    prompt: 'Create an outline for a business plan for a [type of business]. Include executive summary, market analysis, and financial projections.'
+                },
+                {
+                    category: 'business',
+                    title: 'Elevator Pitch',
+                    description: 'Craft a compelling business pitch',
+                    prompt: 'Create a 30-second elevator pitch for my business that explains what we do, who we help, and what makes us unique.'
+                },
+                {
+                    category: 'business',
+                    title: 'SWOT Analysis',
+                    description: 'Analyze business strengths and weaknesses',
+                    prompt: 'Perform a SWOT analysis for a [type of business]. Consider current market conditions and competitors.'
+                },
+                {
+                    category: 'business',
+                    title: 'Marketing Strategy',
+                    description: 'Develop a comprehensive marketing plan',
+                    prompt: 'Develop a marketing strategy for [product/service] targeting [audience] with a budget of [amount].'
+                },
+                {
+                    category: 'business',
+                    title: 'Customer Persona',
+                    description: 'Create detailed customer profiles',
+                    prompt: 'Create a detailed customer persona for [product/service] including demographics, pain points, and motivations.'
+                },
+                {
+                    category: 'business',
+                    title: 'Sales Script',
+                    description: 'Develop effective sales conversations',
+                    prompt: 'Write a sales script for [product/service] that addresses common objections and highlights key benefits.'
+                },
+                {
+                    category: 'business',
+                    title: 'Pricing Strategy',
+                    description: 'Develop competitive pricing models',
+                    prompt: 'Suggest a pricing strategy for [product/service] considering production costs, market rates, and target audience.'
+                },
+                {
+                    category: 'business',
+                    title: 'Business Proposal',
+                    description: 'Create professional business proposals',
+                    prompt: 'Draft a business proposal for [project] including objectives, timeline, budget, and expected outcomes.'
+                },
+                {
+                    category: 'business',
+                    title: 'Competitive Analysis',
+                    description: 'Analyze competitors effectively',
+                    prompt: 'Perform a competitive analysis for [business] focusing on [competitors] and identify opportunities for differentiation.'
+                },
+                {
+                    category: 'business',
+                    title: 'Mission Statement',
+                    description: 'Craft compelling mission statements',
+                    prompt: 'Help me create a mission statement for my [type of business] that reflects our values and purpose.'
+                },
+                {
+                    category: 'business',
+                    title: 'Investor Pitch',
+                    description: 'Prepare for investor presentations',
+                    prompt: 'Create an investor pitch deck outline for [business idea] focusing on problem, solution, market size, and traction.'
+                },
+                {
+                    category: 'business',
+                    title: 'Customer Retention Strategy',
+                    description: 'Improve customer loyalty',
+                    prompt: 'Develop a customer retention strategy for [business] that reduces churn and increases lifetime value.'
+                },
+                {
+                    category: 'business',
+                    title: 'Crisis Management Plan',
+                    description: 'Prepare for business challenges',
+                    prompt: 'Create a crisis management plan for [business] addressing potential PR issues and operational disruptions.'
+                },
+
+                // Writing & Content (15 prompts)
+                {
+                    category: 'writing',
+                    title: 'Blog Post Ideas',
+                    description: 'Generate engaging blog topics',
+                    prompt: 'Generate 10 blog post ideas about [topic] that would appeal to [target audience].'
+                },
+                {
+                    category: 'writing',
+                    title: 'Email Newsletter',
+                    description: 'Create compelling newsletter content',
+                    prompt: 'Write an engaging email newsletter about [topic] for [target audience]. Include a subject line and call to action.'
+                },
+                {
+                    category: 'writing',
+                    title: 'Professional Bio',
+                    description: 'Write a professional biography',
+                    prompt: 'Write a professional bio for a [job title] with [years] of experience in [industry]. Keep it under 150 words.'
+                },
+                {
+                    category: 'writing',
+                    title: 'Product Description',
+                    description: 'Create compelling product copy',
+                    prompt: 'Write a product description for [product] that highlights its features and benefits for [target audience].'
+                },
+                {
+                    category: 'writing',
+                    title: 'Story Ideas',
+                    description: 'Generate creative writing prompts',
+                    prompt: 'Generate 5 creative story ideas in the [genre] genre with unique characters and unexpected plot twists.'
+                },
+                {
+                    category: 'writing',
+                    title: 'Press Release',
+                    description: 'Write professional press releases',
+                    prompt: 'Write a press release announcing [news] for [company]. Use a professional tone and include quotes.'
+                },
+                {
+                    category: 'writing',
+                    title: 'Video Script',
+                    description: 'Create engaging video content',
+                    prompt: 'Write a 2-minute video script about [topic] that keeps viewers engaged and includes a clear call to action.'
+                },
+                {
+                    category: 'writing',
+                    title: 'Poetry Writing',
+                    description: 'Generate creative poetry ideas',
+                    prompt: 'Write a poem about [theme] in the style of [poet or poetry style].'
+                },
+                {
+                    category: 'writing',
+                    title: 'Dialogue Writing',
+                    description: 'Create realistic character conversations',
+                    prompt: 'Write a dialogue between [character 1] and [character 2] about [topic] that reveals their personalities.'
+                },
+                {
+                    category: 'writing',
+                    title: 'Technical Documentation',
+                    description: 'Create clear technical guides',
+                    prompt: 'Write clear, step-by-step instructions for how to [technical process] that a beginner could follow.'
+                },
+                {
+                    category: 'writing',
+                    title: 'Persuasive Essay',
+                    description: 'Write compelling arguments',
+                    prompt: 'Write a persuasive essay about [topic] that uses evidence and logical reasoning to support its position.'
+                },
+                {
+                    category: 'writing',
+                    title: 'Children\'s Story',
+                    description: 'Create engaging stories for kids',
+                    prompt: 'Write a children\'s story about [topic] for [age group] that includes a moral lesson.'
+                },
+                {
+                    category: 'writing',
+                    title: 'Speech Writing',
+                    description: 'Create impactful speeches',
+                    prompt: 'Write a [length] speech about [topic] for [occasion] that engages the audience and delivers a clear message.'
+                },
+                {
+                    category: 'writing',
+                    title: 'Book Outline',
+                    description: 'Structure your book project',
+                    prompt: 'Create a chapter-by-chapter outline for a book about [topic] targeting [audience].'
+                },
+                {
+                    category: 'writing',
+                    title: 'Creative Writing Exercises',
+                    description: 'Practice writing skills',
+                    prompt: 'Suggest 5 creative writing exercises to improve [writing skill] with examples.'
+                },
+
+                // Social Media (15 prompts)
+                {
+                    category: 'social',
+                    title: 'Instagram Captions',
+                    description: 'Create engaging Instagram content',
+                    prompt: 'Write 3 Instagram captions for a post about [topic]. Include relevant hashtags and emojis.'
+                },
+                {
+                    category: 'social',
+                    title: 'Twitter Thread',
+                    description: 'Create an engaging Twitter thread',
+                    prompt: 'Create a Twitter thread about [topic] with 5 tweets. Each tweet should have a clear point and flow logically to the next.'
+                },
+                {
+                    category: 'social',
+                    title: 'YouTube Video Ideas',
+                    description: 'Generate video content ideas',
+                    prompt: 'Generate 5 unique YouTube video title ideas about [topic] that would get high click-through rates.'
+                },
+                {
+                    category: 'social',
+                    title: 'LinkedIn Post',
+                    description: 'Create professional LinkedIn content',
+                    prompt: 'Write a professional LinkedIn post about [topic] that would engage industry professionals in [field].'
+                },
+                {
+                    category: 'social',
+                    title: 'TikTok Script',
+                    description: 'Create engaging short-form video scripts',
+                    prompt: 'Write a 15-second TikTok script about [topic] that would appeal to [target audience].'
+                },
+                {
+                    category: 'social',
+                    title: 'Facebook Ad Copy',
+                    description: 'Write effective Facebook advertisements',
+                    prompt: 'Write 3 versions of Facebook ad copy for [product/service] targeting [audience] with different angles.'
+                },
+                {
+                    category: 'social',
+                    title: 'Pinterest Description',
+                    description: 'Create Pinterest-optimized content',
+                    prompt: 'Write a Pinterest description for [image/content] that includes keywords and a call to action.'
+                },
+                {
+                    category: 'social',
+                    title: 'Social Media Strategy',
+                    description: 'Plan your social media approach',
+                    prompt: 'Create a 30-day social media content strategy for [business] focusing on [platforms] and [goals].'
+                },
+                {
+                    category: 'social',
+                    title: 'Influencer Outreach',
+                    description: 'Connect with social media influencers',
+                    prompt: 'Write an influencer outreach email for [brand] to collaborate with influencers in [niche].'
+                },
+                {
+                    category: 'social',
+                    title: 'Social Media Bio',
+                    description: 'Craft compelling profile bios',
+                    prompt: 'Write 3 variations of a social media bio for [person/business] that highlights key qualities and includes a call to action.'
+                },
+                {
+                    category: 'social',
+                    title: 'Engagement Questions',
+                    description: 'Boost social media interactions',
+                    prompt: 'Generate 10 engaging questions to ask my [platform] followers about [topic] to increase comments and shares.'
+                },
+                {
+                    category: 'social',
+                    title: 'Social Media Audit',
+                    description: 'Evaluate your social media presence',
+                    prompt: 'Create a social media audit checklist for [business] to evaluate performance and identify improvement areas.'
+                },
+                {
+                    category: 'social',
+                    title: 'Crisis Response',
+                    description: 'Handle social media challenges',
+                    prompt: 'Draft 3 potential responses to negative comments on social media about [situation] that maintain professionalism.'
+                },
+                {
+                    category: 'social',
+                    title: 'Hashtag Strategy',
+                    description: 'Develop effective hashtag use',
+                    prompt: 'Suggest 15 relevant and popular hashtags for posts about [topic] on [platform] to increase reach.'
+                },
+                {
+                    category: 'social',
+                    title: 'User-Generated Content',
+                    description: 'Encourage audience participation',
+                    prompt: 'Create a campaign to encourage user-generated content for [brand] with clear guidelines and incentives.'
+                },
+
+                // Creativity & Design (15 prompts)
+                {
+                    category: 'creativity',
+                    title: 'Art Prompt',
+                    description: 'Generate ideas for creative projects',
+                    prompt: 'Write a prompt for MidJourney to create a futuristic city skyline at sunset with flying cars and neon lights.'
+                },
+                {
+                    category: 'creativity',
+                    title: 'Recipe Creation',
+                    description: 'Generate new recipe ideas',
+                    prompt: 'Create a original recipe using [ingredients]. Include measurements, instructions, and cooking time.'
+                },
+                {
+                    category: 'creativity',
+                    title: 'Character Design',
+                    description: 'Create unique character concepts',
+                    prompt: 'Describe a unique character for a [genre] story. Include appearance, personality traits, and backstory.'
+                },
+                {
+                    category: 'creativity',
+                    title: 'World Building',
+                    description: 'Create detailed fictional worlds',
+                    prompt: 'Design a fictional world for a [genre] story. Include geography, culture, technology level, and political system.'
+                },
+                {
+                    category: 'creativity',
+                    title: 'Creative Challenges',
+                    description: 'Generate creative exercise ideas',
+                    prompt: 'Suggest 5 creative challenges or exercises to overcome writer\'s block and generate new ideas.'
+                },
+                {
+                    category: 'creativity',
+                    title: 'Logo Design Ideas',
+                    description: 'Generate logo concepts',
+                    prompt: 'Suggest 5 logo design concepts for a [type of business] that incorporates [elements] and conveys [values].'
+                },
+                {
+                    category: 'creativity',
+                    title: 'Color Palette',
+                    description: 'Create harmonious color schemes',
+                    prompt: 'Suggest a color palette for a [type of project] that evokes [mood/emotion] and includes 5 complementary colors.'
+                },
+                {
+                    category: 'creativity',
+                    title: 'Interior Design',
+                    description: 'Design beautiful spaces',
+                    prompt: 'Suggest an interior design concept for a [room type] in [style] style that maximizes space and functionality.'
+                },
+                {
+                    category: 'creativity',
+                    title: 'Fashion Design',
+                    description: 'Create clothing ideas',
+                    prompt: 'Design 3 outfit ideas for [occasion] in [style] style that incorporate current trends while being wearable.'
+                },
+                {
+                    category: 'creativity',
+                    title: 'Product Design',
+                    description: 'Develop innovative products',
+                    prompt: 'Conceptualize a new product that solves [problem] for [target audience]. Describe its features and design.'
+                },
+                {
+                    category: 'creativity',
+                    title: 'Creative Collaboration',
+                    description: 'Facilitate creative teamwork',
+                    prompt: 'Suggest 3 exercises to help a creative team brainstorm ideas for [project] and overcome creative blocks.'
+                },
+                {
+                    category: 'creativity',
+                    title: 'Photography Concepts',
+                    description: 'Generate photo shoot ideas',
+                    prompt: 'Conceptualize 5 unique photography concepts for [subject] that tell a story and use interesting lighting.'
+                },
+                {
+                    category: 'creativity',
+                    title: 'Music Inspiration',
+                    description: 'Generate musical ideas',
+                    prompt: 'Suggest 5 concepts for [genre] songs that explore [theme] and incorporate [musical elements].'
+                },
+                {
+                    category: 'creativity',
+                    title: 'Creative Writing Prompts',
+                    description: 'Spark creative writing ideas',
+                    prompt: 'Generate 10 creative writing prompts in [genre] that involve [element] and target [audience].'
+                },
+                {
+                    category: 'creativity',
+                    title: 'Art Style Exploration',
+                    description: 'Experiment with different styles',
+                    prompt: 'Describe how to create art in the style of [artist/art movement] focusing on key techniques and characteristics.'
+                },
+
+                // Coding & Tech (15 prompts)
+                {
+                    category: 'coding',
+                    title: 'Code Explanation',
+                    description: 'Understand complex code snippets',
+                    prompt: 'Explain what this code does in simple terms: [paste code]. Break down the key functions and logic.'
+                },
+                {
+                    category: 'coding',
+                    title: 'Debugging Help',
+                    description: 'Get help fixing code errors',
+                    prompt: 'Help me debug this code: [paste code]. The error is [describe error]. Suggest fixes and explain why they work.'
+                },
+                {
+                    category: 'coding',
+                    title: 'Algorithm Explanation',
+                    description: 'Understand complex algorithms',
+                    prompt: 'Explain how the [algorithm name] algorithm works in simple terms with a practical example.'
+                },
+                {
+                    category: 'coding',
+                    title: 'Code Optimization',
+                    description: 'Improve your code efficiency',
+                    prompt: 'How can I optimize this code for better performance: [paste code]. Suggest specific improvements.'
+                },
+                {
+                    category: 'coding',
+                    title: 'Learning Path',
+                    description: 'Create a coding learning plan',
+                    prompt: 'Create a 30-day learning path for mastering [programming language or technology]. Include concepts and projects.'
+                },
+                {
+                    category: 'coding',
+                    title: 'Code Documentation',
+                    description: 'Create clear code documentation',
+                    prompt: 'Generate documentation for this code: [paste code]. Explain its purpose, parameters, and return values.'
+                },
+                {
+                    category: 'coding',
+                    title: 'API Design',
+                    description: 'Plan effective API structures',
+                    prompt: 'Design a REST API for [system] that includes endpoints for [functionality] with appropriate HTTP methods.'
+                },
+                {
+                    category: 'coding',
+                    title: 'Database Schema',
+                    description: 'Design efficient database structures',
+                    prompt: 'Design a database schema for [application] that efficiently handles [data requirements] and relationships.'
+                },
+                {
+                    category: 'coding',
+                    title: 'System Architecture',
+                    description: 'Plan software system design',
+                    prompt: 'Propose a system architecture for [type of application] that scales well and maintains security.'
+                },
+                {
+                    category: 'coding',
+                    title: 'Technical Interview Prep',
+                    description: 'Prepare for coding interviews',
+                    prompt: 'Provide 5 technical interview questions about [concept] with increasingly difficulty and ideal answers.'
+                },
+                {
+                    category: 'coding',
+                    title: 'Code Review',
+                    description: 'Get feedback on your code',
+                    prompt: 'Perform a code review on this snippet: [paste code]. Highlight strengths and suggest improvements.'
+                },
+                {
+                    category: 'coding',
+                    title: 'DevOps Automation',
+                    description: 'Automate development workflows',
+                    prompt: 'Suggest a CI/CD pipeline for [type of project] that includes testing, building, and deployment steps.'
+                },
+                {
+                    category: 'coding',
+                    title: 'Security Best Practices',
+                    description: 'Write secure code',
+                    prompt: 'List 10 security best practices for [type of application] and explain how to implement them.'
+                },
+                {
+                    category: 'coding',
+                    title: 'Tech Stack Selection',
+                    description: 'Choose the right technologies',
+                    prompt: 'Recommend a tech stack for [type of project] considering scalability, developer experience, and maintenance.'
+                },
+                {
+                    category: 'coding',
+                    title: 'Open Source Contribution',
+                    description: 'Get started with open source',
+                    prompt: 'Suggest 5 open source projects in [language/domain] that are beginner-friendly for first-time contributors.'
+                },
+
+                // Lifestyle & Productivity (10 prompts)
+                {
+                    category: 'lifestyle',
+                    title: 'Meal Planning',
+                    description: 'Create healthy meal plans',
+                    prompt: 'Create a 7-day healthy meal plan for [diet type] with breakfast, lunch, and dinner options.'
+                },
+                {
+                    category: 'lifestyle',
+                    title: 'Workout Routine',
+                    description: 'Generate personalized exercise plans',
+                    prompt: 'Create a 4-week workout routine for [fitness goal] with exercises, sets, and reps.'
+                },
+                {
+                    category: 'lifestyle',
+                    title: 'Travel Itinerary',
+                    description: 'Plan detailed travel schedules',
+                    prompt: 'Create a 5-day travel itinerary for [destination] including sights, restaurants, and transportation options.'
+                },
+                {
+                    category: 'lifestyle',
+                    title: 'Budget Planning',
+                    description: 'Create personal budget templates',
+                    prompt: 'Create a monthly budget template for someone earning [income] with expenses for housing, food, transportation, etc.'
+                },
+                {
+                    category: 'lifestyle',
+                    title: 'Mindfulness Exercises',
+                    description: 'Generate relaxation techniques',
+                    prompt: 'Suggest 5 mindfulness exercises or meditation techniques for reducing stress and improving focus.'
+                },
+                {
+                    category: 'lifestyle',
+                    title: 'Morning Routine',
+                    description: 'Create productive morning habits',
+                    prompt: 'Design an ideal morning routine for a [profession] that increases productivity and sets a positive tone for the day.'
+                },
+                {
+                    category: 'lifestyle',
+                    title: 'Time Management',
+                    description: 'Improve your time management',
+                    prompt: 'Suggest 5 time management techniques for someone struggling with [specific challenge] and how to implement them.'
+                },
+                {
+                    category: 'lifestyle',
+                    title: 'Goal Setting',
+                    description: 'Set and achieve meaningful goals',
+                    prompt: 'Help me create SMART goals for [area of life] with actionable steps and milestones.'
+                },
+                {
+                    category: 'lifestyle',
+                    title: 'Relationship Building',
+                    description: 'Improve personal connections',
+                    prompt: 'Suggest 5 activities to strengthen relationships with [family/friends/partner] and improve communication.'
+                },
+                {
+                    category: 'lifestyle',
+                    title: 'Digital Detox',
+                    description: 'Reduce screen time mindfully',
+                    prompt: 'Create a 7-day digital detox plan that gradually reduces screen time while maintaining essential communications.'
+                }
+            ];
+
+            // DOM Elements
+            const promptsContainer = document.getElementById('prompts-container');
+            const searchInput = document.getElementById('search-input');
+            const categoryButtons = document.querySelectorAll('.category-btn');
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toast-message');
+            
+            // Current filter state
+            let currentCategory = 'all';
+            let searchTerm = '';
+
+            // Theme Toggle
+            const themeToggle = document.getElementById('themeToggle');
+            const themeIcon = themeToggle.querySelector('i');
+            
+            // Set light mode as default
+            document.body.classList.remove('dark-mode');
+            themeIcon.classList.remove('fa-moon');
+            themeIcon.classList.add('fa-sun');
+            localStorage.setItem('theme', 'light');
+            
+            themeToggle.addEventListener('click', () => {
+                document.body.classList.toggle('dark-mode');
+                
+                if (document.body.classList.contains('dark-mode')) {
+                    themeIcon.classList.remove('fa-sun');
+                    themeIcon.classList.add('fa-moon');
+                    localStorage.setItem('theme', 'dark');
+                } else {
+                    themeIcon.classList.remove('fa-moon');
+                    themeIcon.classList.add('fa-sun');
+                    localStorage.setItem('theme', 'light');
+                }
+            });
+            
+            // Initialize the prompts
+            function initPrompts() {
+                renderPrompts();
+                setupEventListeners();
+            }
+            
+            // Set up event listeners
+            function setupEventListeners() {
+                // Search input
+                searchInput.addEventListener('input', function() {
+                    searchTerm = this.value.toLowerCase();
+                    renderPrompts();
+                });
+                
+                // Category filters
+                categoryButtons.forEach(button => {
+                    button.addEventListener('click', function() {
+                        categoryButtons.forEach(btn => btn.classList.remove('active'));
+                        this.classList.add('active');
+                        currentCategory = this.dataset.category;
+                        renderPrompts();
+                    });
+                });
+            }
+            
+            // Render prompts based on filters
+            function renderPrompts() {
+                // Clear current prompts
+                promptsContainer.innerHTML = '';
+                
+                // Filter prompts
+                const filteredPrompts = prompts.filter(prompt => {
+                    const matchesCategory = currentCategory === 'all' || prompt.category === currentCategory;
+                    const matchesSearch = searchTerm === '' || 
+                                        prompt.title.toLowerCase().includes(searchTerm) ||
+                                        prompt.description.toLowerCase().includes(searchTerm) ||
+                                        prompt.prompt.toLowerCase().includes(searchTerm);
+                    
+                    return matchesCategory && matchesSearch;
+                });
+                
+                // Display message if no prompts found
+                if (filteredPrompts.length === 0) {
+                    promptsContainer.innerHTML = `
+                        <div style="grid-column: 1 / -1; text-align: center; padding: 40px; color: var(--gray);">
+                            <i class="fas fa-search" style="font-size: 48px; margin-bottom: 16px;"></i>
+                            <h3>No prompts found</h3>
+                            <p>Try a different search term or category</p>
+                        </div>
+                    `;
+                    return;
+                }
+                
+                // Render prompts
+                filteredPrompts.forEach(prompt => {
+                    const promptElement = document.createElement('div');
+                    promptElement.className = 'prompt-card';
+                    promptElement.dataset.category = prompt.category;
+                    
+                    promptElement.innerHTML = `
+                        <div class="prompt-header">
+                            <h3 class="prompt-title">${prompt.title}</h3>
+                            <i class="fas fa-chevron-down prompt-icon"></i>
+                        </div>
+                        <div class="prompt-description">${prompt.description}</div>
+                        <div class="prompt-content">
+                            <div class="prompt-text">${prompt.prompt}</div>
+                            <button class="copy-btn" data-prompt="${escapePrompt(prompt.prompt)}">
+                                <i class="fas fa-copy"></i>
+                                Copy Prompt
+                            </button>
+                        </div>
+                    `;
+                    
+                    promptsContainer.appendChild(promptElement);
+                });
+                
+                // Add event listeners to new elements
+                document.querySelectorAll('.prompt-header').forEach(header => {
+                    header.addEventListener('click', function() {
+                        const content = this.nextElementSibling.nextElementSibling;
+                        const icon = this.querySelector('.prompt-icon');
+                        
+                        if (content.style.display === 'block') {
+                            content.style.display = 'none';
+                            icon.classList.remove('expanded');
+                        } else {
+                            content.style.display = 'block';
+                            icon.classList.add('expanded');
+                        }
+                    });
+                });
+                
+                document.querySelectorAll('.copy-btn').forEach(button => {
+                    button.addEventListener('click', function() {
+                        const promptText = unescapePrompt(this.dataset.prompt);
+                        copyToClipboard(promptText);
+                        showToast('Prompt copied to clipboard!');
+                    });
+                });
+            }
+            
+            // Copy text to clipboard
+            function copyToClipboard(text) {
+                navigator.clipboard.writeText(text).catch(err => {
+                    console.error('Could not copy text: ', err);
+                    // Fallback for older browsers
+                    const textArea = document.createElement('textarea');
+                    textArea.value = text;
+                    document.body.appendChild(textArea);
+                    textArea.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(textArea);
+                });
+            }
+            
+            // Show toast notification
+            function showToast(message) {
+                toastMessage.textContent = message;
+                toast.classList.add('show');
+                
+                setTimeout(() => {
+                    toast.classList.remove('show');
+                }, 3000);
+            }
+            
+            // Escape prompt for HTML data attribute
+            function escapePrompt(text) {
+                return text.replace(/"/g, '&quot;');
+            }
+            
+            // Unescape prompt from HTML data attribute
+            function unescapePrompt(text) {
+                return text.replace(/&quot;/g, '"');
+            }
+            
+            // Initialize the prompts
+            initPrompts();
+        });
+    </script>
+</body>
+</html>

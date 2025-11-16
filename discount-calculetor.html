@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Discount Calculator | NFNG PowerTool</title>
+    <meta name="description" content="Calculate discounts, savings, and final prices with tax. Multiple currency support included.">
+    <meta name="keywords" content="discount calculator, price calculator, savings calculator, tax calculator">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0ea5a4;
+            --primary-light: #6ee7e7;
+            --secondary: #0c8f8b;
+            --accent: #ff6a3d;
+            --dark: #0f172a;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --gray-light: #e2e8f0;
+            --success: #10b981;
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --card-shadow: 0 10px 25px rgba(2, 6, 23, 0.1);
+            --glass-bg: rgba(255, 255, 255, 0.25);
+            --glass-border: rgba(255, 255, 255, 0.18);
+            --transition: all 0.3s ease;
+        }
+
+        .dark-mode {
+            --primary: #6ee7e7;
+            --primary-light: #0ea5a4;
+            --secondary: #0c8f8b;
+            --accent: #ff6a3d;
+            --dark: #f8fafc;
+            --light: #0f172a;
+            --gray: #94a3b8;
+            --gray-light: #1e293b;
+            --card-bg: rgba(15, 23, 42, 0.95);
+            --card-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            --glass-bg: rgba(15, 23, 42, 0.5);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            color: var(--dark);
+            line-height: 1.6;
+            transition: var(--transition);
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .dark-mode body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        }
+
+        /* Header & Navigation */
+        header {
+            position: sticky;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--glass-border);
+            transition: var(--transition);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 800;
+            font-size: 1.8rem;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 12px rgba(14, 165, 164, 0.3);
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.2;
+        }
+
+        .logo-main {
+            font-size: 1.8rem;
+        }
+
+        .logo-sub {
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--gray);
+            letter-spacing: 2px;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            font-size: 1.3rem;
+            color: var(--dark);
+            cursor: pointer;
+            transition: var(--transition);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--card-bg);
+            box-shadow: var(--card-shadow);
+        }
+
+        .theme-toggle:hover {
+            color: var(--primary);
+            transform: rotate(15deg);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--dark);
+            cursor: pointer;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--card-bg);
+            box-shadow: var(--card-shadow);
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .tool-container {
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            background: var(--card-bg);
+            color: var(--primary);
+            border-radius: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            margin-bottom: 30px;
+            transition: var(--transition);
+            box-shadow: var(--card-shadow);
+            backdrop-filter: blur(10px);
+        }
+
+        .back-button:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .tool-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tool-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--primary-light));
+        }
+
+        .tool-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .tool-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            color: white;
+            font-size: 1.8rem;
+            box-shadow: 0 8px 20px rgba(14, 165, 164, 0.3);
+        }
+
+        .tool-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 10px;
+        }
+
+        .tool-description {
+            color: var(--gray);
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        .free-badge {
+            background: linear-gradient(90deg, var(--primary-light), var(--primary));
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-left: 15px;
+        }
+
+        .currency-selector {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .currency-option {
+            flex: 1;
+            text-align: center;
+            padding: 15px;
+            border: 1px solid var(--gray-light);
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+            background: var(--light);
+            color: var(--dark);
+            min-width: 100px;
+        }
+
+        .currency-option:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+            border-color: var(--primary);
+        }
+
+        .currency-option.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(14, 165, 164, 0.3);
+        }
+
+        .input-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        input[type="number"] {
+            width: 100%;
+            padding: 15px 20px;
+            border: 1px solid var(--gray-light);
+            border-radius: 12px;
+            font-size: 16px;
+            transition: var(--transition);
+            background: var(--card-bg);
+            color: var(--dark);
+            font-family: 'Poppins', sans-serif;
+        }
+
+        input[type="number"]:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(14, 165, 164, 0.2);
+        }
+
+        .button {
+            width: 100%;
+            padding: 18px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            background: var(--primary);
+            color: white;
+            margin-top: 10px;
+            box-shadow: 0 8px 20px rgba(14, 165, 164, 0.3);
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .button:hover {
+            background: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(14, 165, 164, 0.4);
+        }
+
+        .result-container {
+            margin-top: 30px;
+            padding: 30px;
+            border-radius: 16px;
+            background: var(--light);
+            display: none;
+            box-shadow: var(--card-shadow);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--gray-light);
+        }
+
+        .result-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .result-label {
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .result-value {
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .savings {
+            color: var(--success);
+        }
+
+        .final-price {
+            font-size: 1.3rem;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px solid var(--primary);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            margin-top: auto;
+        }
+
+        .dark-mode footer {
+            background: #0a0a1a;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-bottom {
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: flex;
+            }
+            
+            .tool-card {
+                padding: 30px;
+            }
+            
+            .tool-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .tool-icon {
+                margin-right: 0;
+                margin-bottom: 15px;
+            }
+            
+            .tool-title {
+                font-size: 1.7rem;
+            }
+            
+            .currency-selector {
+                flex-direction: column;
+            }
+            
+            .currency-option {
+                min-width: auto;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .tool-card {
+                padding: 25px;
+            }
+            
+            .tool-title {
+                font-size: 1.5rem;
+            }
+            
+            .main-content {
+                padding: 20px 15px;
+            }
+            
+            .result-container {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-bolt"></i>
+                </div>
+                <div class="logo-text">
+                    <span class="logo-main">NFNG PowerTool</span>
+                    <span class="logo-sub">NEW FOR NEW GEN</span>
+                </div>
+            </a>
+            
+            <div class="nav-actions">
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-sun"></i>
+                </button>
+                
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="tool-container">
+            <a href="index.html" class="back-button">
+                <i class="fas fa-arrow-left"></i> Back to All Tools
+            </a>
+            
+            <div class="tool-card">
+                <div class="tool-header">
+                    <div class="tool-icon">
+                        <i class="fas fa-percentage"></i>
+                    </div>
+                    <div>
+                        <h1 class="tool-title">Discount Calculator <span class="free-badge">FREE</span></h1>
+                        <p class="tool-description">Calculate discounts, savings, and final prices with tax. Multiple currency support included.</p>
+                    </div>
+                </div>
+                
+                <div class="currency-selector">
+                    <div class="currency-option active" data-currency="USD">
+                        <i class="fas fa-dollar-sign"></i> USD ($)
+                    </div>
+                    <div class="currency-option" data-currency="EUR">
+                        <i class="fas fa-euro-sign"></i> EUR (€)
+                    </div>
+                    <div class="currency-option" data-currency="GBP">
+                        <i class="fas fa-pound-sign"></i> GBP (£)
+                    </div>
+                    <div class="currency-option" data-currency="INR">
+                        <i class="fas fa-rupee-sign"></i> INR (₹)
+                    </div>
+                </div>
+                
+                <div class="input-group">
+                    <label for="original-price">Original Price</label>
+                    <input type="number" id="original-price" placeholder="Enter original price" min="0" step="0.01" value="1000">
+                </div>
+                
+                <div class="input-group">
+                    <label for="discount-percent">Discount Percentage (%)</label>
+                    <input type="number" id="discount-percent" placeholder="Enter discount percentage" min="0" max="100" value="20">
+                </div>
+                
+                <div class="input-group">
+                    <label for="tax-percent">Tax Percentage (%, optional)</label>
+                    <input type="number" id="tax-percent" placeholder="Enter tax percentage" min="0" step="0.01" value="0">
+                </div>
+                
+                <button class="button" id="calculate-button">
+                    <i class="fas fa-calculator"></i> Calculate Discount
+                </button>
+                
+                <div class="result-container" id="result-container">
+                    <div class="result-item">
+                        <span class="result-label">Original Price:</span>
+                        <span class="result-value" id="original-price-result">$1,000.00</span>
+                    </div>
+                    
+                    <div class="result-item">
+                        <span class="result-label">Discount Amount:</span>
+                        <span class="result-value savings" id="discount-amount">-$200.00</span>
+                    </div>
+                    
+                    <div class="result-item">
+                        <span class="result-label">Subtotal:</span>
+                        <span class="result-value" id="subtotal">$800.00</span>
+                    </div>
+                    
+                    <div class="result-item">
+                        <span class="result-label">Tax Amount:</span>
+                        <span class="result-value" id="tax-amount">$0.00</span>
+                    </div>
+                    
+                    <div class="result-item final-price">
+                        <span class="result-label">Final Price:</span>
+                        <span class="result-value" id="final-price">$800.00</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-bottom">
+                <p>&copy; 2023 NFNG PowerTool. All rights reserved. | New For New Generation</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const currencyOptions = document.querySelectorAll('.currency-option');
+            const originalPriceInput = document.getElementById('original-price');
+            const discountPercentInput = document.getElementById('discount-percent');
+            const taxPercentInput = document.getElementById('tax-percent');
+            const calculateButton = document.getElementById('calculate-button');
+            const resultContainer = document.getElementById('result-container');
+            const originalPriceResult = document.getElementById('original-price-result');
+            const discountAmount = document.getElementById('discount-amount');
+            const subtotal = document.getElementById('subtotal');
+            const taxAmount = document.getElementById('tax-amount');
+            const finalPrice = document.getElementById('final-price');
+            
+            // Theme Toggle
+            const themeToggle = document.getElementById('themeToggle');
+            const themeIcon = themeToggle.querySelector('i');
+            
+            // Set light mode as default
+            document.body.classList.remove('dark-mode');
+            themeIcon.classList.remove('fa-moon');
+            themeIcon.classList.add('fa-sun');
+            localStorage.setItem('theme', 'light');
+            
+            themeToggle.addEventListener('click', () => {
+                document.body.classList.toggle('dark-mode');
+                
+                if (document.body.classList.contains('dark-mode')) {
+                    themeIcon.classList.remove('fa-sun');
+                    themeIcon.classList.add('fa-moon');
+                    localStorage.setItem('theme', 'dark');
+                } else {
+                    themeIcon.classList.remove('fa-moon');
+                    themeIcon.classList.add('fa-sun');
+                    localStorage.setItem('theme', 'light');
+                }
+            });
+            
+            let currentCurrency = 'USD';
+            
+            // Currency symbols and formatting
+            const currencyFormats = {
+                'USD': { symbol: '$', decimalPlaces: 2 },
+                'EUR': { symbol: '€', decimalPlaces: 2 },
+                'GBP': { symbol: '£', decimalPlaces: 2 },
+                'INR': { symbol: '₹', decimalPlaces: 2 }
+            };
+            
+            // Set currency
+            currencyOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    currencyOptions.forEach(opt => opt.classList.remove('active'));
+                    this.classList.add('active');
+                    currentCurrency = this.dataset.currency;
+                    calculateDiscount();
+                });
+            });
+            
+            // Calculate discount on button click
+            calculateButton.addEventListener('click', calculateDiscount);
+            
+            // Calculate discount on input change
+            originalPriceInput.addEventListener('input', calculateDiscount);
+            discountPercentInput.addEventListener('input', calculateDiscount);
+            taxPercentInput.addEventListener('input', calculateDiscount);
+            
+            // Format currency function
+            function formatCurrency(amount, currency) {
+                const format = currencyFormats[currency];
+                const formatted = new Intl.NumberFormat('en-IN', {
+                    minimumFractionDigits: format.decimalPlaces,
+                    maximumFractionDigits: format.decimalPlaces
+                }).format(amount);
+                
+                return `${format.symbol}${formatted}`;
+            }
+            
+            // Calculate discount function
+            function calculateDiscount() {
+                const originalPrice = parseFloat(originalPriceInput.value);
+                const discountPercent = parseFloat(discountPercentInput.value);
+                const taxPercent = parseFloat(taxPercentInput.value) || 0;
+                
+                if (!originalPrice || !discountPercent) {
+                    resultContainer.style.display = 'none';
+                    return;
+                }
+                
+                // Calculate discount amount
+                const discountAmountValue = originalPrice * (discountPercent / 100);
+                
+                // Calculate subtotal
+                const subtotalValue = originalPrice - discountAmountValue;
+                
+                // Calculate tax amount
+                const taxAmountValue = subtotalValue * (taxPercent / 100);
+                
+                // Calculate final price
+                const finalPriceValue = subtotalValue + taxAmountValue;
+                
+                // Update results with formatted currency
+                originalPriceResult.textContent = formatCurrency(originalPrice, currentCurrency);
+                discountAmount.textContent = `-${formatCurrency(discountAmountValue, currentCurrency)}`;
+                subtotal.textContent = formatCurrency(subtotalValue, currentCurrency);
+                taxAmount.textContent = formatCurrency(taxAmountValue, currentCurrency);
+                finalPrice.textContent = formatCurrency(finalPriceValue, currentCurrency);
+                
+                // Show results
+                resultContainer.style.display = 'block';
+            }
+            
+            // Calculate discount on page load
+            calculateDiscount();
+        });
+    </script>
+</body>
+</html>

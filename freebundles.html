@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Bundles | NFNG PowerTool</title>
+    <meta name="description" content="Download free video editing packs, photography bundles, LUTs, wallpapers, fonts, and premium software collections.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0ea5a4;
+            --primary-light: #6ee7e7;
+            --secondary: #0c8f8b;
+            --accent: #ff6a3d;
+            --dark: #0f172a;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --gray-light: #e2e8f0;
+            --success: #10b981;
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --card-shadow: 0 10px 25px rgba(2, 6, 23, 0.1);
+            --glass-bg: rgba(255, 255, 255, 0.25);
+            --glass-border: rgba(255, 255, 255, 0.18);
+            --transition: all 0.3s ease;
+        }
+
+        .dark-mode {
+            --primary: #6ee7e7;
+            --primary-light: #0ea5a4;
+            --secondary: #0c8f8b;
+            --accent: #ff6a3d;
+            --dark: #f8fafc;
+            --light: #0f172a;
+            --gray: #94a3b8;
+            --gray-light: #1e293b;
+            --card-bg: rgba(15, 23, 42, 0.95);
+            --card-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            --glass-bg: rgba(15, 23, 42, 0.5);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            color: var(--dark);
+            line-height: 1.6;
+            transition: var(--transition);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        .dark-mode body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        }
+
+        /* Preloader */
+        #preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--light);
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.5s ease;
+        }
+
+        .loader {
+            width: 50px;
+            height: 50px;
+            border: 5px solid var(--gray-light);
+            border-top: 5px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Header & Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--glass-border);
+            transition: var(--transition);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.3rem;
+            box-shadow: 0 4px 12px rgba(14, 165, 164, 0.3);
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.2;
+        }
+
+        .logo-main {
+            font-size: 1.5rem;
+        }
+
+        .logo-sub {
+            font-size: 0.6rem;
+            font-weight: 600;
+            color: var(--gray);
+            letter-spacing: 1.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            position: relative;
+            padding: 8px 0;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--primary);
+            transition: var(--transition);
+            border-radius: 3px;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            color: var(--dark);
+            cursor: pointer;
+            transition: var(--transition);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--card-bg);
+            box-shadow: var(--card-shadow);
+        }
+
+        .theme-toggle:hover {
+            color: var(--primary);
+            transform: rotate(15deg);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.3rem;
+            color: var(--dark);
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--card-bg);
+            box-shadow: var(--card-shadow);
+        }
+
+        /* Main Content */
+        .main-container {
+            max-width: 1000px;
+            margin: 100px auto 60px;
+            padding: 0 20px;
+        }
+
+        .tool-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 20px;
+            background: var(--card-bg);
+            color: var(--primary);
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            margin-right: 20px;
+            transition: var(--transition);
+            box-shadow: var(--card-shadow);
+            backdrop-filter: blur(10px);
+        }
+
+        .back-button:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .tool-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            color: white;
+            font-size: 1.8rem;
+            box-shadow: 0 8px 20px rgba(14, 165, 164, 0.3);
+        }
+
+        .tool-title {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--dark);
+            margin-bottom: 8px;
+        }
+
+        .tool-description {
+            color: var(--gray);
+            font-size: 1.1rem;
+            max-width: 600px;
+        }
+
+        /* Tool Card */
+        .tool-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tool-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--primary-light));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.5s ease;
+        }
+
+        .tool-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        /* Category Styles */
+        .category {
+            margin-bottom: 35px;
+        }
+
+        .category-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--primary-light);
+        }
+
+        .category-emoji {
+            font-size: 28px;
+            margin-right: 15px;
+        }
+
+        .category-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        /* Resource List */
+        .resource-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .resource-item {
+            display: flex;
+            align-items: center;
+            padding: 18px 20px;
+            background: var(--light);
+            border-radius: 12px;
+            transition: var(--transition);
+            box-shadow: var(--card-shadow);
+        }
+
+        .resource-item:hover {
+            background: var(--primary-light);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(31, 38, 135, 0.2);
+        }
+
+        .resource-link {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            flex: 1;
+            transition: var(--transition);
+        }
+
+        .resource-item:hover .resource-link {
+            color: var(--dark);
+        }
+
+        .resource-icon {
+            margin-right: 15px;
+            font-size: 20px;
+            color: var(--primary);
+            transition: var(--transition);
+        }
+
+        .resource-item:hover .resource-icon {
+            transform: scale(1.2);
+        }
+
+        .download-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 10px 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 5px 15px rgba(14, 165, 164, 0.3);
+        }
+
+        .download-btn:hover {
+            background: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(14, 165, 164, 0.4);
+        }
+
+        /* Password Note */
+        .password-note {
+            background: #fffbeb;
+            border-left: 4px solid #f59e0b;
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 30px;
+            display: flex;
+            align-items: center;
+            box-shadow: var(--card-shadow);
+        }
+
+        .password-icon {
+            font-size: 24px;
+            margin-right: 15px;
+            color: #f59e0b;
+        }
+
+        .password-text {
+            color: #78350f;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .dark-mode footer {
+            background: #0a0a1a;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: flex;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: var(--card-bg);
+                backdrop-filter: blur(15px);
+                flex-direction: column;
+                padding: 20px;
+                gap: 15px;
+                transform: translateY(-100%);
+                opacity: 0;
+                transition: var(--transition);
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+                border-top: 1px solid var(--glass-border);
+                z-index: 999;
+            }
+            
+            .nav-links.active {
+                display: flex;
+                transform: translateY(0);
+                opacity: 1;
+            }
+            
+            .tool-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .tool-icon {
+                margin-bottom: 15px;
+            }
+            
+            .resource-item {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 15px;
+            }
+            
+            .download-btn {
+                margin-top: 12px;
+                align-self: flex-end;
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .password-note {
+                flex-direction: column;
+                text-align: center;
+                gap: 10px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .main-container {
+                margin: 80px auto 40px;
+            }
+            
+            .tool-card {
+                padding: 20px;
+            }
+            
+            .category-title {
+                font-size: 1.3rem;
+            }
+            
+            .nav-container {
+                padding: 0 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Preloader -->
+    <div id="preloader">
+        <div class="loader"></div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-bolt"></i>
+                </div>
+                <div class="logo-text">
+                    <span class="logo-main">NFNG PowerTool</span>
+                    <span class="logo-sub">NEW FOR NEW GEN</span>
+                </div>
+            </a>
+            
+            <nav class="nav-links">
+                <a href="index.html"><i class="fas fa-home"></i> Home</a>
+                <a href="index.html#tools"><i class="fas fa-tools"></i> Tools</a>
+                <a href="index.html#new-features"><i class="fas fa-star"></i> Features</a>
+                <a href="blog.html"><i class="fas fa-blog"></i> Blog</a>
+                <a href="index.html#about"><i class="fas fa-info-circle"></i> About</a>
+            </nav>
+            
+            <div class="nav-actions">
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-sun"></i>
+                </button>
+                
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="main-container">
+        <div class="tool-header">
+            <a href="index.html" class="back-button">
+                <i class="fas fa-arrow-left"></i> Back to Home
+            </a>
+            
+            <div class="tool-icon">
+                <i class="fas fa-gift"></i>
+            </div>
+            <div>
+                <h1 class="tool-title">Free Bundles</h1>
+                <p class="tool-description">Download free video editing packs, photography bundles, LUTs, wallpapers, fonts, and premium software collections.</p>
+            </div>
+        </div>
+        
+        <div class="tool-card">
+            <!-- Video Editing Bundles -->
+            <div class="category">
+                <div class="category-header">
+                    <div class="category-emoji">🎬</div>
+                    <h2 class="category-title">Video Editing Bundles</h2>
+                </div>
+                <div class="resource-list">
+                    <div class="resource-item">
+                        <a href="https://drive.google.com/drive/folders/1_D2g1ETDrinFTZgWWY9tNqp5a5vfFrRJ?usp=sharing" class="resource-link" target="_blank">
+                            <span class="resource-icon">📦</span>
+                            Video Editing Bundle
+                        </a>
+                        <a href="https://drive.google.com/drive/folders/1_D2g1ETDrinFTZgWWY9tNqp5a5vfFrRJ?usp=sharing" class="download-btn" target="_blank">
+                            <i class="fas fa-download"></i> Download
+                        </a>
+                    </div>
+                    <div class="resource-item">
+                        <a href="https://drive.google.com/drive/folders/1-0b8dfSE-jPszxfBAN8bHoFxGhOcCKih?usp=sharing" class="resource-link" target="_blank">
+                            <span class="resource-icon">🎞️</span>
+                            Filmora 12
+                        </a>
+                        <a href="https://drive.google.com/drive/folders/1-0b8dfSE-jPszxfBAN8bHoFxGhOcCKih?usp=sharing" class="download-btn" target="_blank">
+                            <i class="fas fa-download"></i> Download
+                        </a>
+                    </div>
+                    <div class="resource-item">
+                        <a href="https://drive.google.com/drive/folders/1dsZl-ExrgBl4JSyRsXJGjaVZWpPNS2W4?usp=sharing" class="resource-link" target="_blank">
+                            <span class="resource-icon">😂</span>
+                            Video Meme Bundle
+                        </a>
+                        <a href="https://drive.google.com/drive/folders/1dsZl-ExrgBl4JSyRsXJGjaVZWpPNS2W4?usp=sharing" class="download-btn" target="_blank">
+                            <i class="fas fa-download"></i> Download
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Photography & Wedding Bundles -->
+            <div class="category">
+                <div class="category-header">
+                    <div class="category-emoji">📸</div>
+                    <h2 class="category-title">Photography & Wedding Bundles</h2>
+                </div>
+                <div class="resource-list">
+                    <div class="resource-item">
+                        <a href="https://drive.google.com/drive/folders/1FyRzZ39KQUnkI9Om8uonHp-J9y0Qp-VG?usp=sharing" class="resource-link" target="_blank">
+                            <span class="resource-icon">📷</span>
+                            Photography & Wedding Bundle
+                        </a>
+                        <a href="https://drive.google.com/drive/folders/1FyRzZ39KQUnkI9Om8uonHp-J9y0Qp-VG?usp=sharing" class="download-btn" target="_blank">
+                            <i class="fas fa-download"></i> Download
+                        </a>
+                    </div>
+                    <div class="resource-item">
+                        <a href="https://drive.google.com/file/d/1ZhViFY6E4dvfHmHfweWVd0ddg-CH3QEY/view" class="resource-link" target="_blank">
+                            <span class="resource-icon">🏛️</span>
+                            Studio Background
+                        </a>
+                        <a href="https://drive.google.com/file/d/1ZhViFY6E4dvfHmHfweWVd0ddg-CH3QEY/view" class="download-btn" target="_blank">
+                            <i class="fas fa-download"></i> Download
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Wallpapers & Backgrounds -->
+            <div class="category">
+                <div class="category-header">
+                    <div class="category-emoji">🖼️</div>
+                    <h2 class="category-title">Wallpapers & Backgrounds</h2>
+                </div>
+                <div class="resource-list">
+                    <div class="resource-item">
+                        <a href="https://drive.google.com/drive/folders/1CFBwPxIOhmVLrWQVcAiPyo4hMGNgjw2i?usp=sharing" class="resource-link" target="_blank">
+                            <span class="resource-icon">✨</span>
+                            50,000+ 3D Wallpapers
+                        </a>
+                        <a href="https://drive.google.com/drive/folders/1CFBwPxIOhmVLrWQVcAiPyo4hMGNgjw2i?usp=sharing" class="download-btn" target="_blank">
+                            <i class="fas fa-download"></i> Download
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- LUTs, Presets & Actions -->
+            <div class="category">
+                <div class="category-header">
+                    <div class="category-emoji">🎨</div>
+                    <h2 class="category-title">LUTs, Presets & Actions</h2>
+                </div>
+                <div class="resource-list">
+                    <div class="resource-item">
+                        <a href="https://drive.google.com/file/d/1Sg7wlgRiQHkJpRs_r4OM4gY-9ghOu4-2/view?usp=drive_link" class="resource-link" target="_blank">
+                            <span class="resource-icon">🎭</span>
+                            Mix Cinematic Colors Actions
+                        </a>
+                        <a href="https://drive.google.com/file/d/1Sg7wlgRiQHkJpRs_r4OM4gY-9ghOu4-2/view?usp=drive_link" class="download-btn" target="_blank">
+                            <i class="fas fa-download"></i> Download
+                        </a>
+                    </div>
+                    <div class="resource-item">
+                        <a href="https://drive.google.com/drive/folders/1KoCal2E5s9qxn731zlE4N9jjzEcSx6fr?usp=sharing" class="resource-link" target="_blank">
+                            <span class="resource-icon">🎥</span>
+                            Cinematic LUTs Pack
+                        </a>
+                        <a href="https://drive.google.com/drive/folders/1KoCal2E5s9qxn731zlE4N9jjzEcSx6fr?usp=sharing" class="download-btn" target="_blank">
+                            <i class="fas fa-download"></i> Download
+                        </a>
+                    </div>
+                    <div class="resource-item">
+                        <a href="https://drive.google.com/file/d/16gD6AvNcEUc08ziaJSF58LUrvQ3rag0d/view?usp=drive_link" class="resource-link" target="_blank">
+                            <span class="resource-icon">🖼️</span>
+                            Lightroom Presets 2023
+                        </a>
+                        <a href="https://drive.google.com/file/d/16gD6AvNcEUc08ziaJSF58LUrvQ3rag0d/view?usp=drive_link" class="download-btn" target="_blank">
+                            <i class="fas fa-download"></i> Download
+                        </a>
+                    </div>
+                    <div class="resource-item">
+                        <a href="https://drive.google.com/file/d/1IyyROiOocDKXHTdH8CQu-x3P4D3gg1V5/view?usp=drive_link" class="resource-link" target="_blank">
+                            <span class="resource-icon">⚡</span>
+                            Photoshop 20,000+ Actions
+                        </a>
+                        <a href="https://drive.google.com/file/d/1IyyROiOocDKXHTdH8CQu-x3P4D3gg1V5/view?usp=drive_link" class="download-btn" target="_blank">
+                            <i class="fas fa-download"></i> Download
+                        </a>
+                    </div>
+                    <div class="resource-item">
+                        <a href="https://drive.google.com/file/d/1f50a1YQWWNXI4xDoZ-7K6uX2sxf0Jip2/view?usp=drive_link" class="resource-link" target="_blank">
+                            <span class="resource-icon">📹</span>
+                            Video Presets Shop 2380 LUTs
+                        </a>
+                        <a href="https://drive.google.com/file/d/1f50a1YQWWNXI4xDoZ-7K6uX2sxf0Jip2/view?usp=drive_link" class="download-btn" target="_blank">
+                            <i class="fas fa-download"></i> Download
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Fonts & Design Resources -->
+            <div class="category">
+                <div class="category-header">
+                    <div class="category-emoji">🖋️</div>
+                    <h2 class="category-title">Fonts & Design Resources</h2>
+                </div>
+                <div class="resource-list">
+                    <div class="resource-item">
+                        <a href="https://drive.google.com/file/d/1rDAk7dBiCX5SeoIUsXrVbNoJ_vIPiTe0/view?usp=drive_link" class="resource-link" target="_blank">
+                            <span class="resource-icon">🔤</span>
+                            Finesse Fonts 2000+
+                        </a>
+                        <a href="https://drive.google.com/file/d/1rDAk7dBiCX5SeoIUsXrVbNoJ_vIPiTe0/view?usp=drive_link" class="download-btn" target="_blank">
+                            <i class="fas fa-download"></i> Download
+                        </a>
+                    </div>
+                    <div class="resource-item">
+                        <a href="https://drive.google.com/file/d/1kWYJOrkp7Hu1gz1dVl3g_M8EZJfZRsI7/view?usp=drive_link" class="resource-link" target="_blank">
+                            <span class="resource-icon">🇮🇳</span>
+                            Indian Fonts 2023
+                        </a>
+                        <a href="https://drive.google.com/file/d/1kWYJOrkp7Hu1gz1dVl3g_M8EZJfZRsI7/view?usp=drive_link" class="download-btn" target="_blank">
+                            <i class="fas fa-download"></i> Download
+                        </a>
+                    </div>
+                    <div class="resource-item">
+                        <a href="https://drive.google.com/file/d/1mjYoFPKThbAuw1OVI_NuM3qQHxiwfZbA/view?usp=drive_link" class="resource-link" target="_blank">
+                            <span class="resource-icon">📘</span>
+                            Facebook Cover Templates
+                        </a>
+                        <a href="https://drive.google.com/file/d/1mjYoFPKThbAuw1OVI_NuM3qQHxiwfZbA/view?usp=drive_link" class="download-btn" target="_blank">
+                            <i class="fas fa-download"></i> Download
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Software (Adobe, Corel, etc.) -->
+            <div class="category">
+                <div class="category-header">
+                    <div class="category-emoji">🛠️</div>
+                    <h2 class="category-title">Software (Adobe, Corel, etc.)</h2>
+                </div>
+                <div class="resource-list">
+                    <div class="resource-item">
+                        <a href="https://7pd4zl-my.sharepoint.com/:f:/g/personal/godigitalkart_7pd4zl_onmicrosoft_com/EsIk10PzeJlJk_OHhAO819sB5EUwbREF6C2DDHu9h7U_vA?e=igFZQQ" class="resource-link" target="_blank">
+                            <span class="resource-icon">🎨</span>
+                            Adobe Softwares 2023/24
+                        </a>
+                        <a href="https://7pd4zl-my.sharepoint.com/:f:/g/personal/godigitalkart_7pd4zl_onmicrosoft_com/EsIk10PzeJlJk_OHhAO819sB5EUwbREF6C2DDHu9h7U_vA?e=igFZQQ" class="download-btn" target="_blank">
+                            <i class="fas fa-download"></i> Download
+                        </a>
+                    </div>
+                    <div class="resource-item">
+                        <a href="https://drive.google.com/file/d/1SeKkPmnGbYX0aqAqfFBU1vPoKKiSwGS5/view" class="resource-link" target="_blank">
+                            <span class="resource-icon">🖌️</span>
+                            Adobe Photoshop 2023
+                        </a>
+                        <a href="https://drive.google.com/file/d/1SeKkPmnGbYX0aqAqfFBU1vPoKKiSwGS5/view" class="download-btn" target="_blank">
+                            <i class="fas fa-download"></i> Download
+                        </a>
+                    </div>
+                    <div class="resource-item">
+                        <a href="https://drive.google.com/file/d/1d71EHAbBp7YXnCeHBLip0n7BEtW1Vk_S/view" class="resource-link" target="_blank">
+                            <span class="resource-icon">🖼️</span>
+                            Adobe Lightroom Classic 2023
+                        </a>
+                        <a href="https://drive.google.com/file/d/1d71EHAbBp7YXnCeHBLip0n7BEtW1Vk_S/view" class="download-btn" target="_blank">
+                            <i class="fas fa-download"></i> Download
+                        </a>
+                    </div>
+                    <div class="resource-item">
+                        <a href="https://drive.google.com/file/d/1dTUZ5bQwZhp9ebNikbw1VXvNswLnFmWP/view" class="resource-link" target="_blank">
+                            <span class="resource-icon">🎬</span>
+                            Adobe Premiere Pro 2023
+                        </a>
+                        <a href="https://drive.google.com/file/d/1dTUZ5bQwZhp9ebNikbw1VXvNswLnFmWP/view" class="download-btn" target="_blank">
+                            <i class="fas fa-download"></i> Download
+                        </a>
+                    </div>
+                    <div class="resource-item">
+                        <a href="https://drive.google.com/file/d/1mlP7vO1ezw-bQbJLW6pzSrZy6DrL_OHb/view" class="resource-link" target="_blank">
+                            <span class="resource-icon">✨</span>
+                            Adobe After Effects 2023
+                        </a>
+                        <a href="https://drive.google.com/file/d/1mlP7vO1ezw-bQbJLW6pzSrZy6DrL_OHb/view" class="download-btn" target="_blank">
+                            <i class="fas fa-download"></i> Download
+                        </a>
+                    </div>
+                    <div class="resource-item">
+                        <a href="https://drive.google.com/file/d/1sRXOw_gBRnSZAIo9pDkJcvK5icGeHi1S/view" class="resource-link" target="_blank">
+                            <span class="resource-icon">🖍️</span>
+                            Corel 2023
+                        </a>
+                        <a href="https://drive.google.com/file/d/1sRXOw_gBRnSZAIo9pDkJcvK5icGeHi1S/view" class="download-btn" target="_blank">
+                            <i class="fas fa-download"></i> Download
+                        </a>
+                    </div>
+                    <div class="resource-item">
+                        <a href="https://drive.google.com/file/d/1FwnwFbjZpuStk7RA2sdzUpkrrQjaJ5n8/view?usp=drive_link" class="resource-link" target="_blank">
+                            <span class="resource-icon">✏️</span>
+                            Corel Draw 2022
+                        </a>
+                        <a href="https://drive.google.com/file/d/1FwnwFbjZpuStk7RA2sdzUpkrrQjaJ5n8/view?usp=drive_link" class="download-btn" target="_blank">
+                            <i class="fas fa-download"></i> Download
+                        </a>
+                    </div>
+                    <div class="resource-item">
+                        <a href="https://drive.google.com/file/d/1k6w3EQH9nZle1yAm9SX-EwP3THOWl0hf/view" class="resource-link" target="_blank">
+                            <span class="resource-icon">📒</span>
+                            Album Formula 3.0
+                        </a>
+                        <a href="https://drive.google.com/file/d/1k6w3EQH9nZle1yAm9SX-EwP3THOWl0hf/view" class="download-btn" target="_blank">
+                            <i class="fas fa-download"></i> Download
+                        </a>
+                    </div>
+                    <div class="resource-item">
+                        <a href="https://drive.google.com/file/d/1ltQl7yg4rGiNPuoq9OpuJbXXVXKzCnt9/view?usp=drive_link" class="resource-link" target="_blank">
+                            <span class="resource-icon">🌟</span>
+                            Portraiture Plugin
+                        </a>
+                        <a href="https://drive.google.com/file/d/1ltQl7yg4rGiNPuoq9OpuJbXXVXKzCnt9/view?usp=drive_link" class="download-btn" target="_blank">
+                            <i class="fas fa-download"></i> Download
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- PSD Templates, T-Shirt Designs & Extras -->
+            <div class="category">
+                <div class="category-header">
+                    <div class="category-emoji">📂</div>
+                    <h2 class="category-title">PSD Templates, T-Shirt Designs & Extras</h2>
+                </div>
+                <div class="resource-list">
+                    <div class="resource-item">
+                        <a href="https://drive.google.com/drive/u/0/mobile/folders/11SisYlmiSKAB_pjeIGlltDsrGaxRYfdG" class="resource-link" target="_blank">
+                            <span class="resource-icon">📝</span>
+                            PSD Templates
+                        </a>
+                        <a href="https://drive.google.com/drive/u/0/mobile/folders/11SisYlmiSKAB_pjeIGlltDsrGaxRYfdG" class="download-btn" target="_blank">
+                            <i class="fas fa-download"></i> Download
+                        </a>
+                    </div>
+                    <div class="resource-item">
+                        <a href="https://drive.google.com/drive/folders/1UqV_EhM2Utgs1_ztS-yMLKHQ-IfMGTTp" class="resource-link" target="_blank">
+                            <span class="resource-icon">👕</span>
+                            T-Shirt Designs
+                        </a>
+                        <a href="https://drive.google.com/drive/folders/1UqV_EhM2Utgs1_ztS-yMLKHQ-IfMGTTp" class="download-btn" target="_blank">
+                            <i class="fas fa-download"></i> Download
+                        </a>
+                    </div>
+                    <div class="resource-item">
+                        <a href="https://drive.google.com/file/d/1ndGnokza3VqwAi0dl7_tbZH9HgB28pda/view?usp=drive_link" class="resource-link" target="_blank">
+                            <span class="resource-icon">💑</span>
+                            Digital Cartoon Couple PSD
+                        </a>
+                        <a href="https://drive.google.com/file/d/1ndGnokza3VqwAi0dl7_tbZH9HgB28pda/view?usp=drive_link" class="download-btn" target="_blank">
+                            <i class="fas fa-download"></i> Download
+                        </a>
+                    </div>
+                    <div class="resource-item">
+                        <a href="https://drive.google.com/drive/folders/1vClAUwvT1AhFgS1QKPeL9Q9XhgCFeWM_?usp=sharing" class="resource-link" target="_blank">
+                            <span class="resource-icon">🆕</span>
+                            Photoshop Beta
+                        </a>
+                        <a href="https://drive.google.com/drive/folders/1vClAUwvT1AhFgS1QKPeL9Q9XhgCFeWM_?usp=sharing" class="download-btn" target="_blank">
+                            <i class="fas fa-download"></i> Download
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="password-note">
+                <div class="password-icon">🔑</div>
+                <div class="password-text">Teaser file password: Lucifer Morningstar</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-bottom">
+            <p>&copy; 2023 NFNG PowerTool. All rights reserved. | New For New Generation</p>
+        </div>
+    </footer>
+
+    <script>
+        // Preloader
+        window.addEventListener('load', function() {
+            const preloader = document.getElementById('preloader');
+            preloader.style.opacity = '0';
+            setTimeout(() => {
+                preloader.style.display = 'none';
+            }, 500);
+        });
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.querySelector('.nav-links');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.nav-links') && !e.target.closest('.mobile-menu-btn')) {
+                navLinks.classList.remove('active');
+            }
+        });
+
+        // Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = themeToggle.querySelector('i');
+        
+        // Set light mode as default
+        document.body.classList.remove('dark-mode');
+        themeIcon.classList.remove('fa-moon');
+        themeIcon.classList.add('fa-sun');
+        localStorage.setItem('theme', 'light');
+        
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            
+            if (document.body.classList.contains('dark-mode')) {
+                themeIcon.classList.remove('fa-sun');
+                themeIcon.classList.add('fa-moon');
+                localStorage.setItem('theme', 'dark');
+            } else {
+                themeIcon.classList.remove('fa-moon');
+                themeIcon.classList.add('fa-sun');
+                localStorage.setItem('theme', 'light');
+            }
+        });
+    </script>
+</body>
+</html>

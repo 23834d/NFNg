@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMI Calculator | NFNG PowerTool</title>
+    <meta name="description" content="Calculate your Body Mass Index (BMI) with our free BMI Calculator. Check if you're underweight, normal, overweight, or obese.">
+    <meta name="keywords" content="bmi calculator, body mass index, weight calculator, health calculator">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0ea5a4;
+            --primary-light: #6ee7e7;
+            --secondary: #0c8f8b;
+            --accent: #ff6a3d;
+            --dark: #0f172a;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --gray-light: #e2e8f0;
+            --success: #10b981;
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --card-shadow: 0 10px 25px rgba(2, 6, 23, 0.1);
+            --glass-bg: rgba(255, 255, 255, 0.25);
+            --glass-border: rgba(255, 255, 255, 0.18);
+            --transition: all 0.3s ease;
+        }
+
+        .dark-mode {
+            --primary: #6ee7e7;
+            --primary-light: #0ea5a4;
+            --secondary: #0c8f8b;
+            --accent: #ff6a3d;
+            --dark: #f8fafc;
+            --light: #0f172a;
+            --gray: #94a3b8;
+            --gray-light: #1e293b;
+            --card-bg: rgba(15, 23, 42, 0.95);
+            --card-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            --glass-bg: rgba(15, 23, 42, 0.5);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            color: var(--dark);
+            line-height: 1.6;
+            transition: var(--transition);
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .dark-mode body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        }
+
+        /* Header & Navigation */
+        header {
+            position: sticky;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--glass-border);
+            transition: var(--transition);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 800;
+            font-size: 1.8rem;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 12px rgba(14, 165, 164, 0.3);
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.2;
+        }
+
+        .logo-main {
+            font-size: 1.8rem;
+        }
+
+        .logo-sub {
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--gray);
+            letter-spacing: 2px;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            font-size: 1.3rem;
+            color: var(--dark);
+            cursor: pointer;
+            transition: var(--transition);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--card-bg);
+            box-shadow: var(--card-shadow);
+        }
+
+        .theme-toggle:hover {
+            color: var(--primary);
+            transform: rotate(15deg);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--dark);
+            cursor: pointer;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--card-bg);
+            box-shadow: var(--card-shadow);
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .tool-container {
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            background: var(--card-bg);
+            color: var(--primary);
+            border-radius: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            margin-bottom: 30px;
+            transition: var(--transition);
+            box-shadow: var(--card-shadow);
+            backdrop-filter: blur(10px);
+        }
+
+        .back-button:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .tool-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tool-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--primary-light));
+        }
+
+        .tool-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .tool-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            color: white;
+            font-size: 1.8rem;
+            box-shadow: 0 8px 20px rgba(14, 165, 164, 0.3);
+        }
+
+        .tool-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .tool-description {
+            color: var(--gray);
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+
+        .units-toggle {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .unit-option {
+            flex: 1;
+            text-align: center;
+            padding: 15px;
+            border: 1px solid var(--gray-light);
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+            background: var(--light);
+            color: var(--dark);
+        }
+
+        .unit-option.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(14, 165, 164, 0.3);
+        }
+
+        .input-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        input[type="number"] {
+            width: 100%;
+            padding: 15px 20px;
+            border: 1px solid var(--gray-light);
+            border-radius: 12px;
+            font-size: 16px;
+            transition: var(--transition);
+            background: var(--card-bg);
+            color: var(--dark);
+            font-family: 'Poppins', sans-serif;
+        }
+
+        input[type="number"]:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(14, 165, 164, 0.2);
+        }
+
+        .button {
+            width: 100%;
+            padding: 18px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            background: var(--primary);
+            color: white;
+            margin-top: 10px;
+            box-shadow: 0 8px 20px rgba(14, 165, 164, 0.3);
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .button:hover {
+            background: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(14, 165, 164, 0.4);
+        }
+
+        .result-container {
+            margin-top: 30px;
+            padding: 30px;
+            border-radius: 16px;
+            background: var(--card-bg);
+            text-align: center;
+            display: none;
+            box-shadow: var(--card-shadow);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+        }
+
+        .bmi-value {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            color: var(--primary);
+            line-height: 1;
+        }
+
+        .bmi-category {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 25px;
+        }
+
+        .bmi-scale {
+            display: flex;
+            height: 30px;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 25px 0;
+            box-shadow: var(--card-shadow);
+        }
+
+        .scale-segment {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 600;
+            color: white;
+            transition: var(--transition);
+        }
+
+        .scale-segment:hover {
+            transform: scale(1.05);
+        }
+
+        .scale-underweight { background: linear-gradient(135deg, #3b82f6, #60a5fa); }
+        .scale-normal { background: linear-gradient(135deg, #10b981, #34d399); }
+        .scale-overweight { background: linear-gradient(135deg, #f59e0b, #fbbf24); }
+        .scale-obese { background: linear-gradient(135deg, #ef4444, #f87171); }
+
+        .scale-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: var(--gray);
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .health-tips {
+            margin-top: 25px;
+            padding: 20px;
+            background: var(--light);
+            border-radius: 12px;
+            text-align: left;
+        }
+
+        .health-tips h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+
+        .health-tips ul {
+            padding-left: 20px;
+        }
+
+        .health-tips li {
+            margin-bottom: 10px;
+            color: var(--gray);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            margin-top: auto;
+        }
+
+        .dark-mode footer {
+            background: #0a0a1a;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-bottom {
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: flex;
+            }
+            
+            .tool-card {
+                padding: 30px;
+            }
+            
+            .tool-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .tool-icon {
+                margin-right: 0;
+                margin-bottom: 15px;
+            }
+            
+            .tool-title {
+                font-size: 1.7rem;
+            }
+            
+            .bmi-value {
+                font-size: 3rem;
+            }
+            
+            .units-toggle {
+                flex-direction: column;
+            }
+            
+            .bmi-scale {
+                height: 25px;
+            }
+            
+            .scale-segment {
+                font-size: 10px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .tool-card {
+                padding: 25px;
+            }
+            
+            .tool-title {
+                font-size: 1.5rem;
+            }
+            
+            .bmi-value {
+                font-size: 2.5rem;
+            }
+            
+            .main-content {
+                padding: 20px 15px;
+            }
+            
+            .bmi-scale {
+                flex-direction: column;
+                height: auto;
+            }
+            
+            .scale-segment {
+                padding: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-bolt"></i>
+                </div>
+                <div class="logo-text">
+                    <span class="logo-main">NFNG PowerTool</span>
+                    <span class="logo-sub">NEW FOR NEW GEN</span>
+                </div>
+            </a>
+            
+            <div class="nav-actions">
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-sun"></i>
+                </button>
+                
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="tool-container">
+            <a href="index.html" class="back-button">
+                <i class="fas fa-arrow-left"></i> Back to All Tools
+            </a>
+            
+            <div class="tool-card">
+                <div class="tool-header">
+                    <div class="tool-icon">
+                        <i class="fas fa-weight-scale"></i>
+                    </div>
+                    <h1 class="tool-title">BMI Calculator</h1>
+                </div>
+                
+                <p class="tool-description">Calculate your Body Mass Index (BMI) to check if you're underweight, normal weight, overweight, or obese. BMI is a simple measurement that helps assess health risks.</p>
+                
+                <div class="units-toggle">
+                    <div class="unit-option active" id="metric-option">
+                        <i class="fas fa-ruler"></i> Metric (kg/cm)
+                    </div>
+                    <div class="unit-option" id="imperial-option">
+                        <i class="fas fa-ruler-combined"></i> Imperial (lbs/in)
+                    </div>
+                </div>
+                
+                <div id="metric-inputs">
+                    <div class="input-group">
+                        <label for="height-cm">Height (cm)</label>
+                        <input type="number" id="height-cm" placeholder="Enter height in cm" min="50" max="250" value="170">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="weight-kg">Weight (kg)</label>
+                        <input type="number" id="weight-kg" placeholder="Enter weight in kg" min="10" max="300" value="70">
+                    </div>
+                </div>
+                
+                <div id="imperial-inputs" style="display: none;">
+                    <div class="input-group">
+                        <label for="height-ft">Height (feet)</label>
+                        <input type="number" id="height-ft" placeholder="Feet" min="3" max="7" value="5">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="height-in">Height (inches)</label>
+                        <input type="number" id="height-in" placeholder="Inches" min="0" max="11" value="7">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="weight-lbs">Weight (pounds)</label>
+                        <input type="number" id="weight-lbs" placeholder="Enter weight in lbs" min="50" max="600" value="154">
+                    </div>
+                </div>
+                
+                <button class="button" id="calculate-button">
+                    <i class="fas fa-calculator"></i> Calculate BMI
+                </button>
+                
+                <div class="result-container" id="result-container">
+                    <div class="bmi-value" id="bmi-value">--</div>
+                    <div class="bmi-category" id="bmi-category">--</div>
+                    
+                    <div class="bmi-scale">
+                        <div class="scale-segment scale-underweight">Underweight</div>
+                        <div class="scale-segment scale-normal">Normal</div>
+                        <div class="scale-segment scale-overweight">Overweight</div>
+                        <div class="scale-segment scale-obese">Obese</div>
+                    </div>
+                    
+                    <div class="scale-labels">
+                        <span>&lt; 18.5</span>
+                        <span>18.5 - 24.9</span>
+                        <span>25 - 29.9</span>
+                        <span>30+</span>
+                    </div>
+                    
+                    <div class="health-tips" id="health-tips">
+                        <h3>Health Tips</h3>
+                        <ul>
+                            <li>Maintain a balanced diet with plenty of fruits and vegetables</li>
+                            <li>Engage in regular physical activity (at least 150 minutes per week)</li>
+                            <li>Stay hydrated by drinking enough water throughout the day</li>
+                            <li>Get adequate sleep (7-9 hours per night for adults)</li>
+                            <li>Consult with a healthcare professional for personalized advice</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-bottom">
+                <p>&copy; 2023 NFNG PowerTool. All rights reserved. | New For New Generation</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const metricOption = document.getElementById('metric-option');
+            const imperialOption = document.getElementById('imperial-option');
+            const metricInputs = document.getElementById('metric-inputs');
+            const imperialInputs = document.getElementById('imperial-inputs');
+            const calculateButton = document.getElementById('calculate-button');
+            const resultContainer = document.getElementById('result-container');
+            const bmiValue = document.getElementById('bmi-value');
+            const bmiCategory = document.getElementById('bmi-category');
+            const healthTips = document.getElementById('health-tips');
+            
+            // Theme Toggle
+            const themeToggle = document.getElementById('themeToggle');
+            const themeIcon = themeToggle.querySelector('i');
+            
+            // Set light mode as default
+            document.body.classList.remove('dark-mode');
+            themeIcon.classList.remove('fa-moon');
+            themeIcon.classList.add('fa-sun');
+            localStorage.setItem('theme', 'light');
+            
+            themeToggle.addEventListener('click', () => {
+                document.body.classList.toggle('dark-mode');
+                
+                if (document.body.classList.contains('dark-mode')) {
+                    themeIcon.classList.remove('fa-sun');
+                    themeIcon.classList.add('fa-moon');
+                    localStorage.setItem('theme', 'dark');
+                } else {
+                    themeIcon.classList.remove('fa-moon');
+                    themeIcon.classList.add('fa-sun');
+                    localStorage.setItem('theme', 'light');
+                }
+            });
+            
+            // Set default values for imperial inputs based on metric defaults
+            document.getElementById('height-ft').value = 5;
+            document.getElementById('height-in').value = 7;
+            document.getElementById('weight-lbs').value = 154;
+            
+            // Calculate BMI on page load
+            calculateBMI();
+            
+            // Toggle between metric and imperial units
+            metricOption.addEventListener('click', function() {
+                metricOption.classList.add('active');
+                imperialOption.classList.remove('active');
+                metricInputs.style.display = 'block';
+                imperialInputs.style.display = 'none';
+                calculateBMI();
+            });
+            
+            imperialOption.addEventListener('click', function() {
+                imperialOption.classList.add('active');
+                metricOption.classList.remove('active');
+                metricInputs.style.display = 'none';
+                imperialInputs.style.display = 'block';
+                calculateBMI();
+            });
+            
+            // Add event listeners to all input fields
+            document.querySelectorAll('input').forEach(input => {
+                input.addEventListener('input', calculateBMI);
+            });
+            
+            // Calculate BMI function
+            function calculateBMI() {
+                let height, weight, bmi;
+                
+                if (metricOption.classList.contains('active')) {
+                    // Metric calculation
+                    const heightCm = parseFloat(document.getElementById('height-cm').value);
+                    const weightKg = parseFloat(document.getElementById('weight-kg').value);
+                    
+                    if (!heightCm || !weightKg || heightCm <= 0 || weightKg <= 0) {
+                        bmiValue.textContent = '--';
+                        bmiCategory.textContent = 'Enter valid values';
+                        resultContainer.style.display = 'none';
+                        return;
+                    }
+                    
+                    height = heightCm / 100; // Convert cm to m
+                    weight = weightKg;
+                    bmi = weight / (height * height);
+                } else {
+                    // Imperial calculation
+                    const heightFt = parseFloat(document.getElementById('height-ft').value);
+                    const heightIn = parseFloat(document.getElementById('height-in').value);
+                    const weightLbs = parseFloat(document.getElementById('weight-lbs').value);
+                    
+                    if (!heightFt || !heightIn || !weightLbs || heightFt <= 0 || heightIn < 0 || weightLbs <= 0) {
+                        bmiValue.textContent = '--';
+                        bmiCategory.textContent = 'Enter valid values';
+                        resultContainer.style.display = 'none';
+                        return;
+                    }
+                    
+                    height = (heightFt * 12) + heightIn; // Convert to total inches
+                    weight = weightLbs;
+                    bmi = (weight / (height * height)) * 703;
+                }
+                
+                // Round BMI to one decimal place
+                bmi = Math.round(bmi * 10) / 10;
+                
+                // Determine BMI category
+                let category, color;
+                
+                if (bmi < 18.5) {
+                    category = 'Underweight';
+                    color = '#3b82f6';
+                } else if (bmi >= 18.5 && bmi < 25) {
+                    category = 'Normal weight';
+                    color = '#10b981';
+                } else if (bmi >= 25 && bmi < 30) {
+                    category = 'Overweight';
+                    color = '#f59e0b';
+                } else {
+                    category = 'Obese';
+                    color = '#ef4444';
+                }
+                
+                // Update results
+                bmiValue.textContent = bmi;
+                bmiCategory.textContent = category;
+                bmiCategory.style.color = color;
+                
+                // Show results
+                resultContainer.style.display = 'block';
+            }
+        });
+    </script>
+</body>
+</html>

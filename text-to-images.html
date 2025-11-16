@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Text to Images - NFNG PowerTool | Convert Text to Beautiful Images</title>
+    <meta name="description" content="Convert your text into beautiful, customizable images with our free Text to Images tool. Perfect for social media, presentations, and more.">
+    <meta name="keywords" content="text to image, text converter, image generator, social media images, free online tool">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        :root {
+            --primary: #0ea5a4;
+            --primary-light: #6ee7e7;
+            --secondary: #0c8f8b;
+            --accent: #ff6a3d;
+            --dark: #0f172a;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --gray-light: #e2e8f0;
+            --success: #10b981;
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --card-shadow: 0 10px 25px rgba(2, 6, 23, 0.1);
+            --glass-bg: rgba(255, 255, 255, 0.25);
+            --glass-border: rgba(255, 255, 255, 0.18);
+            --transition: all 0.3s ease;
+        }
+
+        .dark-mode {
+            --primary: #6ee7e7;
+            --primary-light: #0ea5a4;
+            --secondary: #0c8f8b;
+            --accent: #ff6a3d;
+            --dark: #f8fafc;
+            --light: #0f172a;
+            --gray: #94a3b8;
+            --gray-light: #1e293b;
+            --card-bg: rgba(15, 23, 42, 0.95);
+            --card-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            --glass-bg: rgba(15, 23, 42, 0.5);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            color: var(--dark);
+            line-height: 1.6;
+            transition: var(--transition);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .dark-mode body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        }
+
+        /* Header & Navigation */
+        header {
+            position: relative;
+            width: 100%;
+            z-index: 1000;
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--glass-border);
+            transition: var(--transition);
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 12px rgba(14, 165, 164, 0.3);
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.2;
+        }
+
+        .logo-main {
+            font-size: 1.5rem;
+        }
+
+        .logo-sub {
+            font-size: 0.6rem;
+            font-weight: 600;
+            color: var(--gray);
+            letter-spacing: 1.5px;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            color: var(--dark);
+            cursor: pointer;
+            transition: var(--transition);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--card-bg);
+            box-shadow: var(--card-shadow);
+        }
+
+        .theme-toggle:hover {
+            color: var(--primary);
+            transform: rotate(15deg);
+        }
+
+        .back-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .back-btn:hover {
+            background: var(--secondary);
+            transform: translateY(-3px);
+        }
+
+        /* Main Container */
+        .container {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: var(--card-shadow);
+            max-width: 1000px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .tool-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .tool-title {
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 2.5rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .tool-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.8rem;
+            box-shadow: 0 8px 20px rgba(14, 165, 164, 0.3);
+        }
+
+        .tool-description {
+            color: var(--gray);
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+            font-weight: 500;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .app-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .controls {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .preview {
+            flex: 1;
+            min-width: 300px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(5px);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: var(--card-shadow);
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        input, select, button, textarea {
+            width: 100%;
+            padding: 14px;
+            border-radius: 10px;
+            border: 2px solid var(--gray-light);
+            font-size: 1rem;
+            transition: var(--transition);
+            background: var(--card-bg);
+            color: var(--dark);
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(14, 165, 164, 0.2);
+        }
+
+        button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            transition: var(--transition);
+        }
+
+        button:hover {
+            background: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        button.secondary {
+            background: var(--gray-light);
+            color: var(--dark);
+        }
+
+        button.secondary:hover {
+            background: var(--gray);
+            color: white;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .color-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .color-preview {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            border: 2px solid var(--gray-light);
+            transition: var(--transition);
+        }
+
+        .color-preview:hover {
+            transform: scale(1.1);
+        }
+
+        .image-preview {
+            width: 100%;
+            min-height: 300px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--gray-light);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .image-preview:hover {
+            transform: scale(1.02);
+        }
+
+        #text-preview {
+            padding: 30px;
+            text-align: center;
+            max-width: 100%;
+            word-wrap: break-word;
+            transition: var(--transition);
+        }
+
+        .download-btn {
+            background: var(--success);
+            margin-top: 10px;
+            padding: 16px;
+            width: 100%;
+        }
+
+        .download-btn:hover {
+            background: #0d966b;
+        }
+
+        .download-btn:disabled {
+            background: var(--gray);
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .preset-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        .preset-btn {
+            flex: 1;
+            min-width: 120px;
+            padding: 10px;
+            font-size: 0.9rem;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .social-icons a {
+            color: var(--primary);
+            font-size: 1.5rem;
+            transition: var(--transition);
+        }
+
+        .social-icons a:hover {
+            color: var(--accent);
+            transform: translateY(-5px);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 40px 20px 20px;
+            border-radius: 15px;
+            margin-top: 50px;
+        }
+
+        .dark-mode footer {
+            background: #0a0a1a;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--primary-light);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: var(--gray);
+            text-decoration: none;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-light);
+            transform: translateX(5px);
+        }
+
+        .footer-links a i {
+            font-size: 0.8rem;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .app-container {
+                flex-direction: column;
+            }
+            
+            .controls, .preview {
+                width: 100%;
+            }
+            
+            .options-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .tool-title {
+                font-size: 2rem;
+            }
+            
+            .tool-icon {
+                width: 50px;
+                height: 50px;
+                font-size: 1.5rem;
+            }
+            
+            .nav-container {
+                padding: 0 15px;
+            }
+            
+            .logo-main {
+                font-size: 1.3rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .container {
+                padding: 20px;
+            }
+            
+            .tool-title {
+                font-size: 1.8rem;
+            }
+            
+            .form-group {
+                padding: 15px;
+            }
+            
+            .preset-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-bolt"></i>
+                </div>
+                <div class="logo-text">
+                    <span class="logo-main">NFNG PowerTool</span>
+                    <span class="logo-sub">NEW FOR NEW GEN</span>
+                </div>
+            </a>
+            
+            <div class="nav-actions">
+                <a href="index.html" class="back-btn">
+                    <i class="fas fa-arrow-left"></i> Back to Tools
+                </a>
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-sun"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="tool-header">
+            <h1 class="tool-title">
+                <div class="tool-icon">
+                    <i class="fas fa-image"></i>
+                </div>
+                Text to Images
+            </h1>
+            <p class="tool-description">Convert your text into beautiful, customizable images perfect for social media, presentations, and more</p>
+        </div>
+        
+        <div class="app-container">
+            <div class="controls">
+                <div class="form-group">
+                    <label for="text-input">Enter Your Text</label>
+                    <textarea id="text-input" placeholder="Type or paste your text here...">Create stunning images from text!</textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label>Customization Options</label>
+                    <div class="options-grid">
+                        <div class="option-group">
+                            <label for="font-family">Font Family</label>
+                            <select id="font-family">
+                                <option value="Arial, sans-serif">Arial</option>
+                                <option value="'Poppins', sans-serif" selected>Poppins</option>
+                                <option value="Georgia, serif">Georgia</option>
+                                <option value="'Courier New', monospace">Courier New</option>
+                                <option value="Verdana, sans-serif">Verdana</option>
+                                <option value="'Times New Roman', serif">Times New Roman</option>
+                                <option value="Impact, sans-serif">Impact</option>
+                            </select>
+                        </div>
+                        
+                        <div class="option-group">
+                            <label for="font-size">Font Size</label>
+                            <select id="font-size">
+                                <option value="24">24px</option>
+                                <option value="32" selected>32px</option>
+                                <option value="48">48px</option>
+                                <option value="64">64px</option>
+                                <option value="72">72px</option>
+                                <option value="96">96px</option>
+                            </select>
+                        </div>
+                        
+                        <div class="option-group">
+                            <label for="text-color">Text Color</label>
+                            <div class="color-group">
+                                <input type="color" id="text-color" value="#0ea5a4">
+                                <div class="color-preview" id="text-color-preview" style="background-color: #0ea5a4"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="option-group">
+                            <label for="bg-color">Background Color</label>
+                            <div class="color-group">
+                                <input type="color" id="bg-color" value="#f8fafc">
+                                <div class="color-preview" id="bg-color-preview" style="background-color: #f8fafc"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="option-group">
+                            <label for="text-align">Text Alignment</label>
+                            <select id="text-align">
+                                <option value="center" selected>Center</option>
+                                <option value="left">Left</option>
+                                <option value="right">Right</option>
+                            </select>
+                        </div>
+                        
+                        <div class="option-group">
+                            <label for="font-weight">Font Weight</label>
+                            <select id="font-weight">
+                                <option value="300">Light</option>
+                                <option value="400">Regular</option>
+                                <option value="600" selected>Semi-Bold</option>
+                                <option value="700">Bold</option>
+                                <option value="800">Extra Bold</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="preset-buttons">
+                        <button class="preset-btn secondary" data-preset="social">Social Media</button>
+                        <button class="preset-btn secondary" data-preset="quote">Quote Style</button>
+                        <button class="preset-btn secondary" data-preset="minimal">Minimal</button>
+                    </div>
+                </div>
+                
+                <button id="generate-image" class="generate-btn">
+                    <i class="fas fa-magic"></i> Generate Image
+                </button>
+            </div>
+            
+            <div class="preview">
+                <div class="form-group">
+                    <label>Image Preview</label>
+                    <div class="image-preview">
+                        <div id="text-preview">Create stunning images from text!</div>
+                    </div>
+                    <button id="download-image" class="download-btn" disabled>
+                        <i class="fas fa-download"></i> Download Image
+                    </button>
+                </div>
+                
+                <div class="social-icons">
+                    <a href="https://www.instagram.com/nfng_v1?igsh=MTdjNmNrbnE1dHdqNA==" title="Share on Instagram" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i></a>
+                    <a href="#" title="Share on Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" title="Share on Facebook"><i class="fab fa-facebook"></i></a>
+                    <a href="#" title="Share on Pinterest"><i class="fab fa-pinterest"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>NFNG PowerTool</h3>
+                <p>Your one-stop solution for all online tools. Completely free, forever. New tools added every week!</p>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+                    <li><a href="index.html#tools"><i class="fas fa-chevron-right"></i> All Tools</a></li>
+                    <li><a href="index.html#new-features"><i class="fas fa-chevron-right"></i> New Features</a></li>
+                    <li><a href="blog.html"><i class="fas fa-chevron-right"></i> Blog</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Support</h3>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Help Center</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Privacy Policy</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Terms of Service</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Report Issue</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Connect</h3>
+                <ul class="footer-links">
+                    <li><a href="https://youtube.com/@nfng-v?si=z8EMT9f3tN2AgN9d" target="_blank" rel="noopener noreferrer"><i class="fas fa-chevron-right"></i> YouTube</a></li>
+                    <li><a href="https://www.instagram.com/nfng_v1?igsh=MTdjNmNrbnE1dHdqNA==" target="_blank" rel="noopener noreferrer"><i class="fas fa-chevron-right"></i> Instagram</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Telegram</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2023 NFNG PowerTool. All rights reserved. | New For New Generation</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const generateBtn = document.getElementById('generate-image');
+            const downloadBtn = document.getElementById('download-image');
+            const textPreview = document.getElementById('text-preview');
+            const themeToggle = document.getElementById('themeToggle');
+            const themeIcon = themeToggle.querySelector('i');
+            
+            // Get all input elements
+            const textInput = document.getElementById('text-input');
+            const fontFamily = document.getElementById('font-family');
+            const fontSize = document.getElementById('font-size');
+            const textColor = document.getElementById('text-color');
+            const textColorPreview = document.getElementById('text-color-preview');
+            const bgColor = document.getElementById('bg-color');
+            const bgColorPreview = document.getElementById('bg-color-preview');
+            const textAlign = document.getElementById('text-align');
+            const fontWeight = document.getElementById('font-weight');
+            const presetButtons = document.querySelectorAll('.preset-btn');
+            
+            // Theme Toggle
+            // Set light mode as default
+            document.body.classList.remove('dark-mode');
+            themeIcon.classList.remove('fa-moon');
+            themeIcon.classList.add('fa-sun');
+            localStorage.setItem('theme', 'light');
+            
+            themeToggle.addEventListener('click', () => {
+                document.body.classList.toggle('dark-mode');
+                
+                if (document.body.classList.contains('dark-mode')) {
+                    themeIcon.classList.remove('fa-sun');
+                    themeIcon.classList.add('fa-moon');
+                    localStorage.setItem('theme', 'dark');
+                } else {
+                    themeIcon.classList.remove('fa-moon');
+                    themeIcon.classList.add('fa-sun');
+                    localStorage.setItem('theme', 'light');
+                }
+                
+                // Update preview to reflect theme changes
+                updatePreview();
+            });
+            
+            // Update color previews
+            textColor.addEventListener('input', function() {
+                textColorPreview.style.backgroundColor = textColor.value;
+                updatePreview();
+            });
+            
+            bgColor.addEventListener('input', function() {
+                bgColorPreview.style.backgroundColor = bgColor.value;
+                updatePreview();
+            });
+            
+            // Update preview when any option changes
+            const inputs = [textInput, fontFamily, fontSize, textAlign, fontWeight];
+            inputs.forEach(input => {
+                input.addEventListener('input', updatePreview);
+            });
+            
+            // Preset buttons
+            presetButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const preset = this.dataset.preset;
+                    applyPreset(preset);
+                });
+            });
+            
+            // Generate image on button click
+            generateBtn.addEventListener('click', generateImage);
+            downloadBtn.addEventListener('click', downloadImage);
+            
+            function updatePreview() {
+                textPreview.textContent = textInput.value || "Your text will appear here";
+                textPreview.style.fontFamily = fontFamily.value;
+                textPreview.style.fontSize = `${fontSize.value}px`;
+                textPreview.style.color = textColor.value;
+                textPreview.style.backgroundColor = bgColor.value;
+                textPreview.style.textAlign = textAlign.value;
+                textPreview.style.fontWeight = fontWeight.value;
+                textPreview.style.padding = '30px';
+                textPreview.style.borderRadius = '10px';
+                textPreview.style.width = '100%';
+                textPreview.style.minHeight = '200px';
+                textPreview.style.display = 'flex';
+                textPreview.style.alignItems = 'center';
+                textPreview.style.justifyContent = textAlign.value;
+            }
+            
+            function applyPreset(preset) {
+                switch(preset) {
+                    case 'social':
+                        fontFamily.value = "'Poppins', sans-serif";
+                        fontSize.value = "48";
+                        textColor.value = "#ffffff";
+                        bgColor.value = "#0ea5a4";
+                        textAlign.value = "center";
+                        fontWeight.value = "700";
+                        break;
+                    case 'quote':
+                        fontFamily.value = "Georgia, serif";
+                        fontSize.value = "32";
+                        textColor.value = "#333333";
+                        bgColor.value = "#f8fafc";
+                        textAlign.value = "center";
+                        fontWeight.value = "400";
+                        textInput.value = textInput.value ? `"${textInput.value}"` : '"Your quote here"';
+                        break;
+                    case 'minimal':
+                        fontFamily.value = "Arial, sans-serif";
+                        fontSize.value = "24";
+                        textColor.value = "#000000";
+                        bgColor.value = "#ffffff";
+                        textAlign.value = "left";
+                        fontWeight.value = "400";
+                        break;
+                }
+                
+                // Update color previews
+                textColorPreview.style.backgroundColor = textColor.value;
+                bgColorPreview.style.backgroundColor = bgColor.value;
+                
+                updatePreview();
+            }
+            
+            function generateImage() {
+                // Update preview first
+                updatePreview();
+                
+                // Use html2canvas to convert the text preview to an image
+                html2canvas(textPreview, {
+                    backgroundColor: bgColor.value,
+                    scale: 2, // Higher quality
+                    useCORS: true
+                }).then(canvas => {
+                    // Convert canvas to data URL
+                    const imageData = canvas.toDataURL('image/png');
+                    
+                    // Create an image element for preview
+                    const previewContainer = document.querySelector('.image-preview');
+                    previewContainer.innerHTML = '';
+                    const imgElement = document.createElement('img');
+                    imgElement.src = imageData;
+                    imgElement.alt = 'Text to Image Result';
+                    imgElement.style.maxWidth = '100%';
+                    imgElement.style.borderRadius = '10px';
+                    previewContainer.appendChild(imgElement);
+                    
+                    // Enable download button
+                    downloadBtn.disabled = false;
+                    downloadBtn.dataset.imageData = imageData;
+                    
+                    // Add success message
+                    const successMsg = document.createElement('p');
+                    successMsg.textContent = 'Image generated successfully!';
+                    successMsg.style.color = 'var(--success)';
+                    successMsg.style.marginTop = '10px';
+                    successMsg.style.fontWeight = '600';
+                    previewContainer.appendChild(successMsg);
+                }).catch(error => {
+                    console.error('Error generating image:', error);
+                    alert('There was an error generating the image. Please try again.');
+                });
+            }
+            
+            function downloadImage() {
+                const imageData = downloadBtn.dataset.imageData;
+                if (!imageData) return;
+                
+                // Create a temporary link for downloading
+                const link = document.createElement('a');
+                link.href = imageData;
+                link.download = `text-image-${Date.now()}.png`;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+            }
+            
+            // Initialize preview
+            updatePreview();
+        });
+    </script>
+</body>
+</html>

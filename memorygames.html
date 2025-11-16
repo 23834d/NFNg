@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brain Games Collection</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: #333;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        header {
+            text-align: center;
+            padding: 25px;
+            background: linear-gradient(135deg, #2575fc 0%, #6a11cb 100%);
+            color: white;
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .game-selector {
+            display: flex;
+            justify-content: center;
+            background: #f8f9fa;
+            padding: 15px;
+            border-bottom: 2px solid #e0e0e0;
+            flex-wrap: wrap;
+        }
+        
+        .game-btn {
+            background: white;
+            border: none;
+            padding: 12px 25px;
+            margin: 5px 10px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: all 0.3s;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            color: #2575fc;
+        }
+        
+        .game-btn:hover {
+            background: #2575fc;
+            color: white;
+            transform: translateY(-3px);
+        }
+        
+        .game-btn.active {
+            background: #6a11cb;
+            color: white;
+        }
+        
+        .game-btn i {
+            margin-right: 8px;
+            font-size: 1.2rem;
+        }
+        
+        .game-area {
+            padding: 30px;
+            min-height: 500px;
+        }
+        
+        .game-content {
+            display: none;
+        }
+        
+        .game-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .game-header {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #2575fc;
+        }
+        
+        /* Tic-Tac-Toe Styles */
+        .tic-tac-toe {
+            text-align: center;
+        }
+        
+        .board {
+            display: grid;
+            grid-template-columns: repeat(3, 100px);
+            grid-template-rows: repeat(3, 100px);
+            gap: 10px;
+            margin: 0 auto 20px;
+            max-width: 320px;
+        }
+        
+        .cell {
+            background: #f0f0f0;
+            border-radius: 5px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2.5rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .cell:hover {
+            background: #e0e0e0;
+        }
+        
+        .cell.x {
+            color: #2575fc;
+        }
+        
+        .cell.o {
+            color: #6a11cb;
+        }
+        
+        .status {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            font-weight: bold;
+            color: #6a11cb;
+        }
+        
+        /* Sudoku Styles */
+        .sudoku {
+            text-align: center;
+        }
+        
+        .sudoku-grid {
+            display: grid;
+            grid-template-columns: repeat(9, 40px);
+            grid-template-rows: repeat(9, 40px);
+            gap: 1px;
+            margin: 0 auto 20px;
+            border: 2px solid #333;
+            background-color: #333;
+        }
+        
+        .sudoku-cell {
+            background: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.2rem;
+            border: 1px solid #ccc;
+            user-select: none;
+        }
+        
+        .sudoku-cell.fixed {
+            background-color: #f0f0f0;
+            font-weight: bold;
+        }
+        
+        .sudoku-cell.selected {
+            background-color: #d0e6ff;
+        }
+        
+        .sudoku-cell.error {
+            background-color: #ffcccc;
+        }
+        
+        .sudoku-cell:nth-child(3n) {
+            border-right: 2px solid #333;
+        }
+        
+        .sudoku-cell:nth-child(9n) {
+            border-right: 1px solid #ccc;
+        }
+        
+        .sudoku-controls {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .number-btn {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+        
+        /* Word Scramble Styles */
+        .word-scramble {
+            text-align: center;
+        }
+        
+        .scrambled-word {
+            font-size: 2.5rem;
+            letter-spacing: 5px;
+            margin: 20px 0;
+            font-weight: bold;
+            color: #6a11cb;
+            background: #f0f0f0;
+            padding: 15px;
+            border-radius: 10px;
+            display: inline-block;
+            min-width: 300px;
+        }
+        
+        .guess-input {
+            padding: 12px 20px;
+            font-size: 1.2rem;
+            width: 300px;
+            border: 2px solid #6a11cb;
+            border-radius: 50px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .difficulty-selector {
+            margin-bottom: 15px;
+        }
+        
+        /* Memory Match Styles */
+        .memory-game {
+            text-align: center;
+        }
+        
+        .memory-board {
+            display: grid;
+            grid-template-columns: repeat(4, 100px);
+            grid-template-rows: repeat(3, 100px);
+            gap: 10px;
+            margin: 0 auto 20px;
+            max-width: 440px;
+        }
+        
+        .memory-card {
+            background: #6a11cb;
+            border-radius: 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 0;
+            cursor: pointer;
+            transform-style: preserve-3d;
+            transition: transform 0.5s;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .memory-card.flipped {
+            transform: rotateY(180deg);
+            background: white;
+            color: #6a11cb;
+            border: 2px solid #6a11cb;
+            font-size: 1.8rem;
+        }
+        
+        .memory-card.matched {
+            background: #4caf50;
+            color: white;
+            border: none;
+        }
+        
+        /* Buttons */
+        button {
+            background: #2575fc;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: all 0.3s;
+            margin: 5px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        button:hover {
+            background: #6a11cb;
+            transform: translateY(-3px);
+        }
+        
+        .game-buttons {
+            margin-top: 20px;
+        }
+        
+        .game-info {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+        
+        .moves, .timer {
+            background: #f0f0f0;
+            padding: 10px 20px;
+            border-radius: 50px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            color: #6a11cb;
+        }
+        
+        .message {
+            margin-top: 15px;
+            font-weight: bold;
+            color: #6a11cb;
+            min-height: 24px;
+        }
+        
+        .success {
+            color: #4caf50;
+        }
+        
+        .error {
+            color: #f44336;
+        }
+        
+        @media (max-width: 768px) {
+            .game-btn {
+                margin: 5px;
+                padding: 10px 15px;
+                font-size: 0.9rem;
+            }
+            
+            .board {
+                grid-template-columns: repeat(3, 80px);
+                grid-template-rows: repeat(3, 80px);
+            }
+            
+            .memory-board {
+                grid-template-columns: repeat(4, 70px);
+                grid-template-rows: repeat(3, 70px);
+            }
+            
+            .sudoku-grid {
+                grid-template-columns: repeat(9, 30px);
+                grid-template-rows: repeat(9, 30px);
+            }
+            
+            .scrambled-word {
+                font-size: 1.8rem;
+                min-width: 250px;
+            }
+            
+            .guess-input {
+                width: 90%;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .board {
+                grid-template-columns: repeat(3, 70px);
+                grid-template-rows: repeat(3, 70px);
+            }
+            
+            .memory-board {
+                grid-template-columns: repeat(4, 60px);
+                grid-template-rows: repeat(3, 60px);
+            }
+            
+            .sudoku-grid {
+                grid-template-columns: repeat(9, 25px);
+                grid-template-rows: repeat(9, 25px);
+            }
+            
+            .scrambled-word {
+                font-size: 1.5rem;
+                min-width: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Brain Games Collection</h1>
+            <p class="subtitle">Challenge your mind with these fun puzzles and games</p>
+        </header>
+        
+        <div class="game-selector">
+            <button class="game-btn active" data-game="tic-tac-toe">
+                <i>❌</i> Tic-Tac-Toe
+            </button>
+            <button class="game-btn" data-game="sudoku">
+                <i>🔢</i> Sudoku
+            </button>
+            <button class="game-btn" data-game="word-scramble">
+                <i>🔤</i> Word Scramble
+            </button>
+            <button class="game-btn" data-game="memory-match">
+                <i>🎴</i> Memory Match
+            </button>
+        </div>
+        
+        <div class="game-area">
+            <!-- Tic-Tac-Toe Game -->
+            <div id="tic-tac-toe" class="game-content active">
+                <h2 class="game-header">Tic-Tac-Toe</h2>
+                
+                <div class="tic-tac-toe">
+                    <div class="status">Your turn (X)</div>
+                    <div class="board">
+                        <div class="cell" data-index="0"></div>
+                        <div class="cell" data-index="1"></div>
+                        <div class="cell" data-index="2"></div>
+                        <div class="cell" data-index="3"></div>
+                        <div class="cell" data-index="4"></div>
+                        <div class="cell" data-index="5"></div>
+                        <div class="cell" data-index="6"></div>
+                        <div class="cell" data-index="7"></div>
+                        <div class="cell" data-index="8"></div>
+                    </div>
+                    
+                    <div class="game-buttons">
+                        <button id="reset-tic-tac-toe">New Game</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Sudoku Game -->
+            <div id="sudoku" class="game-content">
+                <h2 class="game-header">Sudoku</h2>
+                
+                <div class="sudoku">
+                    <div class="sudoku-grid" id="sudoku-grid"></div>
+                    
+                    <div class="sudoku-controls">
+                        <button class="number-btn" data-number="1">1</button>
+                        <button class="number-btn" data-number="2">2</button>
+                        <button class="number-btn" data-number="3">3</button>
+                        <button class="number-btn" data-number="4">4</button>
+                        <button class="number-btn" data-number="5">5</button>
+                        <button class="number-btn" data-number="6">6</button>
+                        <button class="number-btn" data-number="7">7</button>
+                        <button class="number-btn" data-number="8">8</button>
+                        <button class="number-btn" data-number="9">9</button>
+                        <button class="number-btn" data-number="0">Clear</button>
+                    </div>
+                    
+                    <div class="game-buttons">
+                        <button id="new-sudoku">New Puzzle</button>
+                        <button id="solve-sudoku">Solve</button>
+                        <button id="check-sudoku">Check</button>
+                    </div>
+                    
+                    <div class="message" id="sudoku-message"></div>
+                </div>
+            </div>
+            
+            <!-- Word Scramble Game -->
+            <div id="word-scramble" class="game-content">
+                <h2 class="game-header">Word Scramble</h2>
+                
+                <div class="word-scramble">
+                    <div class="difficulty-selector">
+                        <button class="difficulty-btn active" data-difficulty="easy">Easy</button>
+                        <button class="difficulty-btn" data-difficulty="medium">Medium</button>
+                        <button class="difficulty-btn" data-difficulty="hard">Hard</button>
+                    </div>
+                    
+                    <p>Unscramble this word:</p>
+                    <div class="scrambled-word" id="scrambled-word">LOADNREW</div>
+                    
+                    <input type="text" class="guess-input" id="guess-input" placeholder="Your guess...">
+                    <br>
+                    <div class="game-buttons">
+                        <button id="check-word">Check</button>
+                        <button id="hint-word">Hint</button>
+                        <button id="new-word">New Word</button>
+                    </div>
+                    
+                    <div class="message" id="word-result"></div>
+                </div>
+            </div>
+            
+            <!-- Memory Match Game -->
+            <div id="memory-match" class="game-content">
+                <h2 class="game-header">Memory Match</h2>
+                
+                <div class="memory-game">
+                    <div class="game-info">
+                        <div class="moves">Moves: <span id="moves-count">0</span></div>
+                        <div class="timer">Time: <span id="timer">0</span>s</div>
+                    </div>
+                    
+                    <div class="memory-board" id="memory-board"></div>
+                    
+                    <div class="game-buttons">
+                        <button id="reset-memory">New Game</button>
+                    </div>
+                    
+                    <div class="message" id="memory-message"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Game selection logic
+        document.querySelectorAll('.game-btn').forEach(button => {
+            button.addEventListener('click', () => {
+                const gameId = button.getAttribute('data-game');
+                
+                // Update active button
+                document.querySelectorAll('.game-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                button.classList.add('active');
+                
+                // Show selected game
+                document.querySelectorAll('.game-content').forEach(content => {
+                    content.classList.remove('active');
+                });
+                document.getElementById(gameId).classList.add('active');
+            });
+        });
+
+        // Tic-Tac-Toe Game
+        const ticTacToeCells = document.querySelectorAll('.cell');
+        const statusDisplay = document.querySelector('.status');
+        const resetTicTacToeButton = document.getElementById('reset-tic-tac-toe');
+
+        let gameActive = true;
+        let currentPlayer = "X";
+        let gameState = ["", "", "", "", "", "", "", "", ""];
+
+        const winningConditions = [
+            [0, 1, 2], [3, 4, 5], [6, 7, 8], // rows
+            [0, 3, 6], [1, 4, 7], [2, 5, 8], // columns
+            [0, 4, 8], [2, 4, 6] // diagonals
+        ];
+
+        function handleCellPlayed(clickedCell, clickedCellIndex) {
+            gameState[clickedCellIndex] = currentPlayer;
+            clickedCell.innerHTML = currentPlayer;
+            clickedCell.classList.add(currentPlayer.toLowerCase());
+        }
+
+        function handlePlayerChange() {
+            currentPlayer = currentPlayer === "X" ? "O" : "X";
+            statusDisplay.innerHTML = `Your turn (${currentPlayer})`;
+        }
+
+        function handleResultValidation() {
+            let roundWon = false;
+            for (let i = 0; i < winningConditions.length; i++) {
+                const winCondition = winningConditions[i];
+                let a = gameState[winCondition[0]];
+                let b = gameState[winCondition[1]];
+                let c = gameState[winCondition[2]];
+                
+                if (a === '' || b === '' || c === '') {
+                    continue;
+                }
+                
+                if (a === b && b === c) {
+                    roundWon = true;
+                    break;
+                }
+            }
+            
+            if (roundWon) {
+                statusDisplay.innerHTML = `Player ${currentPlayer} wins!`;
+                gameActive = false;
+                return;
+            }
+            
+            let roundDraw = !gameState.includes("");
+            if (roundDraw) {
+                statusDisplay.innerHTML = "Game ended in a draw!";
+                gameActive = false;
+                return;
+            }
+            
+            handlePlayerChange();
+            
+            // Improved AI for O player
+            if (currentPlayer === "O" && gameActive) {
+                setTimeout(makeAIMove, 500);
+            }
+        }
+
+        function makeAIMove() {
+            // First, check if AI can win
+            for (let i = 0; i < gameState.length; i++) {
+                if (gameState[i] === "") {
+                    gameState[i] = "O";
+                    if (checkWin("O")) {
+                        const cell = ticTacToeCells[i];
+                        handleCellPlayed(cell, i);
+                        handleResultValidation();
+                        return;
+                    }
+                    gameState[i] = "";
+                }
+            }
+            
+            // Then, check if player can win and block
+            for (let i = 0; i < gameState.length; i++) {
+                if (gameState[i] === "") {
+                    gameState[i] = "X";
+                    if (checkWin("X")) {
+                        gameState[i] = "O";
+                        const cell = ticTacToeCells[i];
+                        handleCellPlayed(cell, i);
+                        handleResultValidation();
+                        return;
+                    }
+                    gameState[i] = "";
+                }
+            }
+            
+            // Otherwise, make a strategic move
+            const strategicMoves = [4, 0, 2, 6, 8, 1, 3, 5, 7]; // Center, corners, then edges
+            for (let i = 0; i < strategicMoves.length; i++) {
+                const move = strategicMoves[i];
+                if (gameState[move] === "") {
+                    const cell = ticTacToeCells[move];
+                    handleCellPlayed(cell, move);
+                    handleResultValidation();
+                    return;
+                }
+            }
+        }
+
+        function checkWin(player) {
+            for (let i = 0; i < winningConditions.length; i++) {
+                const [a, b, c] = winningConditions[i];
+                if (gameState[a] === player && gameState[b] === player && gameState[c] === player) {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        function handleCellClick(e) {
+            const clickedCell = e.target;
+            const clickedCellIndex = parseInt(clickedCell.getAttribute('data-index'));
+            
+            if (gameState[clickedCellIndex] !== "" || !gameActive || currentPlayer === "O") {
+                return;
+            }
+            
+            handleCellPlayed(clickedCell, clickedCellIndex);
+            handleResultValidation();
+        }
+
+        function restartTicTacToe() {
+            gameActive = true;
+            currentPlayer = "X";
+            gameState = ["", "", "", "", "", "", "", "", ""];
+            statusDisplay.innerHTML = `Your turn (${currentPlayer})`;
+            
+            ticTacToeCells.forEach(cell => {
+                cell.innerHTML = "";
+                cell.classList.remove('x', 'o');
+            });
+        }
+
+        ticTacToeCells.forEach(cell => cell.addEventListener('click', handleCellClick));
+        resetTicTacToeButton.addEventListener('click', restartTicTacToe);
+
+        // Initialize Tic-Tac-Toe
+        restartTicTacToe();
+
+        // Word Scramble Game
+        const words = {
+            easy: [
+                'CAT', 'DOG', 'SUN', 'CAR', 'BOOK', 'HOUSE', 'WATER', 'APPLE', 'TREE', 'MOON'
+            ],
+            medium: [
+                'JAVASCRIPT', 'PROGRAMMING', 'DEVELOPER', 'INTERFACE', 'COMPUTER', 
+                'ALGORITHM', 'DATABASE', 'INTERNET', 'KEYBOARD', 'WEBSITE'
+            ],
+            hard: [
+                'ENCYCLOPEDIA', 'PHENOMENON', 'QUINTESSENTIAL', 'PARADIGM', 'METAMORPHOSIS',
+                'IDIOSYNCRASY', 'EXACERBATE', 'MAGNANIMOUS', 'PERSPICACIOUS', 'SERENDIPITY'
+            ]
+        };
+        
+        let currentWord = '';
+        let scrambledWord = '';
+        let currentDifficulty = 'easy';
+        
+        const scrambledWordElement = document.getElementById('scrambled-word');
+        const guessInput = document.getElementById('guess-input');
+        const checkButton = document.getElementById('check-word');
+        const hintButton = document.getElementById('hint-word');
+        const newWordButton = document.getElementById('new-word');
+        const resultElement = document.getElementById('word-result');
+        const difficultyButtons = document.querySelectorAll('.difficulty-btn');
+        
+        function scrambleWord(word) {
+            let chars = word.split('');
+            for (let i = chars.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [chars[i], chars[j]] = [chars[j], chars[i]];
+            }
+            return chars.join('');
+        }
+        
+        function newWord() {
+            const wordList = words[currentDifficulty];
+            currentWord = wordList[Math.floor(Math.random() * wordList.length)];
+            scrambledWord = scrambleWord(currentWord);
+            scrambledWordElement.textContent = scrambledWord;
+            guessInput.value = '';
+            resultElement.textContent = '';
+            resultElement.className = 'message';
+        }
+        
+        function checkWord() {
+            if (guessInput.value.trim().toUpperCase() === currentWord) {
+                resultElement.textContent = 'Correct! Well done!';
+                resultElement.className = 'message success';
+            } else {
+                resultElement.textContent = 'Incorrect. Try again!';
+                resultElement.className = 'message error';
+            }
+        }
+        
+        function giveHint() {
+            const hintLength = Math.ceil(currentWord.length / 3);
+            const hint = currentWord.substring(0, hintLength) + '...';
+            resultElement.textContent = `Hint: The word starts with "${hint}"`;
+            resultElement.className = 'message';
+        }
+        
+        function setDifficulty(difficulty) {
+            currentDifficulty = difficulty;
+            difficultyButtons.forEach(btn => {
+                if (btn.getAttribute('data-difficulty') === difficulty) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+            newWord();
+        }
+        
+        checkButton.addEventListener('click', checkWord);
+        hintButton.addEventListener('click', giveHint);
+        newWordButton.addEventListener('click', newWord);
+        
+        difficultyButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                setDifficulty(btn.getAttribute('data-difficulty'));
+            });
+        });
+        
+        // Initialize Word Scramble
+        setDifficulty('easy');
+
+        // Memory Match Game
+        const memoryBoard = document.getElementById('memory-board');
+        const resetMemoryButton = document.getElementById('reset-memory');
+        const movesCount = document.getElementById('moves-count');
+        const timerDisplay = document.getElementById('timer');
+        const messageElement = document.getElementById('memory-message');
+        
+        // Use letters instead of emojis for better compatibility
+        const symbols = ['A', 'B', 'C', 'D', 'E', 'F'];
+        let cards = [...symbols, ...symbols];
+        let moves = 0;
+        let timer = 0;
+        let timerInterval;
+        let flippedCards = [];
+        let matchedPairs = 0;
+        let gameStarted = false;
+        
+        function initMemoryGame() {
+            clearInterval(timerInterval);
+            moves = 0;
+            timer = 0;
+            flippedCards = [];
+            matchedPairs = 0;
+            gameStarted = false;
+            
+            movesCount.textContent = moves;
+            timerDisplay.textContent = timer;
+            messageElement.textContent = '';
+            messageElement.className = 'message';
+            
+            // Create card pairs
+            let gameCards = [...symbols, ...symbols];
+            
+            // Shuffle cards
+            shuffleArray(gameCards);
+            
+            // Clear the board
+            memoryBoard.innerHTML = '';
+            
+            // Create card elements
+            gameCards.forEach((symbol, index) => {
+                const card = document.createElement('div');
+                card.classList.add('memory-card');
+                card.dataset.index = index;
+                card.dataset.symbol = symbol;
+                card.textContent = '?';
+                
+                card.addEventListener('click', () => flipCard(card));
+                
+                memoryBoard.appendChild(card);
+            });
+        }
+        
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+        }
+        
+        function flipCard(card) {
+            // If card is already flipped or matched, do nothing
+            if (card.classList.contains('flipped') || card.classList.contains('matched')) {
+                return;
+            }
+            
+            // Start timer on first card flip
+            if (!gameStarted) {
+                startTimer();
+                gameStarted = true;
+            }
+            
+            // Flip the card
+            card.classList.add('flipped');
+            card.textContent = card.dataset.symbol;
+            
+            // Add to flipped cards
+            flippedCards.push(card);
+            
+            // If two cards are flipped, check for match
+            if (flippedCards.length === 2) {
+                moves++;
+                movesCount.textContent = moves;
+                
+                setTimeout(checkMatch, 700);
+            }
+        }
+        
+        function checkMatch() {
+            const [card1, card2] = flippedCards;
+            
+            if (card1.dataset.symbol === card2.dataset.symbol) {
+                // Match found
+                card1.classList.add('matched');
+                card2.classList.add('matched');
+                matchedPairs++;
+                
+                // Check if all pairs are matched
+                if (matchedPairs === symbols.length) {
+                    endGame();
+                }
+            } else {
+                // No match, flip cards back
+                card1.classList.remove('flipped');
+                card2.classList.remove('flipped');
+                card1.textContent = '?';
+                card2.textContent = '?';
+            }
+            
+            // Reset flipped cards array
+            flippedCards = [];
+        }
+        
+        function startTimer() {
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                timer++;
+                timerDisplay.textContent = timer;
+            }, 1000);
+        }
+        
+        function endGame() {
+            clearInterval(timerInterval);
+            messageElement.textContent = `Congratulations! You won in ${moves} moves and ${timer} seconds!`;
+            messageElement.className = 'message success';
+        }
+        
+        resetMemoryButton.addEventListener('click', initMemoryGame);
+        
+        // Initialize Memory Match
+        initMemoryGame();
+
+        // Sudoku Game
+        const sudokuGrid = document.getElementById('sudoku-grid');
+        const newSudokuButton = document.getElementById('new-sudoku');
+        const solveSudokuButton = document.getElementById('solve-sudoku');
+        const checkSudokuButton = document.getElementById('check-sudoku');
+        const numberButtons = document.querySelectorAll('.number-btn');
+        const sudokuMessage = document.getElementById('sudoku-message');
+        
+        let selectedCell = null;
+        let sudokuBoard = [];
+        
+        // Sample Sudoku puzzles (simplified for demo)
+        const samplePuzzles = [
+            [
+                [5, 3, 0, 0, 7, 0, 0, 0, 0],
+                [6, 0, 0, 1, 9, 5, 0, 0, 0],
+                [0, 9, 8, 0, 0, 0, 0, 6, 0],
+                [8, 0, 0, 0, 6, 0, 0, 0, 3],
+                [4, 0, 0, 8, 0, 3, 0, 0, 1],
+                [7, 0, 0, 0, 2, 0, 0, 0, 6],
+                [0, 6, 0, 0, 0, 0, 2, 8, 0],
+                [0, 0, 0, 4, 1, 9, 0, 0, 5],
+                [0, 0, 0, 0, 8, 0, 0, 7, 9]
+            ]
+        ];
+        
+        function createSudokuGrid() {
+            sudokuGrid.innerHTML = '';
+            sudokuBoard = JSON.parse(JSON.stringify(samplePuzzles[0])); // Deep copy
+            
+            for (let row = 0; row < 9; row++) {
+                for (let col = 0; col < 9; col++) {
+                    const cell = document.createElement('div');
+                    cell.classList.add('sudoku-cell');
+                    cell.dataset.row = row;
+                    cell.dataset.col = col;
+                    
+                    if (sudokuBoard[row][col] !== 0) {
+                        cell.textContent = sudokuBoard[row][col];
+                        cell.classList.add('fixed');
+                    }
+                    
+                    cell.addEventListener('click', () => selectCell(cell, row, col));
+                    sudokuGrid.appendChild(cell);
+                }
+            }
+            
+            sudokuMessage.textContent = '';
+            sudokuMessage.className = 'message';
+        }
+        
+        function selectCell(cell, row, col) {
+            // Deselect previous cell
+            if (selectedCell) {
+                selectedCell.classList.remove('selected');
+            }
+            
+            // Select new cell if it's not fixed
+            if (!cell.classList.contains('fixed')) {
+                cell.classList.add('selected');
+                selectedCell = cell;
+            } else {
+                selectedCell = null;
+            }
+        }
+        
+        function inputNumber(number) {
+            if (!selectedCell) return;
+            
+            const row = parseInt(selectedCell.dataset.row);
+            const col = parseInt(selectedCell.dataset.col);
+            
+            if (number === 0) {
+                // Clear the cell
+                selectedCell.textContent = '';
+                sudokuBoard[row][col] = 0;
+                selectedCell.classList.remove('error');
+            } else {
+                // Set the number
+                selectedCell.textContent = number;
+                sudokuBoard[row][col] = number;
+                
+                // Check if the move is valid
+                if (isValidMove(row, col, number)) {
+                    selectedCell.classList.remove('error');
+                } else {
+                    selectedCell.classList.add('error');
+                }
+            }
+        }
+        
+        function isValidMove(row, col, number) {
+            // Check row
+            for (let i = 0; i < 9; i++) {
+                if (i !== col && sudokuBoard[row][i] === number) return false;
+            }
+            
+            // Check column
+            for (let i = 0; i < 9; i++) {
+                if (i !== row && sudokuBoard[i][col] === number) return false;
+            }
+            
+            // Check 3x3 box
+            const boxRow = Math.floor(row / 3) * 3;
+            const boxCol = Math.floor(col / 3) * 3;
+            
+            for (let i = boxRow; i < boxRow + 3; i++) {
+                for (let j = boxCol; j < boxCol + 3; j++) {
+                    if (i !== row && j !== col && sudokuBoard[i][j] === number) return false;
+                }
+            }
+            
+            return true;
+        }
+        
+        function checkSudoku() {
+            let isValid = true;
+            
+            for (let row = 0; row < 9; row++) {
+                for (let col = 0; col < 9; col++) {
+                    const cell = document.querySelector(`.sudoku-cell[data-row="${row}"][data-col="${col}"]`);
+                    const value = sudokuBoard[row][col];
+                    
+                    if (value !== 0 && !isValidMove(row, col, value)) {
+                        cell.classList.add('error');
+                        isValid = false;
+                    } else {
+                        cell.classList.remove('error');
+                    }
+                }
+            }
+            
+            if (isValid) {
+                sudokuMessage.textContent = 'Congratulations! The Sudoku is solved correctly!';
+                sudokuMessage.className = 'message success';
+            } else {
+                sudokuMessage.textContent = 'There are errors in your solution. Keep trying!';
+                sudokuMessage.className = 'message error';
+            }
+        }
+        
+        function solveSudoku() {
+            sudokuMessage.textContent = 'Solving Sudoku... This is a simplified demo.';
+            sudokuMessage.className = 'message';
+            
+            // In a real implementation, this would use a backtracking algorithm
+            // For this demo, we'll just fill in the solution for the sample puzzle
+            const solution = [
+                [5, 3, 4, 6, 7, 8, 9, 1, 2],
+                [6, 7, 2, 1, 9, 5, 3, 4, 8],
+                [1, 9, 8, 3, 4, 2, 5, 6, 7],
+                [8, 5, 9, 7, 6, 1, 4, 2, 3],
+                [4, 2, 6, 8, 5, 3, 7, 9, 1],
+                [7, 1, 3, 9, 2, 4, 8, 5, 6],
+                [9, 6, 1, 5, 3, 7, 2, 8, 4],
+                [2, 8, 7, 4, 1, 9, 6, 3, 5],
+                [3, 4, 5, 2, 8, 6, 1, 7, 9]
+            ];
+            
+            for (let row = 0; row < 9; row++) {
+                for (let col = 0; col < 9; col++) {
+                    const cell = document.querySelector(`.sudoku-cell[data-row="${row}"][data-col="${col}"]`);
+                    if (!cell.classList.contains('fixed')) {
+                        cell.textContent = solution[row][col];
+                        sudokuBoard[row][col] = solution[row][col];
+                        cell.classList.remove('error');
+                    }
+                }
+            }
+        }
+        
+        newSudokuButton.addEventListener('click', createSudokuGrid);
+        solveSudokuButton.addEventListener('click', solveSudoku);
+        checkSudokuButton.addEventListener('click', checkSudoku);
+        
+        numberButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const number = parseInt(button.getAttribute('data-number'));
+                inputNumber(number);
+            });
+        });
+        
+        // Initialize Sudoku
+        createSudokuGrid();
+    </script>
+</body>
+</html>

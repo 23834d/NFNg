@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music Visualizer with Multiple Modes</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1000px;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            background: linear-gradient(to right, #12c2e9, #c471ed, #f64f59);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+        
+        .upload-container {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 25px;
+            border-radius: 12px;
+            border: 2px dashed rgba(255, 255, 255, 0.3);
+            text-align: center;
+            margin-bottom: 30px;
+            transition: all 0.3s ease;
+        }
+        
+        .upload-container:hover {
+            border-color: #12c2e9;
+            background: rgba(255, 255, 255, 0.15);
+        }
+        
+        .upload-btn {
+            background: linear-gradient(to right, #12c2e9, #c471ed);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            display: inline-block;
+            margin-top: 15px;
+        }
+        
+        .upload-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        #file-input {
+            display: none;
+        }
+        
+        .visualizer-container {
+            position: relative;
+            margin-bottom: 30px;
+        }
+        
+        #visualizer {
+            width: 100%;
+            height: 300px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 8px;
+            display: block;
+        }
+        
+        .demo-notice {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0, 0, 0, 0.7);
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            opacity: 0.8;
+            pointer-events: none;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+        }
+        
+        .playback-controls {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .control-btn {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .control-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.1);
+        }
+        
+        .control-btn.play {
+            background: linear-gradient(to right, #12c2e9, #c471ed);
+        }
+        
+        .control-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .control-btn:disabled:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: none;
+        }
+        
+        .progress-container {
+            flex-grow: 1;
+            margin: 0 20px;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 4px;
+            overflow: hidden;
+            cursor: pointer;
+            position: relative;
+        }
+        
+        .progress {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(to right, #12c2e9, #c471ed);
+            border-radius: 4px;
+            transition: width 0.1s ease;
+        }
+        
+        .time-display {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 5px;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        .visualization-options {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .option-btn {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .option-btn.active {
+            background: linear-gradient(to right, #12c2e9, #c471ed);
+        }
+        
+        .option-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .track-info {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .album-art {
+            width: 80px;
+            height: 80px;
+            border-radius: 8px;
+            background: linear-gradient(to right, #12c2e9, #c471ed);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            flex-shrink: 0;
+        }
+        
+        .track-details {
+            flex-grow: 1;
+            min-width: 0;
+        }
+        
+        .track-title {
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .track-artist {
+            opacity: 0.8;
+            font-size: 1rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .volume-control {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .volume-slider {
+            width: 100px;
+            -webkit-appearance: none;
+            height: 5px;
+            border-radius: 5px;
+            background: rgba(255, 255, 255, 0.2);
+            outline: none;
+        }
+        
+        .volume-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: #12c2e9;
+            cursor: pointer;
+        }
+        
+        footer {
+            margin-top: 30px;
+            text-align: center;
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .controls {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .progress-container {
+                width: 100%;
+                margin: 10px 0;
+            }
+            
+            .visualization-options {
+                justify-content: center;
+            }
+            
+            .track-info {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .track-details {
+                width: 100%;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                padding: 15px;
+            }
+            
+            .upload-container {
+                padding: 20px 15px;
+            }
+            
+            .visualization-options {
+                gap: 10px;
+            }
+            
+            .option-btn {
+                padding: 6px 12px;
+                font-size: 0.9rem;
+            }
+            
+            .control-btn {
+                width: 45px;
+                height: 45px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Music Visualizer with Multiple Modes</h1>
+            <p class="subtitle">Upload your MP3 files and experience different visualizations</p>
+        </header>
+        
+        <div class="upload-container">
+            <p>Drag & drop your MP3 file here or</p>
+            <label for="file-input" class="upload-btn">
+                <i class="fas fa-upload"></i> Choose MP3 File
+            </label>
+            <input type="file" id="file-input" accept=".mp3" />
+            <p id="file-name" style="margin-top: 15px;"></p>
+        </div>
+        
+        <div class="track-info">
+            <div class="album-art">
+                <i class="fas fa-music"></i>
+            </div>
+            <div class="track-details">
+                <div class="track-title">No track selected</div>
+                <div class="track-artist">Upload an MP3 file to begin</div>
+            </div>
+        </div>
+        
+        <div class="visualizer-container">
+            <canvas id="visualizer"></canvas>
+            <div class="demo-notice" id="demo-notice">Demo Mode - Upload a song to visualize</div>
+        </div>
+        
+        <div class="visualization-options">
+            <button class="option-btn active" data-mode="bars">Bars</button>
+            <button class="option-btn" data-mode="wave">Waveform</button>
+            <button class="option-btn" data-mode="circle">Circle</button>
+            <button class="option-btn" data-mode="particles">Particles</button>
+            <button class="option-btn" data-mode="frequency">Frequency</button>
+            <button class="option-btn" data-mode="spectrum">Spectrum</button>
+        </div>
+        
+        <div class="controls">
+            <div class="playback-controls">
+                <button class="control-btn" id="prev-btn" disabled>
+                    <i class="fas fa-step-backward"></i>
+                </button>
+                <button class="control-btn play" id="play-btn" disabled>
+                    <i class="fas fa-play" id="play-icon"></i>
+                </button>
+                <button class="control-btn" id="next-btn" disabled>
+                    <i class="fas fa-step-forward"></i>
+                </button>
+            </div>
+            
+            <div class="progress-container">
+                <div class="progress-bar" id="progress-bar">
+                    <div class="progress" id="progress"></div>
+                </div>
+                <div class="time-display">
+                    <span id="current-time">0:00</span>
+                    <span id="total-time">0:00</span>
+                </div>
+            </div>
+            
+            <div class="volume-control">
+                <i class="fas fa-volume-up"></i>
+                <input type="range" class="volume-slider" id="volume" min="0" max="1" step="0.01" value="0.7">
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <p>Music Visualizer with Multiple Modes | Experience your music in different ways</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // DOM elements
+            const fileInput = document.getElementById('file-input');
+            const fileNameDisplay = document.getElementById('file-name');
+            const visualizer = document.getElementById('visualizer');
+            const demoNotice = document.getElementById('demo-notice');
+            const playBtn = document.getElementById('play-btn');
+            const playIcon = document.getElementById('play-icon');
+            const progressBar = document.getElementById('progress-bar');
+            const progress = document.getElementById('progress');
+            const currentTimeEl = document.getElementById('current-time');
+            const totalTimeEl = document.getElementById('total-time');
+            const volumeSlider = document.getElementById('volume');
+            const trackTitle = document.querySelector('.track-title');
+            const trackArtist = document.querySelector('.track-artist');
+            const optionBtns = document.querySelectorAll('.option-btn');
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+            
+            // Canvas context
+            const ctx = visualizer.getContext('2d');
+            visualizer.width = visualizer.offsetWidth;
+            visualizer.height = visualizer.offsetHeight;
+            
+            // Audio context
+            let audioContext;
+            let audioSource;
+            let analyser;
+            let dataArray;
+            let timeDomainArray;
+            
+            // Playback state
+            let isPlaying = false;
+            let currentAudio;
+            let visualizationMode = 'bars';
+            let animationFrameId;
+            let demoMode = true;
+            
+            // Demo data
+            let demoData = new Uint8Array(128);
+            let demoPhase = 0;
+            
+            // Initialize
+            setupEventListeners();
+            initializeAudioContext();
+            startDemo();
+            
+            // Set up event listeners
+            function setupEventListeners() {
+                // File input
+                fileInput.addEventListener('change', handleFileSelect);
+                
+                // Drag and drop
+                const uploadContainer = document.querySelector('.upload-container');
+                uploadContainer.addEventListener('dragover', handleDragOver);
+                uploadContainer.addEventListener('drop', handleDrop);
+                
+                // Playback controls
+                playBtn.addEventListener('click', togglePlayback);
+                
+                // Progress bar
+                progressBar.addEventListener('click', seek);
+                
+                // Volume control
+                volumeSlider.addEventListener('input', adjustVolume);
+                
+                // Visualization options
+                optionBtns.forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        optionBtns.forEach(b => b.classList.remove('active'));
+                        btn.classList.add('active');
+                        visualizationMode = btn.dataset.mode;
+                    });
+                });
+                
+                // Window resize
+                window.addEventListener('resize', handleResize);
+            }
+            
+            function handleResize() {
+                visualizer.width = visualizer.offsetWidth;
+                visualizer.height = visualizer.offsetHeight;
+            }
+
+            function initializeAudioContext() {
+                try {
+                    if (!audioContext) {
+                        audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                        analyser = audioContext.createAnalyser();
+                        analyser.fftSize = 256;
+                        dataArray = new Uint8Array(analyser.frequencyBinCount);
+                        timeDomainArray = new Uint8Array(analyser.frequencyBinCount);
+                    }
+                } catch (error) {
+                    console.error('Error initializing audio context:', error);
+                    alert('Your browser does not support the Web Audio API. Please try a modern browser like Chrome, Firefox, or Edge.');
+                }
+            }
+            
+            // Handle file selection
+            function handleFileSelect(e) {
+                const file = e.target.files[0];
+                if (file) {
+                    loadAudioFile(file);
+                }
+            }
+            
+            // Handle drag over
+            function handleDragOver(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                e.dataTransfer.dropEffect = 'copy';
+            }
+            
+            // Handle drop
+            function handleDrop(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                
+                const files = e.dataTransfer.files;
+                if (files.length && files[0].type.includes('audio')) {
+                    loadAudioFile(files[0]);
+                }
+            }
+            
+            // Load audio file
+            function loadAudioFile(file) {
+                // Stop current playback and reset visualizer
+                if (isPlaying) {
+                    togglePlayback();
+                }
+                
+                if (currentAudio) {
+                    currentAudio.pause();
+                    URL.revokeObjectURL(currentAudio.src);
+                    currentAudio = null;
+                }
+                
+                initializeAudioContext();
+                
+                const objectUrl = URL.createObjectURL(file);
+                currentAudio = new Audio(objectUrl);
+                
+                // Disconnect previous source if it exists, then create new
+                if (audioSource) {
+                    audioSource.disconnect();
+                }
+                audioSource = audioContext.createMediaElementSource(currentAudio);
+                audioSource.connect(analyser);
+                analyser.connect(audioContext.destination);
+                
+                currentAudio.volume = volumeSlider.value;
+                
+                currentAudio.addEventListener('loadedmetadata', () => {
+                    totalTimeEl.textContent = formatTime(currentAudio.duration);
+                    progress.style.width = '0%';
+                    
+                    const nameWithoutExtension = file.name.split('.').slice(0, -1).join('.');
+                    trackTitle.textContent = nameWithoutExtension || 'Unknown Track';
+                    trackArtist.textContent = 'Uploaded File';
+                    
+                    playBtn.disabled = false;
+                    demoMode = false;
+                    demoNotice.style.display = 'none';
+                });
+                
+                currentAudio.addEventListener('timeupdate', () => {
+                    if (currentAudio.duration) {
+                        const percent = (currentAudio.currentTime / currentAudio.duration) * 100;
+                        progress.style.width = `${percent}%`;
+                        currentTimeEl.textContent = formatTime(currentAudio.currentTime);
+                    }
+                });
+                
+                currentAudio.addEventListener('ended', () => {
+                    isPlaying = false;
+                    updatePlayButton();
+                    progress.style.width = '0%';
+                    currentTimeEl.textContent = '0:00';
+                });
+
+                currentAudio.addEventListener('pause', () => {
+                    if (!currentAudio.ended) {
+                        isPlaying = false;
+                        updatePlayButton();
+                    }
+                });
+                
+                fileNameDisplay.textContent = file.name;
+            }
+            
+            // Toggle playback
+            function togglePlayback() {
+                if (!currentAudio) return;
+                
+                if (isPlaying) {
+                    currentAudio.pause();
+                } else {
+                    if (audioContext.state === 'suspended') {
+                        audioContext.resume();
+                    }
+                    currentAudio.play();
+                }
+                
+                isPlaying = !isPlaying;
+                updatePlayButton();
+            }
+            
+            // Update play button
+            function updatePlayButton() {
+                if (isPlaying) {
+                    playIcon.className = 'fas fa-pause';
+                } else {
+                    playIcon.className = 'fas fa-play';
+                }
+            }
+            
+            // Seek in audio
+            function seek(e) {
+                if (!currentAudio || !currentAudio.duration) return;
+                
+                const rect = progressBar.getBoundingClientRect();
+                const percent = (e.clientX - rect.left) / rect.width;
+                currentAudio.currentTime = percent * currentAudio.duration;
+            }
+            
+            // Adjust volume
+            function adjustVolume() {
+                if (currentAudio) {
+                    currentAudio.volume = volumeSlider.value;
+                }
+            }
+            
+            // Format time
+            function formatTime(seconds) {
+                const mins = Math.floor(seconds / 60);
+                const secs = Math.floor(seconds % 60);
+                return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+            }
+            
+            // Start demo visualization
+            function startDemo() {
+                cancelAnimationFrame(animationFrameId);
+                animate();
+            }
+            
+            // Animation loop
+            function animate() {
+                animationFrameId = requestAnimationFrame(animate);
+                
+                // Clear canvas
+                ctx.clearRect(0, 0, visualizer.width, visualizer.height);
+                
+                // Get data based on mode
+                if (demoMode) {
+                    generateDemoData();
+                } else if (isPlaying && analyser) {
+                    if (visualizationMode === 'wave') {
+                        analyser.getByteTimeDomainData(timeDomainArray);
+                    } else {
+                        analyser.getByteFrequencyData(dataArray);
+                    }
+                }
+                
+                // Draw visualization
+                switch (visualizationMode) {
+                    case 'bars':
+                        drawBars();
+                        break;
+                    case 'wave':
+                        drawWaveform();
+                        break;
+                    case 'circle':
+                        drawCircle();
+                        break;
+                    case 'particles':
+                        drawParticles();
+                        break;
+                    case 'frequency':
+                        drawFrequency();
+                        break;
+                    case 'spectrum':
+                        drawSpectrum();
+                        break;
+                }
+            }
+            
+            // Generate demo data
+            function generateDemoData() {
+                demoPhase += 0.05;
+                for (let i = 0; i < demoData.length; i++) {
+                    const value = Math.sin(i / 10 + demoPhase) * 50 + 
+                                 Math.cos(i / 5 + demoPhase * 0.7) * 30 +
+                                 Math.sin(i / 20 + demoPhase * 1.3) * 20;
+                    demoData[i] = Math.max(0, Math.min(255, 128 + value));
+                }
+                
+                // For waveform demo
+                for (let i = 0; i < timeDomainArray.length; i++) {
+                    const value = Math.sin(i / 10 + demoPhase * 2) * 50 + 128;
+                    timeDomainArray[i] = Math.max(0, Math.min(255, value));
+                }
+            }
+            
+            // Draw bars visualization
+            function drawBars() {
+                const data = demoMode ? demoData : dataArray;
+                const barWidth = (visualizer.width / data.length) * 2.5;
+                let x = 0;
+                
+                for (let i = 0; i < data.length; i++) {
+                    const barHeight = data[i] / 255 * visualizer.height;
+                    
+                    const gradient = ctx.createLinearGradient(0, visualizer.height - barHeight, 0, visualizer.height);
+                    gradient.addColorStop(0, '#12c2e9');
+                    gradient.addColorStop(0.5, '#c471ed');
+                    gradient.addColorStop(1, '#f64f59');
+                    
+                    ctx.fillStyle = gradient;
+                    ctx.fillRect(x, visualizer.height - barHeight, barWidth, barHeight);
+                    
+                    x += barWidth + 1;
+                }
+            }
+            
+            // Draw waveform visualization
+            function drawWaveform() {
+                const data = demoMode ? timeDomainArray : timeDomainArray;
+                ctx.lineWidth = 2;
+                ctx.strokeStyle = '#12c2e9';
+                ctx.beginPath();
+                
+                const sliceWidth = visualizer.width / data.length;
+                let x = 0;
+                
+                for (let i = 0; i < data.length; i++) {
+                    const v = data[i] / 128.0;
+                    const y = v * visualizer.height / 2;
+                    
+                    if (i === 0) {
+                        ctx.moveTo(x, y);
+                    } else {
+                        ctx.lineTo(x, y);
+                    }
+                    
+                    x += sliceWidth;
+                }
+                
+                ctx.lineTo(visualizer.width, visualizer.height / 2);
+                ctx.stroke();
+            }
+            
+            // Draw circle visualization
+            function drawCircle() {
+                const data = demoMode ? demoData : dataArray;
+                const centerX = visualizer.width / 2;
+                const centerY = visualizer.height / 2;
+                const radius = Math.min(visualizer.width, visualizer.height) / 3;
+                
+                ctx.lineWidth = 2;
+                
+                for (let i = 0; i < data.length; i++) {
+                    const amplitude = data[i] / 255;
+                    const angle = (i * 2 * Math.PI) / data.length;
+                    
+                    const x1 = centerX + Math.cos(angle) * radius;
+                    const y1 = centerY + Math.sin(angle) * radius;
+                    const x2 = centerX + Math.cos(angle) * (radius + amplitude * 100);
+                    const y2 = centerY + Math.sin(angle) * (radius + amplitude * 100);
+                    
+                    const gradient = ctx.createLinearGradient(x1, y1, x2, y2);
+                    gradient.addColorStop(0, '#12c2e9');
+                    gradient.addColorStop(1, '#f64f59');
+                    
+                    ctx.strokeStyle = gradient;
+                    ctx.beginPath();
+                    ctx.moveTo(x1, y1);
+                    ctx.lineTo(x2, y2);
+                    ctx.stroke();
+                }
+            }
+            
+            // Draw particles visualization
+            function drawParticles() {
+                const data = demoMode ? demoData : dataArray;
+                const centerX = visualizer.width / 2;
+                const centerY = visualizer.height / 2;
+                
+                for (let i = 0; i < data.length; i++) {
+                    const amplitude = data[i] / 255;
+                    const angle = (i * 2 * Math.PI) / data.length;
+                    
+                    const x = centerX + Math.cos(angle) * (50 + amplitude * 100);
+                    const y = centerY + Math.sin(angle) * (50 + amplitude * 100);
+                    
+                    ctx.beginPath();
+                    ctx.arc(x, y, 2 + amplitude * 4, 0, 2 * Math.PI);
+                    
+                    const gradient = ctx.createRadialGradient(x, y, 0, x, y, 2 + amplitude * 4);
+                    gradient.addColorStop(0, '#12c2e9');
+                    gradient.addColorStop(1, '#c471ed');
+                    
+                    ctx.fillStyle = gradient;
+                    ctx.fill();
+                }
+            }
+            
+            // Draw frequency visualization
+            function drawFrequency() {
+                const data = demoMode ? demoData : dataArray;
+                const centerX = visualizer.width / 2;
+                const centerY = visualizer.height / 2;
+                const maxRadius = Math.min(visualizer.width, visualizer.height) / 2 - 10;
+                
+                ctx.lineWidth = 2;
+                
+                for (let i = 0; i < data.length; i++) {
+                    const amplitude = data[i] / 255;
+                    const radius = 10 + amplitude * maxRadius;
+                    
+                    ctx.beginPath();
+                    ctx.arc(centerX, centerY, radius, 0, 2 * Math.PI);
+                    
+                    const gradient = ctx.createRadialGradient(centerX, centerY, 10, centerX, centerY, radius);
+                    gradient.addColorStop(0, '#12c2e9');
+                    gradient.addColorStop(0.5, '#c471ed');
+                    gradient.addColorStop(1, '#f64f59');
+                    
+                    ctx.strokeStyle = gradient;
+                    ctx.stroke();
+                }
+            }
+            
+            // Draw spectrum visualization (new mode)
+            function drawSpectrum() {
+                const data = demoMode ? demoData : dataArray;
+                const centerX = visualizer.width / 2;
+                const centerY = visualizer.height / 2;
+                const maxRadius = Math.min(visualizer.width, visualizer.height) / 2 - 20;
+                
+                ctx.lineWidth = 2;
+                
+                for (let i = 0; i < data.length; i++) {
+                    const amplitude = data[i] / 255;
+                    const angle = (i * 2 * Math.PI) / data.length;
+                    const radius = 20 + amplitude * maxRadius;
+                    
+                    const x = centerX + Math.cos(angle) * radius;
+                    const y = centerY + Math.sin(angle) * radius;
+                    
+                    ctx.beginPath();
+                    ctx.arc(x, y, 2 + amplitude * 3, 0, 2 * Math.PI);
+                    
+                    const hue = (i / data.length) * 360;
+                    ctx.fillStyle = `hsl(${hue}, 100%, 60%)`;
+                    ctx.fill();
+                }
+                
+                // Draw connecting lines
+                ctx.beginPath();
+                for (let i = 0; i < data.length; i++) {
+                    const amplitude = data[i] / 255;
+                    const angle = (i * 2 * Math.PI) / data.length;
+                    const radius = 20 + amplitude * maxRadius;
+                    
+                    const x = centerX + Math.cos(angle) * radius;
+                    const y = centerY + Math.sin(angle) * radius;
+                    
+                    if (i === 0) {
+                        ctx.moveTo(x, y);
+                    } else {
+                        ctx.lineTo(x, y);
+                    }
+                }
+                ctx.closePath();
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.3)';
+                ctx.stroke();
+            }
+        });
+    </script>
+</body>
+</html>

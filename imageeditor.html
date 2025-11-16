@@ -1,0 +1,2133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Image Editor - NFNG PowerTool | Free Online Photo Editing</title>
+    <meta name="description" content="Edit your images with professional tools. Crop, rotate, add text and stickers, adjust, and apply filters to your photos. Completely free online image editor.">
+    <meta name="keywords" content="image editor, photo editor, online image editing, crop image, image filters, add text to image, free photo editor">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0ea5a4;
+            --primary-light: #6ee7e7;
+            --secondary: #0c8f8b;
+            --accent: #ff6a3d;
+            --dark: #0f172a;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --gray-light: #e2e8f0;
+            --success: #10b981;
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --card-shadow: 0 10px 25px rgba(2, 6, 23, 0.1);
+            --glass-bg: rgba(255, 255, 255, 0.25);
+            --glass-border: rgba(255, 255, 255, 0.18);
+            --transition: all 0.3s ease;
+        }
+
+        .dark-mode {
+            --primary: #6ee7e7;
+            --primary-light: #0ea5a4;
+            --secondary: #0c8f8b;
+            --accent: #ff6a3d;
+            --dark: #f8fafc;
+            --light: #0f172a;
+            --gray: #94a3b8;
+            --gray-light: #1e293b;
+            --card-bg: rgba(15, 23, 42, 0.95);
+            --card-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            --glass-bg: rgba(15, 23, 42, 0.5);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            color: var(--dark);
+            line-height: 1.6;
+            transition: var(--transition);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .dark-mode body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        }
+
+        /* Header & Navigation */
+        header {
+            position: sticky;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--glass-border);
+            transition: var(--transition);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 800;
+            font-size: 1.8rem;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 12px rgba(14, 165, 164, 0.3);
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.2;
+        }
+
+        .logo-main {
+            font-size: 1.8rem;
+        }
+
+        .logo-sub {
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--gray);
+            letter-spacing: 2px;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            font-size: 1.3rem;
+            color: var(--dark);
+            cursor: pointer;
+            transition: var(--transition);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--card-bg);
+            box-shadow: var(--card-shadow);
+        }
+
+        .theme-toggle:hover {
+            color: var(--primary);
+            transform: rotate(15deg);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--dark);
+            cursor: pointer;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--card-bg);
+            box-shadow: var(--card-shadow);
+        }
+
+        /* Main Content */
+        .main-container {
+            flex: 1;
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 20px;
+            background-color: var(--card-bg);
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            border-radius: 10px;
+            font-weight: 600;
+            text-decoration: none;
+            margin-bottom: 25px;
+            transition: var(--transition);
+            cursor: pointer;
+            box-shadow: var(--card-shadow);
+        }
+
+        .back-button:hover {
+            background-color: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: var(--card-shadow);
+            margin-bottom: 30px;
+            transition: var(--transition);
+        }
+
+        .tool-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .tool-emoji {
+            font-size: 40px;
+            margin-right: 15px;
+        }
+
+        .tool-title {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .tool-description {
+            color: var(--gray);
+            margin-bottom: 25px;
+            line-height: 1.6;
+            font-size: 1.1rem;
+        }
+
+        .upload-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border: 2px dashed var(--primary);
+            border-radius: 16px;
+            padding: 50px 30px;
+            margin-bottom: 25px;
+            background-color: var(--card-bg);
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .upload-container:hover {
+            background-color: rgba(14, 165, 164, 0.05);
+            transform: translateY(-5px);
+        }
+
+        .upload-icon {
+            font-size: 60px;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        .upload-text {
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .upload-subtext {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        #imageInput {
+            display: none;
+        }
+
+        .editor-wrapper {
+            display: none;
+            grid-template-columns: 1fr 320px;
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+
+        .canvas-container {
+            position: relative;
+            border: 1px solid var(--gray-light);
+            border-radius: 16px;
+            overflow: hidden;
+            background: 
+                linear-gradient(45deg, #f8fafc 25%, transparent 25%, transparent 75%, #f8fafc 75%, #f8fafc),
+                linear-gradient(45deg, #f8fafc 25%, transparent 25%, transparent 75%, #f8fafc 75%, #f8fafc);
+            background-size: 20px 20px;
+            background-position: 0 0, 10px 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 500px;
+        }
+
+        .dark-mode .canvas-container {
+            background: 
+                linear-gradient(45deg, #1e293b 25%, transparent 25%, transparent 75%, #1e293b 75%, #1e293b),
+                linear-gradient(45deg, #1e293b 25%, transparent 25%, transparent 75%, #1e293b 75%, #1e293b);
+            background-size: 20px 20px;
+            background-position: 0 0, 10px 10px;
+        }
+
+        #imageCanvas {
+            max-width: 100%;
+            max-height: 500px;
+            display: block;
+        }
+
+        .crop-overlay {
+            position: absolute;
+            border: 2px solid var(--primary);
+            background-color: rgba(14, 165, 164, 0.1);
+            display: none;
+            cursor: move;
+            box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.3);
+        }
+
+        .crop-handle {
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            background-color: var(--primary);
+            border: 2px solid white;
+            border-radius: 50%;
+            z-index: 10;
+        }
+
+        .handle-nw { top: -8px; left: -8px; cursor: nw-resize; }
+        .handle-n { top: -8px; left: 50%; transform: translateX(-50%); cursor: n-resize; }
+        .handle-ne { top: -8px; right: -8px; cursor: ne-resize; }
+        .handle-e { right: -8px; top: 50%; transform: translateY(-50%); cursor: e-resize; }
+        .handle-se { bottom: -8px; right: -8px; cursor: se-resize; }
+        .handle-s { bottom: -8px; left: 50%; transform: translateX(-50%); cursor: s-resize; }
+        .handle-sw { bottom: -8px; left: -8px; cursor: sw-resize; }
+        .handle-w { left: -8px; top: 50%; transform: translateY(-50%); cursor: w-resize; }
+
+        .text-element, .sticker-element {
+            position: absolute;
+            cursor: move;
+            user-select: none;
+            z-index: 20;
+        }
+
+        .text-element {
+            padding: 10px;
+            background-color: rgba(255, 255, 255, 0.8);
+            border: 1px dashed var(--primary);
+            border-radius: 6px;
+            max-width: 200px;
+            word-wrap: break-word;
+        }
+
+        .dark-mode .text-element {
+            background-color: rgba(0, 0, 0, 0.7);
+            color: white;
+        }
+
+        .sticker-element {
+            font-size: 40px;
+            user-select: none;
+        }
+
+        .element-controls {
+            position: absolute;
+            top: -35px;
+            right: 0;
+            display: none;
+            background: var(--card-bg);
+            border-radius: 6px;
+            box-shadow: var(--card-shadow);
+            z-index: 30;
+        }
+
+        .text-element:hover .element-controls,
+        .sticker-element:hover .element-controls {
+            display: flex;
+        }
+
+        .element-btn {
+            padding: 6px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            font-size: 14px;
+            color: var(--dark);
+        }
+
+        .toolbar {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .tool-btn {
+            padding: 12px 18px;
+            background-color: var(--card-bg);
+            border: 1px solid var(--gray-light);
+            border-radius: 10px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+            box-shadow: var(--card-shadow);
+        }
+
+        .tool-btn:hover {
+            background-color: rgba(14, 165, 164, 0.1);
+            border-color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .tool-btn.active {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .controls-container {
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            padding: 20px;
+            height: fit-content;
+            max-height: 600px;
+            overflow-y: auto;
+            box-shadow: var(--card-shadow);
+        }
+
+        .control-group {
+            margin-bottom: 25px;
+        }
+
+        .control-title {
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--gray-light);
+            font-size: 1.1rem;
+        }
+
+        .slider-container {
+            margin-bottom: 18px;
+        }
+
+        .slider-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 14px;
+            align-items: center;
+        }
+
+        .slider-name {
+            color: var(--dark);
+        }
+
+        .slider-value {
+            color: var(--primary);
+            font-weight: 600;
+            min-width: 50px;
+            text-align: right;
+        }
+
+        input[type="range"] {
+            width: 100%;
+            height: 6px;
+            -webkit-appearance: none;
+            background: var(--gray-light);
+            border-radius: 3px;
+            outline: none;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: var(--primary);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+        }
+
+        .text-input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--gray-light);
+            border-radius: 8px;
+            margin-bottom: 12px;
+            font-family: inherit;
+            background: var(--card-bg);
+            color: var(--dark);
+        }
+
+        .color-picker {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+
+        .color-option {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid white;
+            box-shadow: 0 0 3px rgba(0,0,0,0.3);
+            transition: var(--transition);
+        }
+
+        .color-option:hover {
+            transform: scale(1.1);
+        }
+
+        .color-option.active {
+            border: 2px solid var(--primary);
+            transform: scale(1.1);
+        }
+
+        .font-selector {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--gray-light);
+            border-radius: 8px;
+            margin-bottom: 12px;
+            font-family: inherit;
+            background: var(--card-bg);
+            color: var(--dark);
+        }
+
+        .sticker-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .sticker-option {
+            font-size: 24px;
+            text-align: center;
+            padding: 12px;
+            border: 1px solid var(--gray-light);
+            border-radius: 10px;
+            cursor: pointer;
+            background: var(--card-bg);
+            transition: var(--transition);
+        }
+
+        .sticker-option:hover {
+            background-color: rgba(14, 165, 164, 0.1);
+            border-color: var(--primary);
+            transform: scale(1.1);
+        }
+
+        .filter-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .filter-btn {
+            padding: 12px 14px;
+            background-color: var(--card-bg);
+            border: 1px solid var(--gray-light);
+            border-radius: 10px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .filter-btn:hover {
+            background-color: rgba(14, 165, 164, 0.1);
+            border-color: var(--primary);
+        }
+
+        .filter-btn.active {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .primary-button {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            padding: 14px 28px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: var(--transition);
+            flex: 1;
+            box-shadow: 0 5px 15px rgba(14, 165, 164, 0.3);
+        }
+
+        .primary-button:hover {
+            background-color: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(14, 165, 164, 0.4);
+        }
+
+        .primary-button:disabled {
+            background-color: var(--gray);
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .secondary-button {
+            background-color: var(--card-bg);
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            border-radius: 12px;
+            padding: 14px 28px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: var(--transition);
+            flex: 1;
+        }
+
+        .secondary-button:hover {
+            background-color: rgba(14, 165, 164, 0.1);
+            transform: translateY(-3px);
+        }
+
+        .download-button {
+            background-color: var(--success);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            padding: 14px 28px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: var(--transition);
+            flex: 1;
+            box-shadow: 0 5px 15px rgba(16, 185, 129, 0.3);
+        }
+
+        .download-button:hover {
+            background-color: #059669;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.4);
+        }
+
+        .download-button:disabled {
+            background-color: var(--gray);
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .aspect-ratio-selector {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .ratio-btn {
+            padding: 10px;
+            background-color: var(--card-bg);
+            border: 1px solid var(--gray-light);
+            border-radius: 8px;
+            font-size: 12px;
+            cursor: pointer;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .ratio-btn:hover {
+            background-color: rgba(14, 165, 164, 0.1);
+            border-color: var(--primary);
+        }
+
+        .ratio-btn.active {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            margin-top: auto;
+        }
+
+        .dark-mode footer {
+            background: #0a0a1a;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--primary-light);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: var(--gray);
+            text-decoration: none;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-light);
+            transform: translateX(5px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .tab-container {
+            display: flex;
+            border-bottom: 1px solid var(--gray-light);
+            margin-bottom: 18px;
+            overflow-x: auto;
+        }
+
+        .tab {
+            padding: 10px 16px;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+
+        .tab.active {
+            border-bottom-color: var(--primary);
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1100px) {
+            .editor-wrapper {
+                grid-template-columns: 1fr;
+            }
+            
+            .toolbar {
+                justify-content: center;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: flex;
+            }
+            
+            .tool-title {
+                font-size: 1.7rem;
+            }
+            
+            .tool-description {
+                font-size: 1rem;
+            }
+            
+            .filter-grid, .sticker-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .toolbar {
+                flex-direction: column;
+            }
+            
+            .button-group {
+                flex-direction: column;
+            }
+            
+            .aspect-ratio-selector {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .tab-container {
+                overflow-x: auto;
+                white-space: nowrap;
+            }
+            
+            .nav-container {
+                padding: 0 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .main-container {
+                padding: 20px 15px;
+            }
+            
+            .card {
+                padding: 20px;
+            }
+            
+            .tool-title {
+                font-size: 1.5rem;
+            }
+            
+            .upload-container {
+                padding: 30px 20px;
+            }
+            
+            .upload-icon {
+                font-size: 50px;
+            }
+            
+            .filter-grid, .sticker-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .controls-container {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-bolt"></i>
+                </div>
+                <div class="logo-text">
+                    <span class="logo-main">NFNG PowerTool</span>
+                    <span class="logo-sub">NEW FOR NEW GEN</span>
+                </div>
+            </a>
+            
+            <div class="nav-actions">
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-sun"></i>
+                </button>
+                
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="main-container">
+        <a href="index.html" class="back-button">
+            <i class="fas fa-arrow-left"></i> Back to All Tools
+        </a>
+        
+        <div class="card">
+            <div class="tool-header">
+                <div class="tool-emoji">🎨</div>
+                <div>
+                    <h1 class="tool-title">Professional Image Editor</h1>
+                    <p class="tool-description">Edit your images with professional tools. Crop, rotate, add text and stickers, adjust, and apply filters to your photos. All completely free!</p>
+                </div>
+            </div>
+            
+            <div class="upload-container" id="uploadContainer">
+                <div class="upload-icon">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                </div>
+                <div class="upload-text">Click to upload an image</div>
+                <div class="upload-subtext">JPG, PNG or GIF - Max 5MB</div>
+                <input type="file" id="imageInput" accept="image/*">
+            </div>
+            
+            <div class="editor-wrapper" id="editorWrapper">
+                <div>
+                    <div class="toolbar">
+                        <button class="tool-btn" id="cropBtn">
+                            <i class="fas fa-crop-alt"></i> Crop
+                        </button>
+                        <button class="tool-btn" id="textBtn">
+                            <i class="fas fa-font"></i> Text
+                        </button>
+                        <button class="tool-btn" id="stickerBtn">
+                            <i class="fas fa-smile"></i> Sticker
+                        </button>
+                        <button class="tool-btn" id="rotateLeftBtn">
+                            <i class="fas fa-undo"></i> 
+                        </button>
+                        <button class="tool-btn" id="rotateRightBtn">
+                            <i class="fas fa-redo"></i> 
+                        </button>
+                        <button class="tool-btn" id="resetBtn">
+                            <i class="fas fa-sync-alt"></i> 
+                        </button>
+                    </div>
+                    
+                    <div class="canvas-container" id="canvasContainer">
+                        <canvas id="imageCanvas"></canvas>
+                        <div class="crop-overlay" id="cropOverlay">
+                            <div class="crop-handle handle-nw"></div>
+                            <div class="crop-handle handle-n"></div>
+                            <div class="crop-handle handle-ne"></div>
+                            <div class="crop-handle handle-e"></div>
+                            <div class="crop-handle handle-se"></div>
+                            <div class="crop-handle handle-s"></div>
+                            <div class="crop-handle handle-sw"></div>
+                            <div class="crop-handle handle-w"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="controls-container">
+                    <div class="tab-container">
+                        <div class="tab active" data-tab="adjust">Adjust</div>
+                        <div class="tab" data-tab="filters">Filters</div>
+                        <div class="tab" data-tab="text">Text</div>
+                        <div class="tab" data-tab="stickers">Stickers</div>
+                    </div>
+                    
+                    <div class="tab-content active" id="adjustTab">
+                        <div class="control-group">
+                            <div class="control-title">Crop & Rotate</div>
+                            <div class="aspect-ratio-selector">
+                                <div class="ratio-btn active" data-ratio="free">Free</div>
+                                <div class="ratio-btn" data-ratio="1:1">1:1</div>
+                                <div class="ratio-btn" data-ratio="4:3">4:3</div>
+                                <div class="ratio-btn" data-ratio="16:9">16:9</div>
+                                <div class="ratio-btn" data-ratio="3:2">3:2</div>
+                                <div class="ratio-btn" data-ratio="2:3">2:3</div>
+                            </div>
+                            <div class="button-group">
+                                <button class="secondary-button" id="cancelCropBtn">Cancel</button>
+                                <button class="primary-button" id="applyCropBtn">Apply Crop</button>
+                            </div>
+                        </div>
+                        
+                        <div class="control-group">
+                            <div class="control-title">Adjustments</div>
+                            
+                            <div class="slider-container">
+                                <div class="slider-label">
+                                    <span class="slider-name">Brightness</span>
+                                    <span class="slider-value" id="brightnessValue">100%</span>
+                                </div>
+                                <input type="range" id="brightnessSlider" min="0" max="200" value="100">
+                            </div>
+                            
+                            <div class="slider-container">
+                                <div class="slider-label">
+                                    <span class="slider-name">Contrast</span>
+                                    <span class="slider-value" id="contrastValue">100%</span>
+                                </div>
+                                <input type="range" id="contrastSlider" min="0" max="200" value="100">
+                            </div>
+                            
+                            <div class="slider-container">
+                                <div class="slider-label">
+                                    <span class="slider-name">Saturation</span>
+                                    <span class="slider-value" id="saturationValue">100%</span>
+                                </div>
+                                <input type="range" id="saturationSlider" min="0" max="200" value="100">
+                            </div>
+                            
+                            <div class="slider-container">
+                                <div class="slider-label">
+                                    <span class="slider-name">Exposure</span>
+                                    <span class="slider-value" id="exposureValue">0</span>
+                                </div>
+                                <input type="range" id="exposureSlider" min="-100" max="100" value="0">
+                            </div>
+
+                            <div class="slider-container">
+                                <div class="slider-label">
+                                    <span class="slider-name">Vibrance</span>
+                                    <span class="slider-value" id="vibranceValue">0</span>
+                                </div>
+                                <input type="range" id="vibranceSlider" min="-100" max="100" value="0">
+                            </div>
+
+                            <div class="slider-container">
+                                <div class="slider-label">
+                                    <span class="slider-name">Clarity</span>
+                                    <span class="slider-value" id="clarityValue">0</span>
+                                </div>
+                                <input type="range" id="claritySlider" min="-100" max="100" value="0">
+                            </div>
+
+                            <div class="slider-container">
+                                <div class="slider-label">
+                                    <span class="slider-name">Temperature</span>
+                                    <span class="slider-value" id="temperatureValue">0</span>
+                                </div>
+                                <input type="range" id="temperatureSlider" min="-100" max="100" value="0">
+                            </div>
+
+                            <div class="slider-container">
+                                <div class="slider-label">
+                                    <span class="slider-name">Highlights</span>
+                                    <span class="slider-value" id="highlightsValue">0</span>
+                                </div>
+                                <input type="range" id="highlightsSlider" min="-100" max="100" value="0">
+                            </div>
+
+                            <div class="slider-container">
+                                <div class="slider-label">
+                                    <span class="slider-name">Shadows</span>
+                                    <span class="slider-value" id="shadowsValue">0</span>
+                                </div>
+                                <input type="range" id="shadowsSlider" min="-100" max="100" value="0">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="tab-content" id="filtersTab">
+                        <div class="control-group">
+                            <div class="control-title">Filters</div>
+                            <div class="filter-grid">
+                                <button class="filter-btn active" data-filter="normal">Normal</button>
+                                <button class="filter-btn" data-filter="grayscale">Grayscale</button>
+                                <button class="filter-btn" data-filter="sepia">Sepia</button>
+                                <button class="filter-btn" data-filter="invert">Invert</button>
+                                <button class="filter-btn" data-filter="vintage">Vintage</button>
+                                <button class="filter-btn" data-filter="warm">Warm</button>
+                                <button class="filter-btn" data-filter="cool">Cool</button>
+                                <button class="filter-btn" data-filter="clarity">Clarity</button>
+                                <button class="filter-btn" data-filter="dramatic">Dramatic</button>
+                                <button class="filter-btn" data-filter="fade">Fade</button>
+                                <button class="filter-btn" data-filter="mono">Mono</button>
+                                <button class="filter-btn" data-filter="noir">Noir</button>
+                                <button class="filter-btn" data-filter="sunset">Sunset</button>
+                                <button class="filter-btn" data-filter="bluechrome">Blue Chrome</button>
+                                <button class="filter-btn" data-filter="oldphoto">Old Photo</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="tab-content" id="textTab">
+                        <div class="control-group">
+                            <div class="control-title">Text Tool</div>
+                            <input type="text" class="text-input" id="textInput" placeholder="Enter your text here">
+                            <div class="slider-container">
+                                <div class="slider-label">
+                                    <span class="slider-name">Font Size</span>
+                                    <span class="slider-value" id="fontSizeValue">24px</span>
+                                </div>
+                                <input type="range" id="fontSizeSlider" min="12" max="72" value="24">
+                            </div>
+                            <div class="color-picker">
+                                <div class="color-option active" style="background-color: #000000;" data-color="#000000"></div>
+                                <div class="color-option" style="background-color: #ffffff; border: 1px solid #ccc;" data-color="#ffffff"></div>
+                                <div class="color-option" style="background-color: #ff0000;" data-color="#ff0000"></div>
+                                <div class="color-option" style="background-color: #00ff00;" data-color="#00ff00"></div>
+                                <div class="color-option" style="background-color: #0000ff;" data-color="#0000ff"></div>
+                                <div class="color-option" style="background-color: #ffff00;" data-color="#ffff00"></div>
+                                <div class="color-option" style="background-color: #ff00ff;" data-color="#ff00ff"></div>
+                                <div class="color-option" style="background-color: #00ffff;" data-color="#00ffff"></div>
+                            </div>
+                            <select class="font-selector" id="fontSelector">
+                                <option value="Arial">Arial</option>
+                                <option value="Verdana">Verdana</option>
+                                <option value="Georgia">Georgia</option>
+                                <option value="Times New Roman">Times New Roman</option>
+                                <option value="Courier New">Courier New</option>
+                                <option value="Impact">Impact</option>
+                                <option value="Comic Sans MS">Comic Sans MS</option>
+                            </select>
+                            <div class="button-group">
+                                <button class="secondary-button" id="cancelTextBtn">Cancel</button>
+                                <button class="primary-button" id="addTextBtn">Add Text</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="tab-content" id="stickersTab">
+                        <div class="control-group">
+                            <div class="control-title">Stickers</div>
+                            <div class="sticker-grid">
+                                <div class="sticker-option" data-sticker="😀">😀</div>
+                                <div class="sticker-option" data-sticker="😂">😂</div>
+                                <div class="sticker-option" data-sticker="😍">😍</div>
+                                <div class="sticker-option" data-sticker="🤩">🤩</div>
+                                <div class="sticker-option" data-sticker="👍">👍</div>
+                                <div class="sticker-option" data-sticker="❤️">❤️</div>
+                                <div class="sticker-option" data-sticker="⭐">⭐</div>
+                                <div class="sticker-option" data-sticker="🎉">🎉</div>
+                                <div class="sticker-option" data-sticker="🔥">🔥</div>
+                                <div class="sticker-option" data-sticker="💡">💡</div>
+                                <div class="sticker-option" data-sticker="📌">📌</div>
+                                <div class="sticker-option" data-sticker="📍">📍</div>
+                                <div class="sticker-option" data-sticker="✨">✨</div>
+                                <div class="sticker-option" data-sticker="🎨">🎨</div>
+                                <div class="sticker-option" data-sticker="📸">📸</div>
+                                <div class="sticker-option" data-sticker="🌈">🌈</div>
+                                <div class="sticker-option" data-sticker="🦄">🦄</div>
+                                <div class="sticker-option" data-sticker="🍕">🍕</div>
+                                <div class="sticker-option" data-sticker="🚀">🚀</div>
+                                <div class="sticker-option" data-sticker="🎭">🎭</div>
+                                <div class="sticker-option" data-sticker="🎪">🎪</div>
+                                <div class="sticker-option" data-sticker="🎁">🎁</div>
+                            </div>
+                            <div class="button-group">
+                                <button class="secondary-button" id="cancelStickerBtn">Cancel</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="button-group">
+                <button class="primary-button" id="saveBtn" disabled>Save Changes</button>
+                <button class="download-button" id="downloadBtn" disabled>Download Image</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>NFNG PowerTool</h3>
+                <p>Your one-stop solution for all online tools. Completely free, forever. New tools added every week!</p>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+                    <li><a href="index.html#tools"><i class="fas fa-chevron-right"></i> All Tools</a></li>
+                    <li><a href="index.html#new-features"><i class="fas fa-chevron-right"></i> New Features</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Support</h3>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Help Center</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Privacy Policy</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Terms of Service</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Report Issue</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2023 NFNG PowerTool. All rights reserved. | New For New Generation</p>
+        </div>
+    </footer>
+
+    <script>
+        // Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = themeToggle.querySelector('i');
+        
+        // Set light mode as default
+        document.body.classList.remove('dark-mode');
+        themeIcon.classList.remove('fa-moon');
+        themeIcon.classList.add('fa-sun');
+        localStorage.setItem('theme', 'light');
+        
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            
+            if (document.body.classList.contains('dark-mode')) {
+                themeIcon.classList.remove('fa-sun');
+                themeIcon.classList.add('fa-moon');
+                localStorage.setItem('theme', 'dark');
+            } else {
+                themeIcon.classList.remove('fa-moon');
+                themeIcon.classList.add('fa-sun');
+                localStorage.setItem('theme', 'light');
+            }
+        });
+
+        // Rest of your existing JavaScript code remains the same
+        document.addEventListener('DOMContentLoaded', function() {
+            // Elements
+            const uploadContainer = document.getElementById('uploadContainer');
+            const imageInput = document.getElementById('imageInput');
+            const editorWrapper = document.getElementById('editorWrapper');
+            const canvas = document.getElementById('imageCanvas');
+            const ctx = canvas.getContext('2d');
+            const canvasContainer = document.getElementById('canvasContainer');
+            const cropOverlay = document.getElementById('cropOverlay');
+            const saveBtn = document.getElementById('saveBtn');
+            const downloadBtn = document.getElementById('downloadBtn');
+            
+            // Tabs
+            const tabs = document.querySelectorAll('.tab');
+            const tabContents = document.querySelectorAll('.tab-content');
+            
+            // Tool buttons
+            const cropBtn = document.getElementById('cropBtn');
+            const textBtn = document.getElementById('textBtn');
+            const stickerBtn = document.getElementById('stickerBtn');
+            const rotateLeftBtn = document.getElementById('rotateLeftBtn');
+            const rotateRightBtn = document.getElementById('rotateRightBtn');
+            const resetBtn = document.getElementById('resetBtn');
+            const cancelCropBtn = document.getElementById('cancelCropBtn');
+            const applyCropBtn = document.getElementById('applyCropBtn');
+            const cancelTextBtn = document.getElementById('cancelTextBtn');
+            const addTextBtn = document.getElementById('addTextBtn');
+            const cancelStickerBtn = document.getElementById('cancelStickerBtn');
+            
+            // Text controls
+            const textInput = document.getElementById('textInput');
+            const fontSizeSlider = document.getElementById('fontSizeSlider');
+            const fontSizeValue = document.getElementById('fontSizeValue');
+            const fontSelector = document.getElementById('fontSelector');
+            const colorOptions = document.querySelectorAll('.color-option');
+            
+            // Sliders
+            const brightnessSlider = document.getElementById('brightnessSlider');
+            const contrastSlider = document.getElementById('contrastSlider');
+            const saturationSlider = document.getElementById('saturationSlider');
+            const exposureSlider = document.getElementById('exposureSlider');
+            const vibranceSlider = document.getElementById('vibranceSlider');
+            const claritySlider = document.getElementById('claritySlider');
+            const temperatureSlider = document.getElementById('temperatureSlider');
+            const highlightsSlider = document.getElementById('highlightsSlider');
+            const shadowsSlider = document.getElementById('shadowsSlider');
+            
+            // Value displays
+            const brightnessValue = document.getElementById('brightnessValue');
+            const contrastValue = document.getElementById('contrastValue');
+            const saturationValue = document.getElementById('saturationValue');
+            const exposureValue = document.getElementById('exposureValue');
+            const vibranceValue = document.getElementById('vibranceValue');
+            const clarityValue = document.getElementById('clarityValue');
+            const temperatureValue = document.getElementById('temperatureValue');
+            const highlightsValue = document.getElementById('highlightsValue');
+            const shadowsValue = document.getElementById('shadowsValue');
+            
+            // Filter buttons
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            
+            // Ratio buttons
+            const ratioButtons = document.querySelectorAll('.ratio-btn');
+            
+            // Sticker options
+            const stickerOptions = document.querySelectorAll('.sticker-option');
+            
+            // State variables
+            let originalImage = null;
+            let currentImage = null;
+            let isCropping = false;
+            let isAddingText = false;
+            let isAddingSticker = false;
+            let cropX = 0;
+            let cropY = 0;
+            let cropWidth = 0;
+            let cropHeight = 0;
+            let isDragging = false;
+            let dragHandle = null;
+            let startX, startY, startCropX, startCropY, startCropWidth, startCropHeight;
+            let currentFilter = 'normal';
+            let aspectRatio = 'free';
+            let rotation = 0;
+            let textColor = '#000000';
+            let textFont = 'Arial';
+            let textSize = 24;
+            
+            // Initialize
+            setupEventListeners();
+            
+            function setupEventListeners() {
+                // Upload image
+                uploadContainer.addEventListener('click', () => imageInput.click());
+                imageInput.addEventListener('change', handleImageUpload);
+                
+                // Tab navigation
+                tabs.forEach(tab => {
+                    tab.addEventListener('click', () => {
+                        const tabId = tab.dataset.tab;
+                        
+                        // Deactivate all tabs
+                        tabs.forEach(t => t.classList.remove('active'));
+                        tabContents.forEach(tc => tc.classList.remove('active'));
+                        
+                        // Activate selected tab
+                        tab.classList.add('active');
+                        document.getElementById(`${tabId}Tab`).classList.add('active');
+                    });
+                });
+                
+                // Tool buttons
+                cropBtn.addEventListener('click', () => activateTool('crop'));
+                textBtn.addEventListener('click', () => activateTool('text'));
+                stickerBtn.addEventListener('click', () => activateTool('sticker'));
+                rotateLeftBtn.addEventListener('click', () => rotateImage(-90));
+                rotateRightBtn.addEventListener('click', () => rotateImage(90));
+                resetBtn.addEventListener('click', resetImage);
+                cancelCropBtn.addEventListener('click', cancelCrop);
+                applyCropBtn.addEventListener('click', applyCrop);
+                cancelTextBtn.addEventListener('click', cancelText);
+                addTextBtn.addEventListener('click', addTextToCanvas);
+                cancelStickerBtn.addEventListener('click', cancelSticker);
+                
+                // Text controls
+                fontSizeSlider.addEventListener('input', updateFontSize);
+                fontSelector.addEventListener('change', updateFont);
+                colorOptions.forEach(option => {
+                    option.addEventListener('click', () => {
+                        colorOptions.forEach(opt => opt.classList.remove('active'));
+                        option.classList.add('active');
+                        textColor = option.dataset.color;
+                    });
+                });
+                
+                // Sliders
+                brightnessSlider.addEventListener('input', updateSliderValue.bind(null, brightnessSlider, brightnessValue, '%'));
+                contrastSlider.addEventListener('input', updateSliderValue.bind(null, contrastSlider, contrastValue, '%'));
+                saturationSlider.addEventListener('input', updateSliderValue.bind(null, saturationSlider, saturationValue, '%'));
+                exposureSlider.addEventListener('input', updateSliderValue.bind(null, exposureSlider, exposureValue, ''));
+                vibranceSlider.addEventListener('input', updateSliderValue.bind(null, vibranceSlider, vibranceValue, ''));
+                claritySlider.addEventListener('input', updateSliderValue.bind(null, claritySlider, clarityValue, ''));
+                temperatureSlider.addEventListener('input', updateSliderValue.bind(null, temperatureSlider, temperatureValue, ''));
+                highlightsSlider.addEventListener('input', updateSliderValue.bind(null, highlightsSlider, highlightsValue, ''));
+                shadowsSlider.addEventListener('input', updateSliderValue.bind(null, shadowsSlider, shadowsValue, ''));
+                
+                brightnessSlider.addEventListener('change', drawImage);
+                contrastSlider.addEventListener('change', drawImage);
+                saturationSlider.addEventListener('change', drawImage);
+                exposureSlider.addEventListener('change', drawImage);
+                vibranceSlider.addEventListener('change', drawImage);
+                claritySlider.addEventListener('change', drawImage);
+                temperatureSlider.addEventListener('change', drawImage);
+                highlightsSlider.addEventListener('change', drawImage);
+                shadowsSlider.addEventListener('change', drawImage);
+                
+                // Filter buttons
+                filterButtons.forEach(button => {
+                    button.addEventListener('click', () => {
+                        filterButtons.forEach(btn => btn.classList.remove('active'));
+                        button.classList.add('active');
+                        currentFilter = button.dataset.filter;
+                        drawImage();
+                    });
+                });
+                
+                // Ratio buttons
+                ratioButtons.forEach(button => {
+                    button.addEventListener('click', () => {
+                        ratioButtons.forEach(btn => btn.classList.remove('active'));
+                        button.classList.add('active');
+                        aspectRatio = button.dataset.ratio;
+                        if (isCropping) updateCropOverlay();
+                    });
+                });
+                
+                // Sticker options
+                stickerOptions.forEach(option => {
+                    option.addEventListener('click', () => {
+                        if (!isAddingSticker) return;
+                        addStickerToCanvas(option.dataset.sticker);
+                    });
+                });
+                
+                // Save and download
+                saveBtn.addEventListener('click', saveImage);
+                downloadBtn.addEventListener('click', downloadImage);
+                
+                // Crop overlay interaction
+                cropOverlay.addEventListener('mousedown', startCropDrag);
+                document.addEventListener('mousemove', handleCropDrag);
+                document.addEventListener('mouseup', stopCropDrag);
+                document.addEventListener('mouseleave', stopCropDrag);
+            }
+            
+            function activateTool(tool) {
+                // Deactivate all tools first
+                isCropping = false;
+                isAddingText = false;
+                isAddingSticker = false;
+                cropBtn.classList.remove('active');
+                textBtn.classList.remove('active');
+                stickerBtn.classList.remove('active');
+                cropOverlay.style.display = 'none';
+                
+                // Activate the selected tool
+                if (tool === 'crop') {
+                    isCropping = true;
+                    cropBtn.classList.add('active');
+                    
+                    // Initialize crop area
+                    cropWidth = canvas.width * 0.7;
+                    cropHeight = canvas.height * 0.7;
+                    cropX = (canvas.width - cropWidth) / 2;
+                    cropY = (canvas.height - cropHeight) / 2;
+                    
+                    updateCropOverlay();
+                    cropOverlay.style.display = 'block';
+                } else if (tool === 'text') {
+                    isAddingText = true;
+                    textBtn.classList.add('active');
+                    // Switch to text tab
+                    tabs.forEach(t => t.classList.remove('active'));
+                    tabContents.forEach(tc => tc.classList.remove('active'));
+                    document.querySelector('[data-tab="text"]').classList.add('active');
+                    document.getElementById('textTab').classList.add('active');
+                } else if (tool === 'sticker') {
+                    isAddingSticker = true;
+                    stickerBtn.classList.add('active');
+                    // Switch to stickers tab
+                    tabs.forEach(t => t.classList.remove('active'));
+                    tabContents.forEach(tc => tc.classList.remove('active'));
+                    document.querySelector('[data-tab="stickers"]').classList.add('active');
+                    document.getElementById('stickersTab').classList.add('active');
+                }
+            }
+            
+            function handleImageUpload(e) {
+                if (e.target.files && e.target.files[0]) {
+                    const reader = new FileReader();
+                    
+                    reader.onload = function(event) {
+                        const img = new Image();
+                        img.onload = function() {
+                            originalImage = img;
+                            currentImage = img;
+                            rotation = 0;
+                            
+                            // Reset sliders
+                            brightnessSlider.value = 100;
+                            contrastSlider.value = 100;
+                            saturationSlider.value = 100;
+                            exposureSlider.value = 0;
+                            vibranceSlider.value = 0;
+                            claritySlider.value = 0;
+                            temperatureSlider.value = 0;
+                            highlightsSlider.value = 0;
+                            shadowsSlider.value = 0;
+                            
+                            brightnessValue.textContent = '100%';
+                            contrastValue.textContent = '100%';
+                            saturationValue.textContent = '100%';
+                            exposureValue.textContent = '0';
+                            vibranceValue.textContent = '0';
+                            clarityValue.textContent = '0';
+                            temperatureValue.textContent = '0';
+                            highlightsValue.textContent = '0';
+                            shadowsValue.textContent = '0';
+                            
+                            // Set canvas dimensions
+                            setupCanvas();
+                            
+                            // Draw image on canvas
+                            drawImage();
+                            
+                            // Show editor and enable buttons
+                            editorWrapper.style.display = 'grid';
+                            saveBtn.disabled = false;
+                            downloadBtn.disabled = false;
+                        };
+                        img.src = event.target.result;
+                    };
+                    
+                    reader.readAsDataURL(e.target.files[0]);
+                }
+            }
+            
+            function setupCanvas() {
+                if (!currentImage) return;
+                
+                let width = currentImage.width;
+                let height = currentImage.height;
+                
+                // Set canvas size with aspect ratio
+                const maxWidth = 800;
+                const maxHeight = 500;
+                
+                if (width > maxWidth) {
+                    height = (maxWidth / width) * height;
+                    width = maxWidth;
+                }
+                
+                if (height > maxHeight) {
+                    width = (maxHeight / height) * width;
+                    height = maxHeight;
+                }
+                
+                canvas.width = width;
+                canvas.height = height;
+            }
+            
+            function drawImage() {
+                if (!currentImage) return;
+                
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                
+                // Apply filters and adjustments
+                const brightness = brightnessSlider.value;
+                const contrast = contrastSlider.value;
+                const saturation = saturationSlider.value;
+                const exposure = exposureSlider.value;
+                const vibrance = vibranceSlider.value;
+                const clarity = claritySlider.value;
+                const temperature = temperatureSlider.value;
+                const highlights = highlightsSlider.value;
+                const shadows = shadowsSlider.value;
+                
+                let filter = '';
+                
+                filter += `brightness(${brightness}%) `;
+                filter += `contrast(${contrast}%) `;
+                filter += `saturate(${saturation}%) `;
+                
+                // Apply selected filter
+                switch(currentFilter) {
+                    case 'grayscale':
+                        filter += 'grayscale(100%)';
+                        break;
+                    case 'sepia':
+                        filter += 'sepia(100%)';
+                        break;
+                    case 'invert':
+                        filter += 'invert(100%)';
+                        break;
+                    case 'vintage':
+                        filter += 'sepia(70%) brightness(85%) contrast(120%)';
+                        break;
+                    case 'warm':
+                        filter += 'sepia(30%) hue-rotate(-10deg) saturate(120%)';
+                        break;
+                    case 'cool':
+                        filter += 'hue-rotate(15deg) saturate(120%)';
+                        break;
+                    case 'clarity':
+                        filter += 'contrast(130%) saturate(130%)';
+                        break;
+                    case 'dramatic':
+                        filter += 'contrast(150%) brightness(90%) saturate(120%)';
+                        break;
+                    case 'fade':
+                        filter += 'contrast(85%) brightness(110%) saturate(85%)';
+                        break;
+                    case 'mono':
+                        filter += 'grayscale(100%) contrast(120%) brightness(90%)';
+                        break;
+                    case 'noir':
+                        filter += 'grayscale(100%) contrast(150%) brightness(80%)';
+                        break;
+                    case 'sunset':
+                        filter += 'hue-rotate(-30deg) saturate(150%) brightness(95%)';
+                        break;
+                    case 'bluechrome':
+                        filter += 'sepia(60%) hue-rotate(180deg) saturate(200%) contrast(120%)';
+                        break;
+                    case 'oldphoto':
+                        filter += 'sepia(50%) contrast(120%) brightness(90%) saturate(80%)';
+                        break;
+                }
+                
+                ctx.filter = filter;
+                
+                // Draw the image
+                ctx.drawImage(currentImage, 0, 0, canvas.width, canvas.height);
+                
+                // Reset filter
+                ctx.filter = 'none';
+            }
+            
+            function updateSliderValue(slider, valueElement, suffix) {
+                valueElement.textContent = slider.value + suffix;
+            }
+            
+            function updateFontSize() {
+                textSize = fontSizeSlider.value;
+                fontSizeValue.textContent = textSize + 'px';
+            }
+            
+            function updateFont() {
+                textFont = fontSelector.value;
+            }
+            
+            function updateCropOverlay() {
+                // Apply aspect ratio if not free
+                if (aspectRatio !== 'free') {
+                    const [ratioX, ratioY] = aspectRatio.split(':').map(Number);
+                    const ratio = ratioX / ratioY;
+                    
+                    if (cropWidth / cropHeight > ratio) {
+                        cropWidth = cropHeight * ratio;
+                    } else {
+                        cropHeight = cropWidth / ratio;
+                    }
+                }
+                
+                // Ensure crop area stays within canvas bounds
+                if (cropX < 0) cropX = 0;
+                if (cropY < 0) cropY = 0;
+                if (cropX + cropWidth > canvas.width) cropX = canvas.width - cropWidth;
+                if (cropY + cropHeight > canvas.height) cropY = canvas.height - cropHeight;
+                
+                // Ensure minimum size
+                if (cropWidth < 50) cropWidth = 50;
+                if (cropHeight < 50) cropHeight = 50;
+                
+                cropOverlay.style.left = `${cropX}px`;
+                cropOverlay.style.top = `${cropY}px`;
+                cropOverlay.style.width = `${cropWidth}px`;
+                cropOverlay.style.height = `${cropHeight}px`;
+            }
+            
+            function startCropDrag(e) {
+                if (!isCropping) return;
+                
+                isDragging = true;
+                startX = e.clientX;
+                startY = e.clientY;
+                startCropX = cropX;
+                startCropY = cropY;
+                startCropWidth = cropWidth;
+                startCropHeight = cropHeight;
+                
+                // Check if a handle was clicked
+                if (e.target !== cropOverlay) {
+                    dragHandle = e.target.classList[1];
+                } else {
+                    dragHandle = 'move';
+                }
+                
+                e.preventDefault();
+            }
+            
+            function handleCropDrag(e) {
+                if (!isDragging || !isCropping) return;
+                
+                const dx = e.clientX - startX;
+                const dy = e.clientY - startY;
+                
+                if (dragHandle === 'move') {
+                    // Move the entire crop area
+                    cropX = startCropX + dx;
+                    cropY = startCropY + dy;
+                } else {
+                    // Resize based on which handle was dragged
+                    if (dragHandle === 'handle-nw' || dragHandle === 'handle-n' || dragHandle === 'handle-w') {
+                        cropX = startCropX + dx;
+                        cropWidth = startCropWidth - dx;
+                    }
+                    if (dragHandle === 'handle-nw' || dragHandle === 'handle-n' || dragHandle === 'handle-ne') {
+                        cropY = startCropY + dy;
+                        cropHeight = startCropHeight - dy;
+                    }
+                    if (dragHandle === 'handle-ne' || dragHandle === 'handle-e' || dragHandle === 'handle-se') {
+                        cropWidth = startCropWidth + dx;
+                    }
+                    if (dragHandle === 'handle-se' || dragHandle === 'handle-s' || dragHandle === 'handle-sw') {
+                        cropHeight = startCropHeight + dy;
+                    }
+                    if (dragHandle === 'handle-sw' || dragHandle === 'handle-w' || dragHandle === 'handle-nw') {
+                        cropX = startCropX + dx;
+                        cropWidth = startCropWidth - dx;
+                    }
+                    
+                    // Maintain aspect ratio for non-free modes
+                    if (aspectRatio !== 'free') {
+                        const [ratioX, ratioY] = aspectRatio.split(':').map(Number);
+                        const ratio = ratioX / ratioY;
+                        
+                        if (dragHandle === 'handle-n' || dragHandle === 'handle-s') {
+                            cropWidth = cropHeight * ratio;
+                        } else if (dragHandle === 'handle-e' || dragHandle === 'handle-w') {
+                            cropHeight = cropWidth / ratio;
+                        } else {
+                            if (cropWidth / cropHeight > ratio) {
+                                cropWidth = cropHeight * ratio;
+                            } else {
+                                cropHeight = cropWidth / ratio;
+                            }
+                        }
+                    }
+                }
+                
+                updateCropOverlay();
+            }
+            
+            function stopCropDrag() {
+                isDragging = false;
+                dragHandle = null;
+            }
+            
+            function applyCrop() {
+                if (!isCropping) return;
+                
+                // Create a temporary canvas for the cropped image
+                const tempCanvas = document.createElement('canvas');
+                const tempCtx = tempCanvas.getContext('2d');
+                
+                tempCanvas.width = cropWidth;
+                tempCanvas.height = cropHeight;
+                
+                // Draw cropped portion
+                tempCtx.drawImage(
+                    canvas,
+                    cropX, cropY, cropWidth, cropHeight,
+                    0, 0, cropWidth, cropHeight
+                );
+                
+                // Update current image
+                const img = new Image();
+                img.onload = function() {
+                    currentImage = img;
+                    setupCanvas();
+                    drawImage();
+                    cancelCrop();
+                };
+                img.src = tempCanvas.toDataURL();
+            }
+            
+            function cancelCrop() {
+                isCropping = false;
+                cropBtn.classList.remove('active');
+                cropOverlay.style.display = 'none';
+            }
+            
+            function cancelText() {
+                isAddingText = false;
+                textBtn.classList.remove('active');
+            }
+            
+            function cancelSticker() {
+                isAddingSticker = false;
+                stickerBtn.classList.remove('active');
+            }
+            
+            function addTextToCanvas() {
+                if (!textInput.value.trim()) return;
+                
+                const textElement = document.createElement('div');
+                textElement.className = 'text-element';
+                textElement.textContent = textInput.value;
+                textElement.style.color = textColor;
+                textElement.style.fontFamily = textFont;
+                textElement.style.fontSize = textSize + 'px';
+                textElement.style.left = '50px';
+                textElement.style.top = '50px';
+                
+                // Add controls
+                const controls = document.createElement('div');
+                controls.className = 'element-controls';
+                controls.innerHTML = `
+                    <button class="element-btn" onclick="this.parentElement.parentElement.remove()">❌</button>
+                `;
+                textElement.appendChild(controls);
+                
+                // Make draggable
+                makeDraggable(textElement);
+                
+                canvasContainer.appendChild(textElement);
+                textInput.value = '';
+            }
+            
+            function addStickerToCanvas(sticker) {
+                const stickerElement = document.createElement('div');
+                stickerElement.className = 'sticker-element';
+                stickerElement.textContent = sticker;
+                stickerElement.style.left = '50px';
+                stickerElement.style.top = '50px';
+                
+                // Add controls
+                const controls = document.createElement('div');
+                controls.className = 'element-controls';
+                controls.innerHTML = `
+                    <button class="element-btn" onclick="this.parentElement.parentElement.remove()">❌</button>
+                `;
+                stickerElement.appendChild(controls);
+                
+                // Make draggable
+                makeDraggable(stickerElement);
+                
+                canvasContainer.appendChild(stickerElement);
+            }
+            
+            function makeDraggable(element) {
+                let isDragging = false;
+                let startX, startY, initialLeft, initialTop;
+                
+                element.addEventListener('mousedown', function(e) {
+                    isDragging = true;
+                    startX = e.clientX;
+                    startY = e.clientY;
+                    initialLeft = parseInt(element.style.left) || 0;
+                    initialTop = parseInt(element.style.top) || 0;
+                    
+                    // Bring to front
+                    document.querySelectorAll('.text-element, .sticker-element').forEach(el => {
+                        el.style.zIndex = 20;
+                    });
+                    element.style.zIndex = 30;
+                    
+                    e.preventDefault();
+                });
+                
+                document.addEventListener('mousemove', function(e) {
+                    if (!isDragging) return;
+                    
+                    const dx = e.clientX - startX;
+                    const dy = e.clientY - startY;
+                    
+                    element.style.left = (initialLeft + dx) + 'px';
+                    element.style.top = (initialTop + dy) + 'px';
+                });
+                
+                document.addEventListener('mouseup', function() {
+                    isDragging = false;
+                });
+                
+                document.addEventListener('mouseleave', function() {
+                    isDragging = false;
+                });
+            }
+            
+            function rotateImage(angle) {
+                rotation += angle;
+                
+                // Create a temporary canvas for rotation
+                const tempCanvas = document.createElement('canvas');
+                const tempCtx = tempCanvas.getContext('2d');
+                
+                // Swap dimensions if rotating 90 or 270 degrees
+                if (Math.abs(angle) % 180 === 90) {
+                    tempCanvas.width = canvas.height;
+                    tempCanvas.height = canvas.width;
+                } else {
+                    tempCanvas.width = canvas.width;
+                    tempCanvas.height = canvas.height;
+                }
+                
+                // Rotate and draw
+                tempCtx.translate(tempCanvas.width / 2, tempCanvas.height / 2);
+                tempCtx.rotate(angle * Math.PI / 180);
+                tempCtx.drawImage(canvas, -canvas.width / 2, -canvas.height / 2);
+                
+                // Update current image
+                const img = new Image();
+                img.onload = function() {
+                    currentImage = img;
+                    setupCanvas();
+                    drawImage();
+                };
+                img.src = tempCanvas.toDataURL();
+            }
+            
+            function resetImage() {
+                if (!originalImage) return;
+                
+                currentImage = originalImage;
+                rotation = 0;
+                
+                // Reset sliders
+                brightnessSlider.value = 100;
+                contrastSlider.value = 100;
+                saturationSlider.value = 100;
+                exposureSlider.value = 0;
+                vibranceSlider.value = 0;
+                claritySlider.value = 0;
+                temperatureSlider.value = 0;
+                highlightsSlider.value = 0;
+                shadowsSlider.value = 0;
+                
+                brightnessValue.textContent = '100%';
+                contrastValue.textContent = '100%';
+                saturationValue.textContent = '100%';
+                exposureValue.textContent = '0';
+                vibranceValue.textContent = '0';
+                clarityValue.textContent = '0';
+                temperatureValue.textContent = '0';
+                highlightsValue.textContent = '0';
+                shadowsValue.textContent = '0';
+                
+                // Reset filter to normal
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                document.querySelector('[data-filter="normal"]').classList.add('active');
+                currentFilter = 'normal';
+                
+                // Cancel any active crop
+                cancelCrop();
+                
+                // Remove all text and sticker elements
+                document.querySelectorAll('.text-element, .sticker-element').forEach(el => el.remove());
+                
+                // Setup and redraw image
+                setupCanvas();
+                drawImage();
+            }
+            
+            function saveImage() {
+                if (!currentImage) return;
+                
+                // Create a temporary canvas to combine image with text and stickers
+                const tempCanvas = document.createElement('canvas');
+                const tempCtx = tempCanvas.getContext('2d');
+                
+                tempCanvas.width = canvas.width;
+                tempCanvas.height = canvas.height;
+                
+                // Draw the image with filters
+                const brightness = brightnessSlider.value;
+                const contrast = contrastSlider.value;
+                const saturation = saturationSlider.value;
+                
+                let filter = '';
+                
+                filter += `brightness(${brightness}%) `;
+                filter += `contrast(${contrast}%) `;
+                filter += `saturate(${saturation}%) `;
+                
+                // Apply selected filter
+                switch(currentFilter) {
+                    case 'grayscale':
+                        filter += 'grayscale(100%)';
+                        break;
+                    case 'sepia':
+                        filter += 'sepia(100%)';
+                        break;
+                    case 'invert':
+                        filter += 'invert(100%)';
+                        break;
+                    case 'vintage':
+                        filter += 'sepia(70%) brightness(85%) contrast(120%)';
+                        break;
+                    case 'warm':
+                        filter += 'sepia(30%) hue-rotate(-10deg) saturate(120%)';
+                        break;
+                    case 'cool':
+                        filter += 'hue-rotate(15deg) saturate(120%)';
+                        break;
+                    case 'clarity':
+                        filter += 'contrast(130%) saturate(130%)';
+                        break;
+                    case 'dramatic':
+                        filter += 'contrast(150%) brightness(90%) saturate(120%)';
+                        break;
+                    case 'fade':
+                        filter += 'contrast(85%) brightness(110%) saturate(85%)';
+                        break;
+                    case 'mono':
+                        filter += 'grayscale(100%) contrast(120%) brightness(90%)';
+                        break;
+                    case 'noir':
+                        filter += 'grayscale(100%) contrast(150%) brightness(80%)';
+                        break;
+                    case 'sunset':
+                        filter += 'hue-rotate(-30deg) saturate(150%) brightness(95%)';
+                        break;
+                    case 'bluechrome':
+                        filter += 'sepia(60%) hue-rotate(180deg) saturate(200%) contrast(120%)';
+                        break;
+                    case 'oldphoto':
+                        filter += 'sepia(50%) contrast(120%) brightness(90%) saturate(80%)';
+                        break;
+                }
+                
+                tempCtx.filter = filter;
+                tempCtx.drawImage(currentImage, 0, 0, canvas.width, canvas.height);
+                tempCtx.filter = 'none';
+                
+                // Update current image with the combined result
+                const img = new Image();
+                img.onload = function() {
+                    currentImage = img;
+                    drawImage();
+                    
+                    // Remove text and sticker elements after saving
+                    document.querySelectorAll('.text-element, .sticker-element').forEach(el => el.remove());
+                    
+                    alert('Image saved successfully!');
+                };
+                img.src = tempCanvas.toDataURL();
+            }
+            
+            function downloadImage() {
+                if (!currentImage) return;
+                
+                // Create a temporary canvas
+                const tempCanvas = document.createElement('canvas');
+                const tempCtx = tempCanvas.getContext('2d');
+                
+                tempCanvas.width = canvas.width;
+                tempCanvas.height = canvas.height;
+                
+                // Draw the image with filters
+                const brightness = brightnessSlider.value;
+                const contrast = contrastSlider.value;
+                const saturation = saturationSlider.value;
+                
+                let filter = '';
+                
+                filter += `brightness(${brightness}%) `;
+                filter += `contrast(${contrast}%) `;
+                filter += `saturate(${saturation}%) `;
+                
+                // Apply selected filter
+                switch(currentFilter) {
+                    case 'grayscale':
+                        filter += 'grayscale(100%)';
+                        break;
+                    case 'sepia':
+                        filter += 'sepia(100%)';
+                        break;
+                    case 'invert':
+                        filter += 'invert(100%)';
+                        break;
+                    case 'vintage':
+                        filter += 'sepia(70%) brightness(85%) contrast(120%)';
+                        break;
+                    case 'warm':
+                        filter += 'sepia(30%) hue-rotate(-10deg) saturate(120%)';
+                        break;
+                    case 'cool':
+                        filter += 'hue-rotate(15deg) saturate(120%)';
+                        break;
+                    case 'clarity':
+                        filter += 'contrast(130%) saturate(130%)';
+                        break;
+                    case 'dramatic':
+                        filter += 'contrast(150%) brightness(90%) saturate(120%)';
+                        break;
+                    case 'fade':
+                        filter += 'contrast(85%) brightness(110%) saturate(85%)';
+                        break;
+                    case 'mono':
+                        filter += 'grayscale(100%) contrast(120%) brightness(90%)';
+                        break;
+                    case 'noir':
+                        filter += 'grayscale(100%) contrast(150%) brightness(80%)';
+                        break;
+                    case 'sunset':
+                        filter += 'hue-rotate(-30deg) saturate(150%) brightness(95%)';
+                        break;
+                    case 'bluechrome':
+                        filter += 'sepia(60%) hue-rotate(180deg) saturate(200%) contrast(120%)';
+                        break;
+                    case 'oldphoto':
+                        filter += 'sepia(50%) contrast(120%) brightness(90%) saturate(80%)';
+                        break;
+                }
+                
+                tempCtx.filter = filter;
+                tempCtx.drawImage(currentImage, 0, 0, canvas.width, canvas.height);
+                tempCtx.filter = 'none';
+                
+                // Draw text elements
+                const textElements = canvasContainer.querySelectorAll('.text-element');
+                textElements.forEach(textEl => {
+                    const left = parseInt(textEl.style.left) || 0;
+                    const top = parseInt(textEl.style.top) || 0;
+                    const text = textEl.textContent;
+                    const color = textEl.style.color;
+                    const font = textEl.style.fontFamily;
+                    const size = textEl.style.fontSize;
+                    
+                    tempCtx.font = `${size} ${font}`;
+                    tempCtx.fillStyle = color;
+                    tempCtx.fillText(text, left, top + parseInt(size));
+                });
+                
+                // Draw sticker elements
+                const stickerElements = canvasContainer.querySelectorAll('.sticker-element');
+                stickerElements.forEach(stickerEl => {
+                    const left = parseInt(stickerEl.style.left) || 0;
+                    const top = parseInt(stickerEl.style.top) || 0;
+                    const sticker = stickerEl.textContent;
+                    const size = stickerEl.style.fontSize;
+                    
+                    tempCtx.font = `${size} Arial`;
+                    tempCtx.fillText(sticker, left, top + parseInt(size));
+                });
+                
+                const link = document.createElement('a');
+                link.download = 'edited-image.png';
+                link.href = tempCanvas.toDataURL('image/png');
+                link.click();
+            }
+        });
+    </script>
+</body>
+</html>

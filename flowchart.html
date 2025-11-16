@@ -1,0 +1,1522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flowchart & Diagram Maker | NFNG PowerTool</title>
+    <meta name="description" content="Free online flowchart and diagram maker. Create professional diagrams with drag and drop interface.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0ea5a4;
+            --primary-light: #6ee7e7;
+            --secondary: #0c8f8b;
+            --accent: #ff6a3d;
+            --dark: #0f172a;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --gray-light: #e2e8f0;
+            --success: #10b981;
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --card-shadow: 0 10px 25px rgba(2, 6, 23, 0.1);
+            --glass-bg: rgba(255, 255, 255, 0.25);
+            --glass-border: rgba(255, 255, 255, 0.18);
+            --transition: all 0.3s ease;
+        }
+
+        .dark-mode {
+            --primary: #6ee7e7;
+            --primary-light: #0ea5a4;
+            --secondary: #0c8f8b;
+            --accent: #ff6a3d;
+            --dark: #f8fafc;
+            --light: #0f172a;
+            --gray: #94a3b8;
+            --gray-light: #1e293b;
+            --card-bg: rgba(15, 23, 42, 0.95);
+            --card-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            --glass-bg: rgba(15, 23, 42, 0.5);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            color: var(--dark);
+            line-height: 1.6;
+            transition: var(--transition);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        .dark-mode body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        }
+
+        /* Preloader */
+        #preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--light);
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.5s ease;
+        }
+
+        .loader {
+            width: 50px;
+            height: 50px;
+            border: 5px solid var(--gray-light);
+            border-top: 5px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Header & Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--glass-border);
+            transition: var(--transition);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.3rem;
+            box-shadow: 0 4px 12px rgba(14, 165, 164, 0.3);
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.2;
+        }
+
+        .logo-main {
+            font-size: 1.5rem;
+        }
+
+        .logo-sub {
+            font-size: 0.6rem;
+            font-weight: 600;
+            color: var(--gray);
+            letter-spacing: 1.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            position: relative;
+            padding: 8px 0;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--primary);
+            transition: var(--transition);
+            border-radius: 3px;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            color: var(--dark);
+            cursor: pointer;
+            transition: var(--transition);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--card-bg);
+            box-shadow: var(--card-shadow);
+        }
+
+        .theme-toggle:hover {
+            color: var(--primary);
+            transform: rotate(15deg);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.3rem;
+            color: var(--dark);
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--card-bg);
+            box-shadow: var(--card-shadow);
+        }
+
+        /* Main Content */
+        .main-container {
+            max-width: 100%;
+            margin: 70px 0 0;
+            display: flex;
+            flex-direction: column;
+            height: calc(100vh - 70px);
+        }
+
+        .tool-header {
+            display: flex;
+            align-items: center;
+            padding: 15px 20px;
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 16px;
+            background: var(--card-bg);
+            color: var(--primary);
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            text-decoration: none;
+            margin-right: 15px;
+            transition: var(--transition);
+            box-shadow: var(--card-shadow);
+            backdrop-filter: blur(10px);
+            font-size: 0.9rem;
+        }
+
+        .back-button:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .tool-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            color: white;
+            font-size: 1.3rem;
+            box-shadow: 0 8px 20px rgba(14, 165, 164, 0.3);
+        }
+
+        .tool-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--dark);
+            margin-bottom: 5px;
+        }
+
+        .tool-description {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* Flowchart Container */
+        .flowchart-container {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+        }
+
+        /* Toolbox */
+        .toolbox {
+            width: 220px;
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            overflow-y: auto;
+            border-right: 1px solid var(--glass-border);
+            box-shadow: var(--card-shadow);
+        }
+
+        .toolbox h3 {
+            margin-bottom: 12px;
+            font-weight: 700;
+            color: var(--dark);
+            border-bottom: 2px solid var(--primary-light);
+            padding-bottom: 8px;
+            font-size: 1.1rem;
+        }
+
+        .shape-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .shape-btn {
+            background: var(--card-bg);
+            color: var(--dark);
+            border: 2px dashed var(--primary-light);
+            padding: 12px 8px;
+            border-radius: 8px;
+            cursor: pointer;
+            text-align: center;
+            transition: var(--transition);
+            font-weight: 600;
+            box-shadow: var(--card-shadow);
+            font-size: 0.85rem;
+        }
+
+        .shape-btn:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+            border-color: var(--primary);
+        }
+
+        .instructions {
+            background: var(--light);
+            padding: 12px;
+            border-radius: 8px;
+            box-shadow: var(--card-shadow);
+        }
+
+        .instructions p {
+            margin-bottom: 6px;
+            font-size: 0.8rem;
+            color: var(--gray);
+        }
+
+        /* Canvas Container */
+        .canvas-container {
+            flex: 1;
+            position: relative;
+            overflow: hidden;
+            background-color: var(--light);
+        }
+
+        #canvas {
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(200, 200, 200, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(200, 200, 200, 0.1) 1px, transparent 1px);
+            background-size: 20px 20px;
+            position: relative;
+        }
+
+        /* Shapes */
+        .shape {
+            position: absolute;
+            cursor: move;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            user-select: none;
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+            z-index: 2;
+            text-align: center;
+            padding: 8px;
+            font-size: 0.9rem;
+        }
+
+        .shape:hover {
+            transform: scale(1.03);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .shape.selected {
+            box-shadow: 0 0 0 3px var(--primary), 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .rectangle {
+            background-color: var(--primary);
+            border-radius: 8px;
+        }
+
+        .circle {
+            background-color: #9b59b6;
+            border-radius: 50%;
+        }
+
+        .diamond {
+            background-color: var(--accent);
+            transform: rotate(45deg);
+        }
+
+        .diamond .shape-label {
+            transform: rotate(-45deg);
+        }
+
+        .connection-point {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background-color: white;
+            border: 2px solid var(--dark);
+            border-radius: 50%;
+            cursor: pointer;
+            z-index: 10;
+            transition: var(--transition);
+        }
+
+        .connection-point:hover {
+            transform: scale(1.2);
+            background-color: var(--primary-light);
+        }
+
+        .connection-line {
+            stroke: var(--dark);
+            stroke-width: 2;
+            marker-end: url(#arrowhead);
+        }
+
+        .temp-connection {
+            stroke-dasharray: 5,5;
+        }
+
+        /* Properties Panel */
+        .properties-panel {
+            width: 240px;
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            padding: 15px;
+            border-left: 1px solid var(--glass-border);
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            overflow-y: auto;
+            box-shadow: var(--card-shadow);
+        }
+
+        .properties-panel h3 {
+            color: var(--dark);
+            margin-bottom: 12px;
+            font-weight: 700;
+            border-bottom: 2px solid var(--primary-light);
+            padding-bottom: 8px;
+            font-size: 1.1rem;
+        }
+
+        .property-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .property-group label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .property-group input, .property-group select {
+            padding: 10px 12px;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            background: var(--light);
+            color: var(--dark);
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .property-group input:focus, .property-group select:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px var(--primary-light);
+        }
+
+        /* Buttons */
+        .button {
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .button.primary {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 5px 15px rgba(14, 165, 164, 0.3);
+        }
+
+        .button.primary:hover {
+            background: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(14, 165, 164, 0.4);
+        }
+
+        .button.danger {
+            background: var(--accent);
+            color: white;
+            box-shadow: 0 5px 15px rgba(255, 106, 61, 0.3);
+        }
+
+        .button.danger:hover {
+            background: #e55a35;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 106, 61, 0.4);
+        }
+
+        /* Status Bar */
+        .status-bar {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            color: var(--dark);
+            padding: 10px 15px;
+            font-size: 0.85rem;
+            display: flex;
+            justify-content: space-between;
+            border-top: 1px solid var(--glass-border);
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 100;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            backdrop-filter: blur(15px);
+            padding: 20px;
+            border-radius: 12px;
+            width: 450px;
+            max-width: 90%;
+            box-shadow: var(--card-shadow);
+        }
+
+        .modal h2 {
+            margin-bottom: 12px;
+            color: var(--dark);
+            font-weight: 700;
+            font-size: 1.3rem;
+        }
+
+        .modal-buttons {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        #exportImage {
+            max-width: 100%;
+            border: 1px solid var(--gray-light);
+            border-radius: 6px;
+            margin-top: 12px;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 15px;
+            right: 15px;
+            background-color: var(--accent);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            box-shadow: var(--card-shadow);
+            z-index: 1000;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: var(--transition);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .dark-mode footer {
+            background: #0a0a1a;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 12px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--gray);
+            font-size: 0.8rem;
+        }
+
+        /* Mobile Responsive Styles */
+        @media (max-width: 1024px) {
+            .toolbox, .properties-panel {
+                width: 200px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: fixed;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: var(--card-bg);
+                backdrop-filter: blur(15px);
+                flex-direction: column;
+                padding: 20px;
+                gap: 15px;
+                transform: translateY(-100%);
+                opacity: 0;
+                transition: var(--transition);
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+                border-top: 1px solid var(--glass-border);
+                z-index: 999;
+            }
+            
+            .nav-links.active {
+                display: flex;
+                transform: translateY(0);
+                opacity: 1;
+            }
+            
+            .mobile-menu-btn {
+                display: flex;
+            }
+            
+            .flowchart-container {
+                flex-direction: column;
+            }
+            
+            .toolbox, .properties-panel {
+                width: 100%;
+                height: auto;
+                max-height: 180px;
+            }
+            
+            .toolbox {
+                order: 2;
+                border-right: none;
+                border-bottom: 1px solid var(--glass-border);
+            }
+            
+            .properties-panel {
+                order: 3;
+                border-left: none;
+                border-top: 1px solid var(--glass-border);
+            }
+            
+            .canvas-container {
+                order: 1;
+                height: 350px;
+            }
+            
+            .tool-header {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 12px 15px;
+            }
+            
+            .tool-icon {
+                margin-bottom: 10px;
+            }
+            
+            .back-button {
+                margin-bottom: 10px;
+            }
+            
+            .shape-options {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .status-bar {
+                flex-direction: column;
+                gap: 5px;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav-container {
+                padding: 0 15px;
+            }
+            
+            .logo-main {
+                font-size: 1.3rem;
+            }
+            
+            .logo-icon {
+                width: 35px;
+                height: 35px;
+                font-size: 1.1rem;
+            }
+            
+            .tool-title {
+                font-size: 1.3rem;
+            }
+            
+            .tool-description {
+                font-size: 0.8rem;
+            }
+            
+            .toolbox, .properties-panel {
+                padding: 12px;
+                max-height: 160px;
+            }
+            
+            .canvas-container {
+                height: 300px;
+            }
+            
+            .shape-options {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .shape-btn {
+                padding: 10px 6px;
+                font-size: 0.8rem;
+            }
+            
+            .modal-content {
+                padding: 15px;
+            }
+            
+            .modal h2 {
+                font-size: 1.2rem;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .logo-text {
+                display: none;
+            }
+            
+            .tool-header {
+                padding: 10px;
+            }
+            
+            .toolbox, .properties-panel {
+                max-height: 140px;
+            }
+            
+            .canvas-container {
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Preloader -->
+    <div id="preloader">
+        <div class="loader"></div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-bolt"></i>
+                </div>
+                <div class="logo-text">
+                    <span class="logo-main">NFNG PowerTool</span>
+                    <span class="logo-sub">NEW FOR NEW GEN</span>
+                </div>
+            </a>
+            
+            <nav class="nav-links">
+                <a href="index.html"><i class="fas fa-home"></i> Home</a>
+                <a href="index.html#tools"><i class="fas fa-tools"></i> Tools</a>
+                <a href="index.html#new-features"><i class="fas fa-star"></i> Features</a>
+                <a href="blog.html"><i class="fas fa-blog"></i> Blog</a>
+                <a href="index.html#about"><i class="fas fa-info-circle"></i> About</a>
+            </nav>
+            
+            <div class="nav-actions">
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-sun"></i>
+                </button>
+                
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="main-container">
+        <div class="tool-header">
+            <a href="index.html" class="back-button">
+                <i class="fas fa-arrow-left"></i> Back to Home
+            </a>
+            
+            <div class="tool-icon">
+                <i class="fas fa-project-diagram"></i>
+            </div>
+            <div>
+                <h1 class="tool-title">Flowchart & Diagram Maker</h1>
+                <p class="tool-description">Create professional flowcharts and diagrams with our easy-to-use drag and drop interface</p>
+            </div>
+        </div>
+        
+        <div class="flowchart-container">
+            <div class="toolbox">
+                <div class="shapes-section">
+                    <h3>Shapes</h3>
+                    <div class="shape-options">
+                        <div class="shape-btn" data-shape="rectangle">
+                            <i class="fas fa-square"></i> Rectangle
+                        </div>
+                        <div class="shape-btn" data-shape="circle">
+                            <i class="fas fa-circle"></i> Circle
+                        </div>
+                        <div class="shape-btn" data-shape="diamond">
+                            <i class="fas fa-gem"></i> Diamond
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="instructions">
+                    <h3>Instructions</h3>
+                    <p>• Click a shape to add it to canvas</p>
+                    <p>• Drag shapes to move them</p>
+                    <p>• Drag from connection points to draw arrows</p>
+                    <p>• Click on shapes to view properties</p>
+                    <p>• Press Delete to remove selected shape</p>
+                </div>
+                
+                <div class="controls">
+                    <button class="button primary" id="clearBtn">
+                        <i class="fas fa-trash"></i> Clear Canvas
+                    </button>
+                    <button class="button primary" id="exportBtn">
+                        <i class="fas fa-download"></i> Export Diagram
+                    </button>
+                </div>
+            </div>
+            
+            <div class="canvas-container">
+                <div id="canvas"></div>
+            </div>
+            
+            <div class="properties-panel">
+                <h3>Properties</h3>
+                <div class="property-group">
+                    <label for="shapeText">Text</label>
+                    <input type="text" id="shapeText" placeholder="Enter text">
+                </div>
+                <div class="property-group">
+                    <label for="shapeWidth">Width</label>
+                    <input type="number" id="shapeWidth" min="50" max="300" value="120">
+                </div>
+                <div class="property-group">
+                    <label for="shapeHeight">Height</label>
+                    <input type="number" id="shapeHeight" min="50" max="300" value="80">
+                </div>
+                <div class="property-group">
+                    <label for="shapeColor">Color</label>
+                    <input type="color" id="shapeColor" value="#0ea5a4">
+                </div>
+                <button class="button danger" id="deleteBtn">
+                    <i class="fas fa-trash"></i> Delete Selected
+                </button>
+            </div>
+        </div>
+        
+        <div class="status-bar">
+            <div class="shape-count">Shapes: 0</div>
+            <div class="connection-count">Connections: 0</div>
+            <div class="selected-info">Selected: None</div>
+        </div>
+    </div>
+    
+    <!-- Modal -->
+    <div class="modal" id="exportModal">
+        <div class="modal-content">
+            <h2>Export Diagram</h2>
+            <p>Right-click the image below and select "Save Image As" to download.</p>
+            <img id="exportImage" src="" alt="Exported Diagram">
+            <div class="modal-buttons">
+                <button class="button primary" id="closeModal">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="errorToast">Error: Connection failed</div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-bottom">
+            <p>&copy; 2023 NFNG PowerTool. All rights reserved. | New For New Generation</p>
+        </div>
+    </footer>
+
+    <script>
+        // Preloader
+        window.addEventListener('load', function() {
+            const preloader = document.getElementById('preloader');
+            preloader.style.opacity = '0';
+            setTimeout(() => {
+                preloader.style.display = 'none';
+            }, 500);
+        });
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.querySelector('.nav-links');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.nav-links') && !e.target.closest('.mobile-menu-btn')) {
+                navLinks.classList.remove('active');
+            }
+        });
+
+        // Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = themeToggle.querySelector('i');
+        
+        // Set light mode as default
+        document.body.classList.remove('dark-mode');
+        themeIcon.classList.remove('fa-moon');
+        themeIcon.classList.add('fa-sun');
+        localStorage.setItem('theme', 'light');
+        
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            
+            if (document.body.classList.contains('dark-mode')) {
+                themeIcon.classList.remove('fa-sun');
+                themeIcon.classList.add('fa-moon');
+                localStorage.setItem('theme', 'dark');
+            } else {
+                themeIcon.classList.remove('fa-moon');
+                themeIcon.classList.add('fa-sun');
+                localStorage.setItem('theme', 'light');
+            }
+        });
+
+        // Flowchart Tool Functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const canvas = document.getElementById('canvas');
+            const shapeButtons = document.querySelectorAll('.shape-btn');
+            const clearBtn = document.getElementById('clearBtn');
+            const exportBtn = document.getElementById('exportBtn');
+            const exportModal = document.getElementById('exportModal');
+            const closeModal = document.getElementById('closeModal');
+            const exportImage = document.getElementById('exportImage');
+            const deleteBtn = document.getElementById('deleteBtn');
+            const errorToast = document.getElementById('errorToast');
+            
+            // Properties panel elements
+            const shapeText = document.getElementById('shapeText');
+            const shapeWidth = document.getElementById('shapeWidth');
+            const shapeHeight = document.getElementById('shapeHeight');
+            const shapeColor = document.getElementById('shapeColor');
+            
+            // Status bar elements
+            const shapeCountEl = document.querySelector('.shape-count');
+            const connectionCountEl = document.querySelector('.connection-count');
+            const selectedInfoEl = document.querySelector('.selected-info');
+            
+            let selectedShape = null;
+            let shapes = [];
+            let connections = [];
+            let isDragging = false;
+            let isDrawingConnection = false;
+            let currentConnection = null;
+            let dragOffset = { x: 0, y: 0 };
+            
+            // Add event listeners to shape buttons
+            shapeButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const shapeType = btn.getAttribute('data-shape');
+                    addShape(shapeType);
+                });
+            });
+            
+            // Clear canvas
+            clearBtn.addEventListener('click', () => {
+                if (confirm('Are you sure you want to clear the canvas? All your work will be lost.')) {
+                    shapes = [];
+                    connections = [];
+                    selectedShape = null;
+                    renderCanvas();
+                    updateStatusBar();
+                }
+            });
+            
+            // Export functionality
+            exportBtn.addEventListener('click', exportDiagram);
+            closeModal.addEventListener('click', () => {
+                exportModal.style.display = 'none';
+            });
+            
+            // Delete selected shape
+            deleteBtn.addEventListener('click', deleteSelectedShape);
+            
+            // Properties panel event listeners
+            shapeText.addEventListener('input', updateShapeProperties);
+            shapeWidth.addEventListener('input', updateShapeProperties);
+            shapeHeight.addEventListener('input', updateShapeProperties);
+            shapeColor.addEventListener('input', updateShapeProperties);
+            
+            // Keyboard shortcuts
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Delete' && selectedShape) {
+                    deleteSelectedShape();
+                }
+            });
+            
+            // Add a default shape when the app loads
+            addShape('rectangle', 100, 100, 'Start');
+            addShape('diamond', 300, 100, 'Decision');
+            addShape('rectangle', 500, 100, 'End');
+            
+            function showError(message) {
+                errorToast.textContent = "Error: " + message;
+                errorToast.classList.add('show');
+                
+                setTimeout(() => {
+                    errorToast.classList.remove('show');
+                }, 3000);
+            }
+            
+            function addShape(type, x = 100, y = 100, text = 'New Node') {
+                const shapeId = 'shape-' + Date.now();
+                const width = type === 'circle' ? 100 : 120;
+                const height = type === 'circle' ? 100 : 80;
+                
+                const shape = {
+                    id: shapeId,
+                    type,
+                    x,
+                    y,
+                    width,
+                    height,
+                    text,
+                    color: type === 'rectangle' ? '#0ea5a4' : 
+                           type === 'circle' ? '#9b59b6' : '#ff6a3d'
+                };
+                
+                shapes.push(shape);
+                renderCanvas();
+                selectShape(shape);
+                updateStatusBar();
+            }
+            
+            function renderCanvas() {
+                // Clear canvas
+                canvas.innerHTML = '';
+                
+                // Add SVG for connections
+                const svgNS = "http://www.w3.org/2000/svg";
+                const svg = document.createElementNS(svgNS, "svg");
+                svg.setAttribute("width", "100%");
+                svg.setAttribute("height", "100%");
+                svg.style.position = "absolute";
+                svg.style.pointerEvents = "none";
+                svg.style.zIndex = "1";
+                
+                // Add arrowhead definition
+                const defs = document.createElementNS(svgNS, "defs");
+                const marker = document.createElementNS(svgNS, "marker");
+                marker.setAttribute("id", "arrowhead");
+                marker.setAttribute("markerWidth", "10");
+                marker.setAttribute("markerHeight", "7");
+                marker.setAttribute("refX", "9");
+                marker.setAttribute("refY", "3.5");
+                marker.setAttribute("orient", "auto");
+                const polygon = document.createElementNS(svgNS, "polygon");
+                polygon.setAttribute("points", "0 0, 10 3.5, 0 7");
+                polygon.setAttribute("fill", "#0f172a");
+                marker.appendChild(polygon);
+                defs.appendChild(marker);
+                svg.appendChild(defs);
+                
+                canvas.appendChild(svg);
+                
+                // Draw connections
+                connections.forEach(conn => {
+                    const line = document.createElementNS(svgNS, "line");
+                    line.setAttribute("x1", conn.from.x);
+                    line.setAttribute("y1", conn.from.y);
+                    line.setAttribute("x2", conn.to.x);
+                    line.setAttribute("y2", conn.to.y);
+                    line.setAttribute("class", "connection-line");
+                    line.setAttribute("data-connection", conn.id);
+                    svg.appendChild(line);
+                });
+                
+                // Draw temporary connection if in progress
+                if (isDrawingConnection && currentConnection) {
+                    const line = document.createElementNS(svgNS, "line");
+                    line.setAttribute("x1", currentConnection.from.x);
+                    line.setAttribute("y1", currentConnection.from.y);
+                    line.setAttribute("x2", currentConnection.to.x);
+                    line.setAttribute("y2", currentConnection.to.y);
+                    line.setAttribute("class", "connection-line temp-connection");
+                    svg.appendChild(line);
+                }
+                
+                // Draw shapes
+                shapes.forEach(shape => {
+                    const shapeEl = document.createElement('div');
+                    shapeEl.setAttribute('id', shape.id);
+                    shapeEl.className = `shape ${shape.type}`;
+                    shapeEl.style.width = `${shape.width}px`;
+                    shapeEl.style.height = `${shape.height}px`;
+                    shapeEl.style.left = `${shape.x}px`;
+                    shapeEl.style.top = `${shape.y}px`;
+                    shapeEl.style.backgroundColor = shape.color;
+                    
+                    if (selectedShape && selectedShape.id === shape.id) {
+                        shapeEl.classList.add('selected');
+                    }
+                    
+                    const label = document.createElement('div');
+                    label.className = 'shape-label';
+                    label.textContent = shape.text;
+                    shapeEl.appendChild(label);
+                    
+                    // Add connection points
+                    const points = [
+                        {pos: 'top', left: '50%', top: '0%'},
+                        {pos: 'right', left: '100%', top: '50%'},
+                        {pos: 'bottom', left: '50%', top: '100%'},
+                        {pos: 'left', left: '0%', top: '50%'}
+                    ];
+                    
+                    points.forEach(point => {
+                        const pointEl = document.createElement('div');
+                        pointEl.className = 'connection-point';
+                        pointEl.style.left = point.left;
+                        pointEl.style.top = point.top;
+                        pointEl.style.transform = 'translate(-50%, -50%)';
+                        pointEl.setAttribute('data-position', point.pos);
+                        pointEl.addEventListener('mousedown', (e) => startConnection(e, shape, point.pos));
+                        shapeEl.appendChild(pointEl);
+                    });
+                    
+                    // Add event listeners for dragging and selection
+                    shapeEl.addEventListener('mousedown', (e) => {
+                        if (!e.target.classList.contains('connection-point')) {
+                            startDrag(e, shape);
+                        }
+                    });
+                    
+                    shapeEl.addEventListener('click', (e) => {
+                        if (!e.target.classList.contains('connection-point')) {
+                            e.stopPropagation();
+                            selectShape(shape);
+                        }
+                    });
+                    
+                    canvas.appendChild(shapeEl);
+                });
+            }
+            
+            function startDrag(e, shape) {
+                selectedShape = shape;
+                isDragging = true;
+                
+                // Calculate offset between mouse position and shape position
+                const rect = e.target.getBoundingClientRect();
+                dragOffset = {
+                    x: e.clientX - rect.left,
+                    y: e.clientY - rect.top
+                };
+                
+                document.addEventListener('mousemove', drag);
+                document.addEventListener('mouseup', stopDrag);
+                
+                e.preventDefault();
+                updateStatusBar();
+            }
+            
+            function drag(e) {
+                if (!isDragging || !selectedShape) return;
+                
+                // Calculate new position
+                const canvasRect = canvas.getBoundingClientRect();
+                const newX = e.clientX - canvasRect.left - dragOffset.x;
+                const newY = e.clientY - canvasRect.top - dragOffset.y;
+                
+                // Update shape position
+                selectedShape.x = newX;
+                selectedShape.y = newY;
+                
+                // Update connections related to this shape
+                updateConnections(selectedShape);
+                
+                renderCanvas();
+            }
+            
+            function stopDrag() {
+                isDragging = false;
+                document.removeEventListener('mousemove', drag);
+                document.removeEventListener('mouseup', stopDrag);
+            }
+            
+            function startConnection(e, shape, position) {
+                isDrawingConnection = true;
+                e.stopPropagation();
+                
+                const startPoint = getConnectionPoint(shape, position);
+                
+                currentConnection = {
+                    from: {x: startPoint.x, y: startPoint.y},
+                    to: {x: startPoint.x, y: startPoint.y},
+                    fromShape: shape,
+                    fromPosition: position
+                };
+                
+                document.addEventListener('mousemove', drawConnection);
+                document.addEventListener('mouseup', endConnection);
+                
+                e.preventDefault();
+            }
+            
+            function drawConnection(e) {
+                if (!isDrawingConnection) return;
+                
+                const canvasRect = canvas.getBoundingClientRect();
+                currentConnection.to = {
+                    x: e.clientX - canvasRect.left,
+                    y: e.clientY - canvasRect.top
+                };
+                
+                renderCanvas();
+            }
+            
+            function endConnection(e) {
+                isDrawingConnection = false;
+                document.removeEventListener('mousemove', drawConnection);
+                document.removeEventListener('mouseup', endConnection);
+                
+                // Check if we're connecting to a shape
+                const canvasRect = canvas.getBoundingClientRect();
+                const mouseX = e.clientX - canvasRect.left;
+                const mouseY = e.clientY - canvasRect.top;
+                
+                let connected = false;
+                
+                // Find if we're over another shape
+                for (const shape of shapes) {
+                    if (shape.id === currentConnection.fromShape.id) continue; // Skip the same shape
+                    
+                    const shapeEl = document.getElementById(shape.id);
+                    if (!shapeEl) continue;
+                    
+                    const rect = shapeEl.getBoundingClientRect();
+                    const relativeX = mouseX - (rect.left - canvasRect.left);
+                    const relativeY = mouseY - (rect.top - canvasRect.top);
+                    
+                    // Check if mouse is inside the shape
+                    if (relativeX >= 0 && relativeX <= rect.width &&
+                        relativeY >= 0 && relativeY <= rect.height) {
+                        
+                        // Find the closest connection point
+                        const toPosition = findClosestConnectionPoint(shape, mouseX, mouseY);
+                        createConnection(currentConnection.fromShape, shape, currentConnection.fromPosition, toPosition);
+                        connected = true;
+                        break;
+                    }
+                }
+                
+                if (!connected) {
+                    showError("Connect to a valid shape");
+                }
+                
+                currentConnection = null;
+                renderCanvas();
+            }
+            
+            function findClosestConnectionPoint(shape, x, y) {
+                const points = ['top', 'right', 'bottom', 'left'];
+                let minDistance = Infinity;
+                let closestPoint = 'right';
+                
+                points.forEach(point => {
+                    const pos = getConnectionPoint(shape, point);
+                    const distance = Math.sqrt(Math.pow(pos.x - x, 2) + Math.pow(pos.y - y, 2));
+                    
+                    if (distance < minDistance) {
+                        minDistance = distance;
+                        closestPoint = point;
+                    }
+                });
+                
+                return closestPoint;
+            }
+            
+            function getConnectionPoint(shape, position) {
+                let x, y;
+                
+                switch(position) {
+                    case 'top':
+                        x = shape.x + shape.width / 2;
+                        y = shape.y;
+                        break;
+                    case 'right':
+                        x = shape.x + shape.width;
+                        y = shape.y + shape.height / 2;
+                        break;
+                    case 'bottom':
+                        x = shape.x + shape.width / 2;
+                        y = shape.y + shape.height;
+                        break;
+                    case 'left':
+                        x = shape.x;
+                        y = shape.y + shape.height / 2;
+                        break;
+                    default:
+                        x = shape.x + shape.width / 2;
+                        y = shape.y + shape.height / 2;
+                }
+                
+                return { x, y };
+            }
+            
+            function createConnection(fromShape, toShape, fromPosition, toPosition) {
+                // Check if connection already exists
+                const connectionExists = connections.some(conn => 
+                    conn.fromShape.id === fromShape.id && 
+                    conn.toShape.id === toShape.id &&
+                    conn.fromPosition === fromPosition &&
+                    conn.toPosition === toPosition
+                );
+                
+                if (connectionExists) {
+                    showError("Connection already exists");
+                    return;
+                }
+                
+                const fromPoint = getConnectionPoint(fromShape, fromPosition);
+                const toPoint = getConnectionPoint(toShape, toPosition);
+                
+                const connection = {
+                    id: 'conn-' + Date.now(),
+                    from: fromPoint,
+                    to: toPoint,
+                    fromShape: fromShape,
+                    toShape: toShape,
+                    fromPosition,
+                    toPosition
+                };
+                
+                connections.push(connection);
+                updateStatusBar();
+            }
+            
+            function updateConnections(shape) {
+                connections.forEach(conn => {
+                    if (conn.fromShape.id === shape.id) {
+                        conn.from = getConnectionPoint(shape, conn.fromPosition);
+                    }
+                    if (conn.toShape.id === shape.id) {
+                        conn.to = getConnectionPoint(shape, conn.toPosition);
+                    }
+                });
+            }
+            
+            function selectShape(shape) {
+                selectedShape = shape;
+                
+                // Update properties panel
+                shapeText.value = shape.text;
+                shapeWidth.value = shape.width;
+                shapeHeight.value = shape.height;
+                shapeColor.value = shape.color;
+                
+                renderCanvas();
+                updateStatusBar();
+            }
+            
+            function updateShapeProperties() {
+                if (!selectedShape) return;
+                
+                selectedShape.text = shapeText.value;
+                selectedShape.width = parseInt(shapeWidth.value);
+                selectedShape.height = parseInt(shapeHeight.value);
+                selectedShape.color = shapeColor.value;
+                
+                // Update connections in case the shape size changed
+                updateConnections(selectedShape);
+                
+                renderCanvas();
+            }
+            
+            function deleteSelectedShape() {
+                if (!selectedShape) {
+                    showError("No shape selected");
+                    return;
+                }
+                
+                // Remove the selected shape
+                shapes = shapes.filter(shape => shape.id !== selectedShape.id);
+                
+                // Remove any connections to or from this shape
+                connections = connections.filter(conn => 
+                    conn.fromShape.id !== selectedShape.id && 
+                    conn.toShape.id !== selectedShape.id
+                );
+                
+                selectedShape = null;
+                renderCanvas();
+                updateStatusBar();
+            }
+            
+            function updateStatusBar() {
+                shapeCountEl.textContent = `Shapes: ${shapes.length}`;
+                connectionCountEl.textContent = `Connections: ${connections.length}`;
+                selectedInfoEl.textContent = selectedShape ? 
+                    `Selected: ${selectedShape.text}` : 'Selected: None';
+            }
+            
+            function exportDiagram() {
+                // Use html2canvas to capture the canvas
+                try {
+                    html2canvas(canvas).then(canvas => {
+                        exportImage.src = canvas.toDataURL();
+                        exportModal.style.display = 'flex';
+                    });
+                } catch (error) {
+                    // Fallback if html2canvas is not available
+                    exportImage.src = 'https://via.placeholder.com/800x600/0ea5a4/ffffff?text=Export+Preview+(Real+export+requires+html2canvas)';
+                    exportModal.style.display = 'flex';
+                }
+            }
+            
+            // Initialize with some demo content
+            setTimeout(() => {
+                if (shapes.length >= 2) {
+                    createConnection(shapes[0], shapes[1], 'right', 'left');
+                    createConnection(shapes[1], shapes[2], 'bottom', 'top');
+                }
+            }, 500);
+        });
+    </script>
+    
+    <!-- Include html2canvas for export functionality -->
+    <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+</body>
+</html>

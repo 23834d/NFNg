@@ -1,0 +1,1443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SVG Logo Maker - Create Professional Vector Logos | POWERtool</title>
+    <meta name="description" content="Free online SVG logo generator. Create custom, scalable vector logos for your brand with our AI-powered tool. No design skills required.">
+    <meta name="keywords" content="SVG logo generator, vector logo maker, brand identity, logo design, free logo creator, POWERtool, AI logo maker">
+    <meta name="author" content="POWERtool">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="SVG Logo Maker - Create Professional Vector Logos | POWERtool">
+    <meta property="og:description" content="Free online SVG logo generator. Create custom, scalable vector logos for your brand with AI-powered design.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://powertool.com/logo-og.jpg">
+    
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://powertool.com/svg-logo-maker">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎨</text></svg>">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #0ea5a4;
+            --primary-dark: #0d9488;
+            --primary-light: #6ee7e7;
+            --secondary: #f8fafc;
+            --text: #1f2937;
+            --text-light: #6b7280;
+            --border: #e5e7eb;
+            --bg: #f9fafb;
+            --card-bg: #ffffff;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 25px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --radius: 12px;
+            --gradient: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+        }
+
+        [data-theme="dark"] {
+            --primary: #0ea5a4;
+            --primary-dark: #0d9488;
+            --primary-light: #6ee7e7;
+            --secondary: #1f2937;
+            --text: #f9fafb;
+            --text-light: #d1d5db;
+            --border: #374151;
+            --bg: #111827;
+            --card-bg: #1f2937;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.2);
+            --shadow-lg: 0 10px 25px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -2px rgba(0, 0, 0, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background-image: radial-gradient(circle at 1px 1px, var(--border) 1px, transparent 0);
+            background-size: 20px 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+            width: 100%;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo i {
+            font-size: 1.75rem;
+        }
+
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            padding: 8px 16px;
+            background-color: var(--card-bg);
+            color: var(--primary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            box-shadow: var(--shadow);
+        }
+
+        .back-button:hover {
+            background-color: var(--secondary);
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .theme-toggle {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 50px;
+            padding: 0.5rem;
+            cursor: pointer;
+            color: var(--text);
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow);
+        }
+
+        .theme-toggle:hover {
+            background: var(--primary);
+            color: white;
+            transform: rotate(15deg);
+        }
+
+        /* Main Card */
+        .card {
+            background-color: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--gradient);
+        }
+
+        .tool-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .tool-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .tool-title {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            color: var(--text);
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .tool-description {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Main Grid */
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            align-items: start;
+        }
+
+        @media (max-width: 1024px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: var(--card-bg);
+            color: var(--text);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(14, 165, 164, 0.1);
+        }
+
+        .color-palette {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .color-option {
+            width: 2rem;
+            height: 2rem;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.2s ease;
+            box-shadow: var(--shadow);
+        }
+
+        .color-option:hover {
+            transform: scale(1.1);
+        }
+
+        .color-option.selected {
+            border-color: var(--text);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .slider-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        .slider-container input {
+            flex: 1;
+        }
+
+        .slider-container span {
+            min-width: 3rem;
+            text-align: center;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        /* Preview Section */
+        .preview-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .logo-container {
+            width: 100%;
+            max-width: 400px;
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--secondary);
+            border-radius: var(--radius);
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            border: 2px solid var(--border);
+            position: relative;
+        }
+
+        #logo-svg {
+            max-width: 90%;
+            max-height: 90%;
+        }
+
+        .download-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            border: none;
+            font-size: 1rem;
+            text-decoration: none;
+            box-shadow: var(--shadow);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-secondary {
+            background: var(--card-bg);
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            background: var(--secondary);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-generate {
+            width: 100%;
+            padding: 1rem;
+            font-size: 1.1rem;
+            margin-top: 1rem;
+            background: var(--gradient);
+            color: white;
+        }
+
+        .btn-generate:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* Examples Section */
+        .examples {
+            margin-top: 3rem;
+            text-align: center;
+        }
+
+        .examples h2 {
+            margin-bottom: 1.5rem;
+            color: var(--text);
+        }
+
+        .example-logos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .example {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .example:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .example svg {
+            max-width: 100%;
+            height: auto;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+            color: var(--text-light);
+            width: 100%;
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--primary);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow-lg);
+            display: none;
+            z-index: 1000;
+            font-weight: 600;
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from { transform: translate(-50%, 100%); opacity: 0; }
+            to { transform: translate(-50%, 0); opacity: 1; }
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            body {
+                padding: 1rem;
+            }
+
+            .card {
+                padding: 1.5rem;
+            }
+
+            .header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .main-grid {
+                gap: 1.5rem;
+            }
+
+            .logo-container {
+                max-width: 300px;
+            }
+
+            .download-buttons {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .download-buttons .btn {
+                width: 100%;
+            }
+
+            .example-logos {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .card {
+                padding: 1rem;
+            }
+
+            .tool-title {
+                font-size: 1.5rem;
+            }
+
+            .tool-description {
+                font-size: 1rem;
+            }
+
+            .example-logos {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: none;
+            text-align: center;
+            margin: 1rem 0;
+        }
+
+        .loading-spinner {
+            border: 3px solid rgba(14, 165, 164, 0.3);
+            border-radius: 50%;
+            border-top: 3px solid var(--primary);
+            width: 2rem;
+            height: 2rem;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 0.5rem;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .breadcrumb a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        /* Feature Badge */
+        .feature-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--gradient);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        /* Advanced Options */
+        .advanced-options {
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .advanced-toggle {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .advanced-content {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .advanced-content.active {
+            display: block;
+        }
+
+        /* Color Harmony Generator */
+        .color-harmony {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .harmony-color {
+            height: 2rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .harmony-color:hover {
+            transform: scale(1.05);
+        }
+
+        /* Logo History */
+        .logo-history {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+            overflow-x: auto;
+            padding: 0.5rem 0;
+        }
+
+        .history-item {
+            flex: 0 0 auto;
+            width: 60px;
+            height: 60px;
+            border-radius: 8px;
+            cursor: pointer;
+            border: 2px solid var(--border);
+            transition: all 0.2s ease;
+        }
+
+        .history-item:hover {
+            border-color: var(--primary);
+            transform: scale(1.05);
+        }
+
+        .history-item.active {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px var(--primary);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo-section">
+                <a href="index.html" class="back-button">
+                    <i class="fas fa-arrow-left"></i> Back to Home
+                </a>
+                <div class="logo">
+                    <i class="fas fa-bolt"></i>
+                    POWERtool
+                </div>
+            </div>
+            <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+                <i class="fas fa-moon"></i>
+            </button>
+        </div>
+
+        <!-- Breadcrumb -->
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="index.html">Home</a>
+            <i class="fas fa-chevron-right"></i>
+            <span>SVG Logo Maker</span>
+        </nav>
+        
+        <!-- Feature Badge -->
+        <div class="feature-badge">
+            <i class="fas fa-star"></i> AI-Powered Logo Generation
+        </div>
+        
+        <!-- Main Card -->
+        <div class="card">
+            <div class="tool-header">
+                <div class="tool-icon">🎨</div>
+                <h1 class="tool-title">SVG Logo Maker</h1>
+                <p class="tool-description">Create professional, scalable vector logos for your brand. Customize colors, shapes, and text with our AI-powered design algorithm.</p>
+            </div>
+            
+            <div class="main-grid">
+                <!-- Input Section -->
+                <div class="input-section">
+                    <div class="form-group">
+                        <label for="company-name">
+                            <i class="fas fa-signature"></i> Company Name
+                        </label>
+                        <input type="text" id="company-name" placeholder="Enter your company name" value="YourBrand">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="color-scheme">
+                            <i class="fas fa-palette"></i> Color Scheme
+                        </label>
+                        <select id="color-scheme">
+                            <option value="professional">Professional</option>
+                            <option value="vibrant">Vibrant</option>
+                            <option value="pastel">Pastel</option>
+                            <option value="monochrome">Monochrome</option>
+                            <option value="warm">Warm Tones</option>
+                            <option value="cool">Cool Tones</option>
+                        </select>
+                        
+                        <div class="color-palette" id="color-palette">
+                            <div class="color-option selected" style="background-color: #0ea5a4;" data-color="#0ea5a4"></div>
+                            <div class="color-option" style="background-color: #1f2937;" data-color="#1f2937"></div>
+                            <div class="color-option" style="background-color: #ef4444;" data-color="#ef4444"></div>
+                            <div class="color-option" style="background-color: #10b981;" data-color="#10b981"></div>
+                            <div class="color-option" style="background-color: #8b5cf6;" data-color="#8b5cf6"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="logo-style">
+                            <i class="fas fa-shapes"></i> Logo Style
+                        </label>
+                        <select id="logo-style">
+                            <option value="modern">Modern</option>
+                            <option value="classic">Classic</option>
+                            <option value="minimal">Minimal</option>
+                            <option value="abstract">Abstract</option>
+                            <option value="geometric">Geometric</option>
+                            <option value="handcrafted">Handcrafted</option>
+                            <option value="tech">Tech</option>
+                            <option value="nature">Nature</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="complexity">
+                            <i class="fas fa-sliders-h"></i> Complexity Level
+                        </label>
+                        <div class="slider-container">
+                            <input type="range" id="complexity" min="1" max="5" value="3">
+                            <span id="complexity-value">3</span>
+                        </div>
+                    </div>
+
+                    <!-- Advanced Options -->
+                    <div class="advanced-options">
+                        <div class="advanced-toggle" id="advanced-toggle">
+                            <i class="fas fa-cog"></i> Advanced Options
+                            <i class="fas fa-chevron-down" id="advanced-arrow"></i>
+                        </div>
+                        <div class="advanced-content" id="advanced-content">
+                            <div class="form-group">
+                                <label for="industry">
+                                    <i class="fas fa-industry"></i> Industry
+                                </label>
+                                <select id="industry">
+                                    <option value="general">General</option>
+                                    <option value="tech">Technology</option>
+                                    <option value="finance">Finance</option>
+                                    <option value="health">Healthcare</option>
+                                    <option value="education">Education</option>
+                                    <option value="retail">Retail</option>
+                                    <option value="food">Food & Beverage</option>
+                                    <option value="creative">Creative</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>
+                                    <i class="fas fa-fill-drip"></i> Color Harmony
+                                </label>
+                                <div class="color-harmony" id="color-harmony">
+                                    <!-- Color harmony options will be generated here -->
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="font-style">
+                                    <i class="fas fa-font"></i> Font Style
+                                </label>
+                                <select id="font-style">
+                                    <option value="sans-serif">Sans-serif (Modern)</option>
+                                    <option value="serif">Serif (Classic)</option>
+                                    <option value="monospace">Monospace (Tech)</option>
+                                    <option value="script">Script (Elegant)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="loading" id="loading">
+                        <div class="loading-spinner"></div>
+                        <p>AI is creating your logo...</p>
+                    </div>
+
+                    <button id="generate-btn" class="btn btn-primary btn-generate">
+                        <i class="fas fa-magic"></i> Generate Logo
+                    </button>
+                    
+                    <!-- Logo History -->
+                    <div class="logo-history" id="logo-history">
+                        <!-- History items will be added here -->
+                    </div>
+                </div>
+                
+                <!-- Preview Section -->
+                <div class="preview-section">
+                    <h3>Logo Preview</h3>
+                    <div class="logo-container">
+                        <svg id="logo-svg" width="400" height="400" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Default logo -->
+                            <rect width="400" height="400" fill="#f0fdfa"/>
+                            <circle cx="200" cy="200" r="80" fill="#0ea5a4"/>
+                            <text x="200" y="220" text-anchor="middle" fill="white" font-size="32" font-weight="bold">YB</text>
+                        </svg>
+                    </div>
+                    
+                    <div class="download-buttons">
+                        <button id="download-svg" class="btn btn-primary">
+                            <i class="fas fa-download"></i> Download SVG
+                        </button>
+                        <button id="download-png" class="btn btn-secondary">
+                            <i class="fas fa-download"></i> Download PNG
+                        </button>
+                        <button id="randomize" class="btn btn-secondary">
+                            <i class="fas fa-random"></i> Randomize
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Examples Section -->
+        <div class="examples">
+            <h2>Example Logos</h2>
+            <p style="color: var(--text-light); margin-bottom: 1.5rem;">Click on any example to apply its style</p>
+            <div class="example-logos">
+                <div class="example" data-style="modern">
+                    <svg width="150" height="150" viewBox="0 0 150 150">
+                        <rect width="150" height="150" fill="#f0fdfa" rx="20"/>
+                        <circle cx="75" cy="75" r="40" fill="#0ea5a4"/>
+                        <text x="75" y="85" text-anchor="middle" fill="white" font-size="20" font-weight="bold">MB</text>
+                    </svg>
+                </div>
+                <div class="example" data-style="minimal">
+                    <svg width="150" height="150" viewBox="0 0 150 150">
+                        <rect width="150" height="150" fill="#f8fafc" rx="10"/>
+                        <rect x="40" y="40" width="70" height="70" fill="#1f2937" rx="15"/>
+                        <text x="75" y="95" text-anchor="middle" fill="white" font-size="16" font-weight="bold">MIN</text>
+                    </svg>
+                </div>
+                <div class="example" data-style="abstract">
+                    <svg width="150" height="150" viewBox="0 0 150 150">
+                        <rect width="150" height="150" fill="#fef7ed" rx="25"/>
+                        <path d="M30,30 Q75,10 120,30 Q140,75 120,120 Q75,140 30,120 Q10,75 30,30Z" fill="#f59e0b"/>
+                        <text x="75" y="85" text-anchor="middle" fill="white" font-size="18" font-weight="bold">ABS</text>
+                    </svg>
+                </div>
+                <div class="example" data-style="geometric">
+                    <svg width="150" height="150" viewBox="0 0 150 150">
+                        <rect width="150" height="150" fill="#f0f9ff" rx="15"/>
+                        <polygon points="75,30 110,90 75,150 40,90" fill="#0ea5a4"/>
+                        <text x="75" y="100" text-anchor="middle" fill="white" font-size="14" font-weight="bold">GEO</text>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <footer class="footer">
+        <p>POWERtool © 2025 - Your All-in-One Online Tool Suite</p>
+    </footer>
+
+    <div class="notification" id="notification"></div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // DOM Elements
+            const generateBtn = document.getElementById('generate-btn');
+            const downloadSvg = document.getElementById('download-svg');
+            const downloadPng = document.getElementById('download-png');
+            const randomizeBtn = document.getElementById('randomize');
+            const logoSvg = document.getElementById('logo-svg');
+            const themeToggle = document.getElementById('theme-toggle');
+            const complexitySlider = document.getElementById('complexity');
+            const complexityValue = document.getElementById('complexity-value');
+            const colorOptions = document.querySelectorAll('.color-option');
+            const examples = document.querySelectorAll('.example');
+            const loading = document.getElementById('loading');
+            const notification = document.getElementById('notification');
+            const advancedToggle = document.getElementById('advanced-toggle');
+            const advancedContent = document.getElementById('advanced-content');
+            const advancedArrow = document.getElementById('advanced-arrow');
+            const colorHarmony = document.getElementById('color-harmony');
+            const logoHistory = document.getElementById('logo-history');
+            
+            let selectedColor = '#0ea5a4';
+            let logoHistoryData = [];
+            let currentLogoIndex = -1;
+            
+            // Initialize
+            loadTheme();
+            generateColorHarmony();
+            updateLogoHistory();
+            
+            // Event Listeners
+            generateBtn.addEventListener('click', generateLogo);
+            downloadSvg.addEventListener('click', downloadSvgLogo);
+            downloadPng.addEventListener('click', downloadPngLogo);
+            randomizeBtn.addEventListener('click', randomizeLogo);
+            themeToggle.addEventListener('click', toggleTheme);
+            
+            complexitySlider.addEventListener('input', function() {
+                complexityValue.textContent = this.value;
+            });
+            
+            colorOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    colorOptions.forEach(opt => opt.classList.remove('selected'));
+                    this.classList.add('selected');
+                    selectedColor = this.dataset.color;
+                    generateLogo();
+                });
+            });
+            
+            examples.forEach(example => {
+                example.addEventListener('click', function() {
+                    const style = this.dataset.style;
+                    document.getElementById('logo-style').value = style;
+                    generateLogo();
+                    showNotification(`${style.charAt(0).toUpperCase() + style.slice(1)} style applied`);
+                });
+            });
+            
+            advancedToggle.addEventListener('click', function() {
+                advancedContent.classList.toggle('active');
+                advancedArrow.classList.toggle('fa-chevron-down');
+                advancedArrow.classList.toggle('fa-chevron-up');
+            });
+            
+            // Theme Functions
+            function loadTheme() {
+                const savedTheme = localStorage.getItem('theme') || 'light';
+                document.documentElement.setAttribute('data-theme', savedTheme);
+                updateThemeIcon(savedTheme);
+            }
+            
+            function toggleTheme() {
+                const currentTheme = document.documentElement.getAttribute('data-theme');
+                const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+                document.documentElement.setAttribute('data-theme', newTheme);
+                localStorage.setItem('theme', newTheme);
+                updateThemeIcon(newTheme);
+            }
+            
+            function updateThemeIcon(theme) {
+                const icon = themeToggle.querySelector('i');
+                icon.className = theme === 'light' ? 'fas fa-moon' : 'fas fa-sun';
+            }
+            
+            // Logo Generation
+            function generateLogo() {
+                loading.style.display = 'block';
+                
+                setTimeout(() => {
+                    const companyName = document.getElementById('company-name').value || 'YourBrand';
+                    const logoStyle = document.getElementById('logo-style').value;
+                    const complexity = parseInt(complexitySlider.value);
+                    const industry = document.getElementById('industry').value;
+                    const fontStyle = document.getElementById('font-style').value;
+                    
+                    createLogoSvg(companyName, logoStyle, complexity, industry, fontStyle);
+                    
+                    // Add to history
+                    addToHistory(companyName, logoStyle, complexity, industry, fontStyle);
+                    
+                    loading.style.display = 'none';
+                    showNotification('Logo generated successfully!');
+                }, 800);
+            }
+            
+            function createLogoSvg(companyName, style, complexity, industry, fontStyle) {
+                const initials = companyName.substring(0, 2).toUpperCase();
+                logoSvg.innerHTML = '';
+                
+                // Background
+                const bg = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+                bg.setAttribute("width", "400");
+                bg.setAttribute("height", "400");
+                bg.setAttribute("fill", getComputedStyle(document.documentElement).getPropertyValue('--secondary').trim());
+                bg.setAttribute("rx", "20");
+                logoSvg.appendChild(bg);
+                
+                // Main shape based on style and industry
+                let mainShape;
+                switch(style) {
+                    case 'modern':
+                        mainShape = createModernShape(complexity, industry);
+                        break;
+                    case 'minimal':
+                        mainShape = createMinimalShape(complexity, industry);
+                        break;
+                    case 'abstract':
+                        mainShape = createAbstractShape(complexity, industry);
+                        break;
+                    case 'geometric':
+                        mainShape = createGeometricShape(complexity, industry);
+                        break;
+                    case 'handcrafted':
+                        mainShape = createHandcraftedShape(complexity, industry);
+                        break;
+                    case 'tech':
+                        mainShape = createTechShape(complexity, industry);
+                        break;
+                    case 'nature':
+                        mainShape = createNatureShape(complexity, industry);
+                        break;
+                    default:
+                        mainShape = createModernShape(complexity, industry);
+                }
+                
+                logoSvg.appendChild(mainShape);
+                
+                // Text
+                const text = document.createElementNS("http://www.w3.org/2000/svg", "text");
+                text.setAttribute("x", "200");
+                text.setAttribute("y", "220");
+                text.setAttribute("text-anchor", "middle");
+                text.setAttribute("fill", "white");
+                text.setAttribute("font-size", complexity > 3 ? "28" : "32");
+                text.setAttribute("font-weight", "bold");
+                text.setAttribute("font-family", getFontFamily(fontStyle));
+                text.textContent = initials;
+                logoSvg.appendChild(text);
+                
+                // Add decorative elements based on complexity
+                if (complexity >= 4) {
+                    addDecorativeElements(complexity, industry);
+                }
+            }
+            
+            function createModernShape(complexity, industry) {
+                const shape = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+                shape.setAttribute("cx", "200");
+                shape.setAttribute("cy", "200");
+                shape.setAttribute("r", 80 + complexity * 5);
+                shape.setAttribute("fill", selectedColor);
+                return shape;
+            }
+            
+            function createMinimalShape(complexity, industry) {
+                const shape = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+                const size = 120 + complexity * 10;
+                shape.setAttribute("x", (400 - size) / 2);
+                shape.setAttribute("y", (400 - size) / 2);
+                shape.setAttribute("width", size);
+                shape.setAttribute("height", size);
+                shape.setAttribute("rx", complexity * 3);
+                shape.setAttribute("fill", selectedColor);
+                return shape;
+            }
+            
+            function createAbstractShape(complexity, industry) {
+                const shape = document.createElementNS("http://www.w3.org/2000/svg", "path");
+                const size = 80 + complexity * 10;
+                shape.setAttribute("d", `M${200-size},${200} Q${200},${200-size} ${200+size},${200} Q${200},${200+size} ${200-size},${200}Z`);
+                shape.setAttribute("fill", selectedColor);
+                return shape;
+            }
+            
+            function createGeometricShape(complexity, industry) {
+                const shape = document.createElementNS("http://www.w3.org/2000/svg", "polygon");
+                const sides = 3 + complexity;
+                const size = 80 + complexity * 5;
+                const points = generatePolygonPoints(200, 200, size, sides);
+                shape.setAttribute("points", points);
+                shape.setAttribute("fill", selectedColor);
+                return shape;
+            }
+            
+            function createHandcraftedShape(complexity, industry) {
+                const shape = document.createElementNS("http://www.w3.org/2000/svg", "path");
+                // Create an organic, hand-drawn shape
+                const size = 70 + complexity * 8;
+                const irregularity = 5 + complexity * 2;
+                shape.setAttribute("d", generateOrganicShape(200, 200, size, irregularity));
+                shape.setAttribute("fill", selectedColor);
+                return shape;
+            }
+            
+            function createTechShape(complexity, industry) {
+                const group = document.createElementNS("http://www.w3.org/2000/svg", "g");
+                
+                // Create circuit-like pattern
+                const baseSize = 60 + complexity * 8;
+                
+                // Main shape
+                const mainShape = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+                mainShape.setAttribute("x", 200 - baseSize/2);
+                mainShape.setAttribute("y", 200 - baseSize/2);
+                mainShape.setAttribute("width", baseSize);
+                mainShape.setAttribute("height", baseSize);
+                mainShape.setAttribute("rx", 10);
+                mainShape.setAttribute("fill", selectedColor);
+                group.appendChild(mainShape);
+                
+                // Add circuit lines
+                if (complexity >= 3) {
+                    for (let i = 0; i < complexity; i++) {
+                        const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+                        const offset = 10 + i * 5;
+                        line.setAttribute("x1", 200 - baseSize/2 + offset);
+                        line.setAttribute("y1", 200 - baseSize/2);
+                        line.setAttribute("x2", 200 - baseSize/2 + offset);
+                        line.setAttribute("y2", 200 + baseSize/2);
+                        line.setAttribute("stroke", "white");
+                        line.setAttribute("stroke-width", "2");
+                        group.appendChild(line);
+                    }
+                }
+                
+                return group;
+            }
+            
+            function createNatureShape(complexity, industry) {
+                const group = document.createElementNS("http://www.w3.org/2000/svg", "g");
+                
+                // Create leaf-like shape
+                const size = 70 + complexity * 6;
+                const leafPoints = generateLeafShape(200, 200, size);
+                
+                const leaf = document.createElementNS("http://www.w3.org/2000/svg", "path");
+                leaf.setAttribute("d", leafPoints);
+                leaf.setAttribute("fill", selectedColor);
+                group.appendChild(leaf);
+                
+                return group;
+            }
+            
+            function generateOrganicShape(cx, cy, size, irregularity) {
+                const points = [];
+                const numPoints = 8 + Math.floor(irregularity / 2);
+                
+                for (let i = 0; i < numPoints; i++) {
+                    const angle = (i * 2 * Math.PI / numPoints);
+                    const radius = size + (Math.random() * irregularity - irregularity/2);
+                    const x = cx + radius * Math.cos(angle);
+                    const y = cy + radius * Math.sin(angle);
+                    points.push(`${x},${y}`);
+                }
+                
+                return `M${points.join(' L')} Z`;
+            }
+            
+            function generateLeafShape(cx, cy, size) {
+                return `M${cx},${cy-size} 
+                        Q${cx+size},${cy-size/2} ${cx},${cy+size}
+                        Q${cx-size},${cy-size/2} ${cx},${cy-size} Z`;
+            }
+            
+            function generatePolygonPoints(cx, cy, r, sides) {
+                let points = "";
+                for (let i = 0; i < sides; i++) {
+                    const angle = (i * 2 * Math.PI / sides) - Math.PI / 2;
+                    const x = cx + r * Math.cos(angle);
+                    const y = cy + r * Math.sin(angle);
+                    points += `${x},${y} `;
+                }
+                return points.trim();
+            }
+            
+            function addDecorativeElements(complexity, industry) {
+                // Add decorative elements based on complexity and industry
+                const numElements = complexity - 3;
+                
+                for (let i = 0; i < numElements; i++) {
+                    const element = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+                    const angle = (i * 2 * Math.PI / numElements);
+                    const radius = 120;
+                    const x = 200 + radius * Math.cos(angle);
+                    const y = 200 + radius * Math.sin(angle);
+                    
+                    element.setAttribute("cx", x);
+                    element.setAttribute("cy", y);
+                    element.setAttribute("r", 5 + i);
+                    element.setAttribute("fill", lightenColor(selectedColor, 0.3));
+                    element.setAttribute("opacity", "0.7");
+                    
+                    logoSvg.appendChild(element);
+                }
+            }
+            
+            function getFontFamily(fontStyle) {
+                switch(fontStyle) {
+                    case 'serif': return "'Times New Roman', serif";
+                    case 'monospace': return "'Courier New', monospace";
+                    case 'script': return "'Brush Script MT', cursive";
+                    default: return "'Inter', sans-serif";
+                }
+            }
+            
+            // Color Harmony Generator
+            function generateColorHarmony() {
+                const baseColor = selectedColor;
+                const harmonies = [
+                    lightenColor(baseColor, 0.2),
+                    lightenColor(baseColor, 0.4),
+                    darkenColor(baseColor, 0.2),
+                    darkenColor(baseColor, 0.4),
+                    complementColor(baseColor)
+                ];
+                
+                colorHarmony.innerHTML = '';
+                
+                harmonies.forEach(color => {
+                    const colorDiv = document.createElement('div');
+                    colorDiv.className = 'harmony-color';
+                    colorDiv.style.backgroundColor = color;
+                    colorDiv.dataset.color = color;
+                    
+                    colorDiv.addEventListener('click', function() {
+                        selectedColor = this.dataset.color;
+                        generateLogo();
+                    });
+                    
+                    colorHarmony.appendChild(colorDiv);
+                });
+            }
+            
+            function lightenColor(color, amount) {
+                const hex = color.replace('#', '');
+                const num = parseInt(hex, 16);
+                const amt = Math.round(2.55 * amount * 100);
+                const R = (num >> 16) + amt;
+                const G = (num >> 8 & 0x00FF) + amt;
+                const B = (num & 0x0000FF) + amt;
+                return "#" + (
+                    0x1000000 +
+                    (R < 255 ? (R < 1 ? 0 : R) : 255) * 0x10000 +
+                    (G < 255 ? (G < 1 ? 0 : G) : 255) * 0x100 +
+                    (B < 255 ? (B < 1 ? 0 : B) : 255)
+                ).toString(16).slice(1);
+            }
+            
+            function darkenColor(color, amount) {
+                const hex = color.replace('#', '');
+                const num = parseInt(hex, 16);
+                const amt = Math.round(2.55 * amount * 100);
+                const R = (num >> 16) - amt;
+                const G = (num >> 8 & 0x00FF) - amt;
+                const B = (num & 0x0000FF) - amt;
+                return "#" + (
+                    0x1000000 +
+                    (R > 0 ? (R > 255 ? 255 : R) : 0) * 0x10000 +
+                    (G > 0 ? (G > 255 ? 255 : G) : 0) * 0x100 +
+                    (B > 0 ? (B > 255 ? 255 : B) : 0)
+                ).toString(16).slice(1);
+            }
+            
+            function complementColor(color) {
+                const hex = color.replace('#', '');
+                const num = parseInt(hex, 16);
+                const max = 0xFFFFFF;
+                const comp = max - num;
+                return "#" + comp.toString(16).padStart(6, '0');
+            }
+            
+            // Logo History
+            function addToHistory(companyName, style, complexity, industry, fontStyle) {
+                const historyItem = {
+                    companyName,
+                    style,
+                    complexity,
+                    industry,
+                    fontStyle,
+                    color: selectedColor,
+                    timestamp: new Date().toISOString()
+                };
+                
+                logoHistoryData.unshift(historyItem);
+                
+                // Keep only last 5 items
+                if (logoHistoryData.length > 5) {
+                    logoHistoryData.pop();
+                }
+                
+                currentLogoIndex = 0;
+                updateLogoHistory();
+            }
+            
+            function updateLogoHistory() {
+                logoHistory.innerHTML = '';
+                
+                logoHistoryData.forEach((item, index) => {
+                    const historyItem = document.createElement('div');
+                    historyItem.className = 'history-item';
+                    if (index === currentLogoIndex) {
+                        historyItem.classList.add('active');
+                    }
+                    
+                    // Create a small preview
+                    const svgNS = "http://www.w3.org/2000/svg";
+                    const svg = document.createElementNS(svgNS, "svg");
+                    svg.setAttribute("viewBox", "0 0 100 100");
+                    svg.setAttribute("width", "100%");
+                    svg.setAttribute("height", "100%");
+                    
+                    const bg = document.createElementNS(svgNS, "rect");
+                    bg.setAttribute("width", "100");
+                    bg.setAttribute("height", "100");
+                    bg.setAttribute("fill", "#f0f0f0");
+                    svg.appendChild(bg);
+                    
+                    const shape = document.createElementNS(svgNS, "circle");
+                    shape.setAttribute("cx", "50");
+                    shape.setAttribute("cy", "50");
+                    shape.setAttribute("r", "30");
+                    shape.setAttribute("fill", item.color);
+                    svg.appendChild(shape);
+                    
+                    const text = document.createElementNS(svgNS, "text");
+                    text.setAttribute("x", "50");
+                    text.setAttribute("y", "60");
+                    text.setAttribute("text-anchor", "middle");
+                    text.setAttribute("fill", "white");
+                    text.setAttribute("font-size", "16");
+                    text.setAttribute("font-weight", "bold");
+                    text.textContent = item.companyName.substring(0, 2).toUpperCase();
+                    svg.appendChild(text);
+                    
+                    historyItem.appendChild(svg);
+                    
+                    historyItem.addEventListener('click', function() {
+                        // Apply this history item
+                        document.getElementById('company-name').value = item.companyName;
+                        document.getElementById('logo-style').value = item.style;
+                        document.getElementById('complexity').value = item.complexity;
+                        document.getElementById('industry').value = item.industry;
+                        document.getElementById('font-style').value = item.fontStyle;
+                        complexityValue.textContent = item.complexity;
+                        
+                        // Update selected color
+                        colorOptions.forEach(opt => {
+                            if (opt.dataset.color === item.color) {
+                                opt.classList.add('selected');
+                                selectedColor = item.color;
+                            } else {
+                                opt.classList.remove('selected');
+                            }
+                        });
+                        
+                        // Update current index
+                        currentLogoIndex = index;
+                        updateLogoHistory();
+                        
+                        generateLogo();
+                    });
+                    
+                    logoHistory.appendChild(historyItem);
+                });
+            }
+            
+            // Randomize Logo
+            function randomizeLogo() {
+                const styles = ['modern', 'minimal', 'abstract', 'geometric', 'handcrafted', 'tech', 'nature'];
+                const industries = ['general', 'tech', 'finance', 'health', 'education', 'retail', 'food', 'creative'];
+                const fonts = ['sans-serif', 'serif', 'monospace', 'script'];
+                
+                document.getElementById('logo-style').value = styles[Math.floor(Math.random() * styles.length)];
+                document.getElementById('industry').value = industries[Math.floor(Math.random() * industries.length)];
+                document.getElementById('font-style').value = fonts[Math.floor(Math.random() * fonts.length)];
+                document.getElementById('complexity').value = Math.floor(Math.random() * 5) + 1;
+                complexityValue.textContent = document.getElementById('complexity').value;
+                
+                // Random color
+                const colors = ['#0ea5a4', '#1f2937', '#ef4444', '#10b981', '#8b5cf6', '#f59e0b', '#8b5cf6'];
+                const randomColor = colors[Math.floor(Math.random() * colors.length)];
+                selectedColor = randomColor;
+                
+                colorOptions.forEach(opt => {
+                    if (opt.dataset.color === randomColor) {
+                        opt.classList.add('selected');
+                    } else {
+                        opt.classList.remove('selected');
+                    }
+                });
+                
+                generateLogo();
+                showNotification('Random logo generated!');
+            }
+            
+            // Download Functions
+            function downloadSvgLogo() {
+                const svgData = new XMLSerializer().serializeToString(logoSvg);
+                const blob = new Blob([svgData], { type: "image/svg+xml" });
+                const url = URL.createObjectURL(blob);
+                
+                const a = document.createElement("a");
+                a.href = url;
+                a.download = "logo.svg";
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                
+                showNotification('SVG logo downloaded!');
+            }
+            
+            function downloadPngLogo() {
+                const svgData = new XMLSerializer().serializeToString(logoSvg);
+                const canvas = document.createElement('canvas');
+                const ctx = canvas.getContext('2d');
+                const img = new Image();
+                
+                img.onload = function() {
+                    canvas.width = 800;
+                    canvas.height = 800;
+                    ctx.drawImage(img, 0, 0, 800, 800);
+                    
+                    const pngUrl = canvas.toDataURL("image/png");
+                    
+                    const a = document.createElement("a");
+                    a.href = pngUrl;
+                    a.download = "logo.png";
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    
+                    showNotification('PNG logo downloaded!');
+                };
+                
+                img.src = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(svgData)));
+            }
+            
+            // Utility Functions
+            function showNotification(message, duration = 3000) {
+                notification.textContent = message;
+                notification.style.display = 'block';
+                setTimeout(() => {
+                    notification.style.display = 'none';
+                }, duration);
+            }
+            
+            // Initialize first logo
+            generateLogo();
+        });
+    </script>
+</body>
+</html>

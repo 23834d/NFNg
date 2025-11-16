@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emoji Picker | POWERtool</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        body {
+            background-color: #f9fafb;
+            color: #1f2937;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+        
+        .logo {
+            font-weight: 800;
+            font-size: 24px;
+            color: #0ea5a4;
+            margin-right: 12px;
+        }
+        
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            padding: 8px 16px;
+            background-color: white;
+            color: #0ea5a4;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            margin-bottom: 20px;
+            transition: all 0.2s ease;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+        }
+        
+        .back-button:hover {
+            background-color: #f8fafc;
+            border-color: #cbd5e1;
+        }
+        
+        .card {
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            padding: 32px;
+            margin-bottom: 32px;
+        }
+        
+        .tool-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        
+        .tool-emoji {
+            font-size: 32px;
+            margin-right: 16px;
+        }
+        
+        .tool-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1f2937;
+        }
+        
+        .tool-description {
+            color: #6b7280;
+            margin-bottom: 24px;
+            font-size: 16px;
+        }
+        
+        .input-group {
+            margin-bottom: 24px;
+        }
+        
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #374151;
+        }
+        
+        input[type="text"] {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.2s ease;
+        }
+        
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #0ea5a4;
+            box-shadow: 0 0 0 3px rgba(14, 165, 164, 0.2);
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+        
+        .button {
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: none;
+        }
+        
+        .button.primary {
+            background-color: #0ea5a4;
+            color: white;
+        }
+        
+        .button.primary:hover {
+            background-color: #0d9488;
+        }
+        
+        .button.secondary {
+            background-color: white;
+            color: #0ea5a4;
+            border: 1px solid #e5e7eb;
+        }
+        
+        .button.secondary:hover {
+            background-color: #f0fdfa;
+            border-color: #0ea5a4;
+        }
+        
+        .emoji-categories {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+        }
+        
+        .category-button {
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 500;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: 1px solid #e5e7eb;
+            background-color: white;
+        }
+        
+        .category-button.active {
+            background-color: #0ea5a4;
+            color: white;
+            border-color: #0ea5a4;
+        }
+        
+        .emoji-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(50px, 1fr));
+            gap: 12px;
+            margin-top: 16px;
+            max-height: 300px;
+            overflow-y: auto;
+            padding: 8px;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+        }
+        
+        .emoji-item {
+            font-size: 24px;
+            padding: 12px;
+            text-align: center;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+            position: relative;
+        }
+        
+        .emoji-item:hover {
+            background-color: #f0fdfa;
+            transform: scale(1.1);
+        }
+        
+        .emoji-item.selected {
+            background-color: #cffafe;
+            border: 2px solid #0ea5a4;
+        }
+        
+        .emoji-item.selected::after {
+            content: "✓";
+            position: absolute;
+            top: 2px;
+            right: 2px;
+            font-size: 12px;
+            background: #0ea5a4;
+            color: white;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .result-container {
+            margin-top: 24px;
+            padding: 16px;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            background-color: #f9fafb;
+        }
+        
+        .result-title {
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #374151;
+        }
+        
+        .selected-emojis {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 12px 0;
+            min-height: 50px;
+            padding: 12px;
+            border: 1px dashed #d1d5db;
+            border-radius: 8px;
+            background-color: white;
+        }
+        
+        .selected-emoji {
+            font-size: 24px;
+            padding: 8px;
+            background-color: #f0fdfa;
+            border-radius: 6px;
+            border: 1px solid #cffafe;
+            position: relative;
+            cursor: pointer;
+        }
+        
+        .selected-emoji .remove {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #ef4444;
+            color: white;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            transition: opacity 0.2s ease;
+        }
+        
+        .selected-emoji:hover .remove {
+            opacity: 1;
+        }
+        
+        .copied-message {
+            color: #0ea5a4;
+            font-weight: 600;
+            margin-top: 8px;
+            display: none;
+        }
+        
+        .empty-state {
+            color: #9ca3af;
+            text-align: center;
+            padding: 10px;
+            font-style: italic;
+        }
+        
+        footer {
+            text-align: center;
+            color: #6b7280;
+            margin-top: 40px;
+        }
+        
+        @media (max-width: 640px) {
+            .card {
+                padding: 24px;
+            }
+            
+            .button-group {
+                flex-direction: column;
+            }
+            
+            .emoji-grid {
+                grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+            }
+        }
+        
+        /* Hidden textarea for copy fallback */
+        #copy-helper {
+            position: absolute;
+            left: -9999px;
+            opacity: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="index.html" class="back-button">← Back to Home</a>
+        
+        <header>
+            <div class="logo">POWERtool</div>
+        </header>
+        
+        <div class="card">
+            <div class="tool-header">
+                <div class="tool-emoji">😊</div>
+                <h1 class="tool-title">Emoji Picker</h1>
+            </div>
+            
+            <p class="tool-description">Find and copy your favorite emojis. Select multiple emojis to copy them all at once.</p>
+            
+            <div class="input-group">
+                <label for="emoji-search">Search Emojis</label>
+                <input type="text" id="emoji-search" placeholder="Search for emojis..." autocomplete="off">
+            </div>
+            
+            <div class="emoji-categories">
+                <button class="category-button active" data-category="all">All</button>
+                <button class="category-button" data-category="smileys">Smileys</button>
+                <button class="category-button" data-category="animals">Animals</button>
+                <button class="category-button" data-category="food">Food</button>
+                <button class="category-button" data-category="travel">Travel</button>
+                <button class="category-button" data-category="objects">Objects</button>
+                <button class="category-button" data-category="symbols">Symbols</button>
+            </div>
+            
+            <div class="emoji-grid" id="emoji-grid">
+                <!-- Emojis will be inserted here by JavaScript -->
+            </div>
+            
+            <div class="result-container">
+                <div class="result-title">Selected Emojis</div>
+                <div class="selected-emojis" id="selected-emojis">
+                    <div class="empty-state">No emojis selected yet. Click on emojis above to select them.</div>
+                </div>
+                
+                <div class="button-group">
+                    <button class="button primary" id="copy-button">Copy All Selected</button>
+                    <button class="button secondary" id="copy-with-spaces">Copy with Spaces</button>
+                    <button class="button secondary" id="clear-button">Clear All</button>
+                </div>
+                <div class="copied-message" id="copied-message">Emojis copied to clipboard!</div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>POWERtool © 2025</p>
+        </footer>
+    </div>
+
+    <!-- Hidden textarea for copy fallback -->
+    <textarea id="copy-helper"></textarea>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const emojiSearch = document.getElementById('emoji-search');
+            const emojiGrid = document.getElementById('emoji-grid');
+            const categoryButtons = document.querySelectorAll('.category-button');
+            const selectedEmojisContainer = document.getElementById('selected-emojis');
+            const copyButton = document.getElementById('copy-button');
+            const copyWithSpacesButton = document.getElementById('copy-with-spaces');
+            const clearButton = document.getElementById('clear-button');
+            const copiedMessage = document.getElementById('copied-message');
+            const copyHelper = document.getElementById('copy-helper');
+            
+            let currentCategory = 'all';
+            let currentSearch = '';
+            let selectedEmojis = [];
+            
+            // Emoji database by category
+            const emojis = {
+                smileys: ['😀', '😃', '😄', '😁', '😆', '😅', '😂', '🤣', '😊', '😇', '🙂', '🙃', '😉', '😌', '😍', '🥰', '😘', '😗', '😙', '😚', '😋', '😛', '😝', '😜', '🤪', '🤨', '🧐', '🤓', '😎', '🤩', '🥳', '😏', '😒', '😞', '😔', '😟', '😕', '🙁', '☹️', '😣', '😖', '😫', '😩', '🥺', '😢', '😭', '😤', '😠', '😡', '🤬', '🤯', '😳', '🥵', '🥶', '😱', '😨', '😰', '😥', '😓', '🫣', '🤗', '🫡', '🤔', '🫢', '🤭', '🤫', '🤥', '😶', '🫠', '😐', '🫤', '😑', '😬', '🙄', '😯', '😦', '😧', '😮', '😲', '🥱', '😴', '🤤', '😪', '😵', '🫥', '🤐', '🥴', '🤢', '🤮', '🤧', '😷', '🤒', '🤕', '🤑', '🤠'],
+                animals: ['🐵', '🐒', '🦍', '🦧', '🐶', '🐕', '🦮', '🐕‍🦺', '🐩', '🐺', '🦊', '🦝', '🐱', '🐈', '🐈‍⬛', '🦁', '🐯', '🐅', '🐆', '🐴', '🐎', '🦄', '🦓', '🦌', '🐮', '🐂', '🐃', '🐄', '🐷', '🐖', '🐗', '🐽', '🐏', '🐑', '🐐', '🐪', '🐫', '🦙', '🦒', '🐘', '🦣', '🦏', '🦛', '🐭', '🐁', '🐀', '🐹', '🐰', '🐇', '🐿️', '🦫', '🦔', '🦇', '🐻', '🐻‍❄️', '🐨', '🐼', '🦥', '🦦', '🦨', '🦘', '🦡', '🐾', '🦃', '🐔', '🐓', '🐣', '🐤', '🐥', '🐦', '🐦‍⬛', '🐧', '🕊️', '🦅', '🦆', '🦢', '🦉', '🦤', '🪶', '🦩', '🦜', '🐸', '🐊', '🐢', '🦎', '🐍', '🐲', '🐉', '🦕', '🦖', '🐳', '🐋', '🐬', '🦭', '🐟', '🐠', '🐡', '🦈', '🐙', '🐚', '🐌', '🦋', '🐛', '🐜', '🐝', '🪲', '🐞', '🦗', '🪳', '🕷️', '🕸️', '🦂', '🦟', '🪰', '🪱', '🦠'],
+                food: ['🍏', '🍎', '🍐', '🍊', '🍋', '🍌', '🍉', '🍇', '🍓', '🫐', '🍈', '🍒', '🍑', '🥭', '🍍', '🥥', '🥝', '🍅', '🍆', '🥑', '🥦', '🥬', '🥒', '🌶️', '🫑', '🌽', '🥕', '🫒', '🧄', '🧅', '🥔', '🍠', '🫚', '🥐', '🥯', '🍞', '🥖', '🥨', '🧀', '🥚', '🍳', '🧈', '🥞', '🧇', '🍖', '🍗', '🥩', '🥓', '🍔', '🍟', '🍕', '🌭', '🥪', '🌮', '🌯', '🫔', '🥙', '🧆', '🥚', '🍲', '🫕', '🥣', '🥗', '🍿', '🧈', '🧂', '🥫', '🍝', '🍱', '🍘', '🍙', '🍚', '🍛', '🍜', '🍠', '🍢', '🍣', '🍤', '🍥', '🥮', '🍡', '🥟', '🥠', '🥡', '🦀', '🦞', '🦐', '🦑', '🦪', '🍦', '🍧', '🍨', '🍩', '🍪', '🎂', '🍰', '🧁', '🥧', '🍫', '🍬', '🍭', '🍮', '🍯', '🍼', '🥛', '☕', '🫖', '🍵', '🍶', '🍾', '🍷', '🍸', '🍹', '🍺', '🍻', '🥂', '🥃', '🫗', '🥤', '🧋', '🧃', '🧉', '🧊'],
+                travel: ['🚗', '🚕', '🚙', '🚌', '🚎', '🏎️', '🚓', '🚑', '🚒', '🚐', '🛻', '🚚', '🚛', '🚜', '🦯', '🦽', '🦼', '🛴', '🚲', '🛵', '🏍️', '🛺', '🚨', '🚔', '🚍', '🚘', '🚖', '🚡', '🚠', '🚟', '🚃', '🚋', '🚞', '🚝', '🚄', '🚅', '🚈', '🚂', '🚆', '🚇', '🚊', '🚉', '✈️', '🛫', '🛬', '🛩️', '💺', '🛰️', '🚀', '🛸', '🚁', '🛶', '⛵', '🚤', '🛥️', '🛳️', '⛴️', '🚢', '⚓', '🪝', '⛽', '🚧', '🚦', '🚥', '🚏', '🗺️', '🗿', '🗽', '🗼', '🏰', '🏯', '🏟️', '🎡', '🎢', '🎠', '⛲', '⛱️', '🏖️', '🏝️', '🏜️', '🌋', '⛰️', '🏔️', '🗻', '🏕️', '⛺', '🛖', '🏠', '🏡', '🏘️', '🏚️', '🏗️', '🏭', '🏢', '🏬', '🏣', '🏤', '🏥', '🏦', '🏨', '🏪', '🏫', '🏩', '💒', '🏛️', '⛪', '🕌', '🛕', '🕍', '⛩️', '🕋', '✈️', '🚀', '🛸'],
+                objects: ['⌚', '📱', '📲', '💻', '⌨️', '🖥️', '🖨️', '🖱️', '🖲️', '🕹️', '🗜️', '💽', '💾', '💿', '📀', '📼', '📷', '📸', '📹', '🎥', '📽️', '🎞️', '📞', '☎️', '📟', '📠', '📺', '📻', '🎙️', '🎚️', '🎛️', '🧭', '⏱️', '⏲️', '⏰', '🕰️', '⌛', '⏳', '📡', '🔋', '🔌', '💡', '🔦', '🕯️', '🪔', '🧯', '🛢️', '💸', '💵', '💴', '💶', '💷', '💰', '💳', '💎', '⚖️', '🧰', '🔧', '🔨', '⚒️', '🛠️', '⛏️', '🔩', '⚙️', '🧱', '⛓️', '🧲', '🔫', '💣', '🧨', '🪓', '🔪', '🗡️', '⚔️', '🛡️', '🚬', '⚰️', '🪦', '⚱️', '🏺', '🔮', '📿', '🧿', '💈', '⚗️', '🔭', '🔬', '🕳️', '🩹', '🩺', '💊', '💉', '🩸', '🧬', '🦠', '🧫', '🧪', '🌡️', '🧹', '🧺', '🧻', '🚽', '🚰', '🚿', '🛁', '🧼', '🪒', '🧽', '🧴', '🛎️', '🔑', '🗝️', '🚪', '🪑', '🛋️', '🛏️', '🧸', '🖼️', '🛍️', '🛒', '🎁', '🎈', '🎏', '🎀', '🎊', '🎉', '🎎', '🏮', '🎐', '✉️', '📩', '📨', '📧', '💌', '📥', '📤', '📦', '🏷️', '📪', '📫', '📬', '📭', '📮', '📯', '📜', '📃', '📄', '📑', '🧾', '📊', '📈', '📉', '🗒️', '🗓️', '📆', '📅', '🗑️', '📇', '🗃️', '🗳️', '🗄️', '📋', '📁', '📂', '🗂️', '🗞️', '📰', '📓', '📔', '📒', '📕', '📗', '📘', '📙', '📚', '📖', '🔖', '🧷', '🔗', '📎', '🖇️', '📐', '📏', '🧮', '📌', '📍', '✂️', '🖊️', '🖋️', '✒️', '🖌️', '🖍️', '📝', '✏️', '🔍', '🔎', '🔏', '🔐', '🔒', '🔓'],
+                symbols: ['❤️', '🧡', '💛', '💚', '💙', '💜', '🖤', '🤍', '🤎', '💔', '❣️', '💕', '💞', '💓', '💗', '💖', '💘', '💝', '💟', '☮️', '✝️', '☪️', '🕉️', '☸️', '✡️', '🔯', '🕎', '☯️', '☦️', '🛐', '⛎', '♈', '♉', '♊', '♋', '♌', '♍', '♎', '♏', '♐', '♑', '♒', '♓', '🆔', '⚛️', '🉑', '☢️', '☣️', '📴', '📳', '🈶', '🈚', '🈸', '🈺', '🈷️', '✴️', '🆚', '💮', '🉐', '㊙️', '㊗️', '🈴', '🈵', '🈹', '🈲', '🅰️', '🅱️', '🆎', '🆑', '🅾️', '🆘', '❌', '⭕', '🛑', '⛔', '📛', '🚫', '💯', '💢', '♨️', '🚷', '🚯', '🚳', '🚱', '🔞', '📵', '🚭', '❗', '❕', '❓', '❔', '‼️', '⁉️', '🔅', '🔆', '〽️', '⚠️', '🚸', '🔱', '⚜️', '🔰', '♻️', '✅', '🈯', '💹', '❇️', '✳️', '❎', '🌐', '💠', 'Ⓜ️', '🌀', '💤', '🏧', '🚾', '♿', '🅿️', '🛗', '🈳', '🈂️', '🛂', '🛃', '🛄', '🛅', '🚹', '🚺', '🚼', '⚧️', '🚻', '🚮', '🎦', '📶', '🈁', '🔣', 'ℹ️', '🔤', '🔡', '🔠', '🆖', '🆗', '🆙', '🆒', '🆕', '🆓', '0️⃣', '1️⃣', '2️⃣', '3️⃣', '4️⃣', '5️⃣', '6️⃣', '7️⃣', '8️⃣', '9️⃣', '🔟', '🔢', '#️⃣', '*️⃣', '⏏️', '▶️', '⏸️', '⏯️', '⏹️', '⏺️', '⏭️', '⏮️', '⏩', '⏪', '⏫', '⏬', '◀️', '🔼', '🔽', '➡️', '⬅️', '⬆️', '⬇️', '↗️', '↘️', '↙️', '↖️', '↕️', '↔️', '↪️', '↩️', '⤴️', '⤵️', '🔀', '🔁', '🔂', '🔄', '🔃', '🎵', '🎶', '➕', '➖', '➗', '✖️', '♾️', '💲', '💱', '™️', '©️', '®️', '〰️', '➰', '➿', '🔚', '🔙', '🔛', '🔝', '🔜', '✔️', '☑️', '🔘', '🔴', '🟠', '🟡', '🟢', '🔵', '🟣', '⚫', '⚪', '🟤', '🔺', '🔻', '🔸', '🔹', '🔶', '🔷', '🔳', '🔲', '▪️', '▫️', '◾', '◽', '◼️', '◻️', '🟥', '🟧', '🟨', '🟩', '🟦', '🟪', '🟫', '⬛', '⬜', '🔈', '🔇', '🔉', '🔊', '🔔', '🔕', '📣', '📢', '👁‍🗨', '💬', '💭', '🗯️', '♠️', '♣️', '♥️', '♦️', '🃏', '🎴', '🀄', '🕐', '🕑', '🕒', '🕓', '🕔', '🕕', '🕖', '🕗', '🕘', '🕙', '🕚', '🕛', '🕜', '🕝', '🕞', '🕟', '🕠', '🕡', '🕢', '🕣', '🕤', '🕥', '🕦', '🕧']
+            };
+            
+            // Flatten all emojis for search
+            const allEmojis = Object.values(emojis).flat();
+            
+            // Function to filter emojis by category and search
+            function filterEmojis() {
+                let filteredEmojis;
+                
+                if (currentCategory === 'all') {
+                    filteredEmojis = allEmojis;
+                } else {
+                    filteredEmojis = emojis[currentCategory] || [];
+                }
+                
+                if (currentSearch) {
+                    // For a real implementation, you'd need emoji metadata for search
+                    // This is a simplified version that just filters by the emoji itself
+                    filteredEmojis = filteredEmojis.filter(emoji => 
+                        emoji.includes(currentSearch)
+                    );
+                }
+                
+                return filteredEmojis;
+            }
+            
+            // Function to render emojis in the grid
+            function renderEmojis() {
+                const filteredEmojis = filterEmojis();
+                emojiGrid.innerHTML = '';
+                
+                if (filteredEmojis.length === 0) {
+                    emojiGrid.innerHTML = '<div style="grid-column: 1 / -1; text-align: center; padding: 20px; color: #6b7280;">No emojis found</div>';
+                    return;
+                }
+                
+                filteredEmojis.forEach(emoji => {
+                    const emojiItem = document.createElement('div');
+                    emojiItem.className = 'emoji-item';
+                    if (selectedEmojis.includes(emoji)) {
+                        emojiItem.classList.add('selected');
+                    }
+                    emojiItem.textContent = emoji;
+                    emojiItem.addEventListener('click', () => {
+                        toggleEmojiSelection(emoji);
+                    });
+                    emojiGrid.appendChild(emojiItem);
+                });
+            }
+            
+            // Function to toggle emoji selection
+            function toggleEmojiSelection(emoji) {
+                const index = selectedEmojis.indexOf(emoji);
+                if (index === -1) {
+                    selectedEmojis.push(emoji);
+                } else {
+                    selectedEmojis.splice(index, 1);
+                }
+                updateSelectedEmojisDisplay();
+                renderEmojis(); // Re-render to update selection state
+            }
+            
+            // Function to update the selected emojis display
+            function updateSelectedEmojisDisplay() {
+                selectedEmojisContainer.innerHTML = '';
+                
+                if (selectedEmojis.length === 0) {
+                    selectedEmojisContainer.innerHTML = '<div class="empty-state">No emojis selected yet. Click on emojis above to select them.</div>';
+                    return;
+                }
+                
+                selectedEmojis.forEach(emoji => {
+                    const selectedEmoji = document.createElement('div');
+                    selectedEmoji.className = 'selected-emoji';
+                    selectedEmoji.textContent = emoji;
+                    
+                    const removeButton = document.createElement('span');
+                    removeButton.className = 'remove';
+                    removeButton.textContent = '×';
+                    removeButton.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        toggleEmojiSelection(emoji);
+                    });
+                    
+                    selectedEmoji.appendChild(removeButton);
+                    selectedEmojisContainer.appendChild(selectedEmoji);
+                });
+            }
+            
+            // Function to copy emojis to clipboard
+            function copyEmojisToClipboard(withSpaces = false) {
+                if (selectedEmojis.length === 0) {
+                    alert('Please select at least one emoji first.');
+                    return;
+                }
+                
+                let textToCopy = selectedEmojis.join(withSpaces ? ' ' : '');
+                
+                // Use the modern clipboard API if available
+                if (navigator.clipboard && window.isSecureContext) {
+                    navigator.clipboard.writeText(textToCopy)
+                        .then(() => {
+                            showCopiedMessage();
+                        })
+                        .catch(err => {
+                            console.error('Failed to copy: ', err);
+                            useFallbackCopyMethod(textToCopy);
+                        });
+                } else {
+                    // Use fallback method for browsers without clipboard API support
+                    useFallbackCopyMethod(textToCopy);
+                }
+            }
+            
+            // Fallback method for copying text
+            function useFallbackCopyMethod(text) {
+                copyHelper.value = text;
+                copyHelper.select();
+                copyHelper.setSelectionRange(0, 99999); // For mobile devices
+                
+                try {
+                    const successful = document.execCommand('copy');
+                    if (successful) {
+                        showCopiedMessage();
+                    } else {
+                        alert('Failed to copy emojis. Please try again.');
+                    }
+                } catch (err) {
+                    console.error('Fallback copy method failed: ', err);
+                    alert('Failed to copy emojis. Please try again.');
+                }
+            }
+            
+            // Show copied message
+            function showCopiedMessage() {
+                copiedMessage.style.display = 'block';
+                setTimeout(() => {
+                    copiedMessage.style.display = 'none';
+                }, 2000);
+            }
+            
+            // Event listener for category buttons
+            categoryButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    categoryButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                    currentCategory = this.getAttribute('data-category');
+                    renderEmojis();
+                });
+            });
+            
+            // Event listener for search input
+            emojiSearch.addEventListener('input', function() {
+                currentSearch = this.value.trim();
+                renderEmojis();
+            });
+            
+            // Event listener for copy button
+            copyButton.addEventListener('click', function() {
+                copyEmojisToClipboard(false);
+            });
+            
+            // Event listener for copy with spaces button
+            copyWithSpacesButton.addEventListener('click', function() {
+                copyEmojisToClipboard(true);
+            });
+            
+            // Event listener for clear button
+            clearButton.addEventListener('click', function() {
+                selectedEmojis = [];
+                updateSelectedEmojisDisplay();
+                renderEmojis();
+                copiedMessage.style.display = 'none';
+            });
+            
+            // Initial render
+            renderEmojis();
+            updateSelectedEmojisDisplay();
+        });
+    </script>
+</body>
+</html>

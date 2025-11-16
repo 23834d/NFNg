@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meme Generator | POWERtool</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        body {
+            background-color: #f9fafb;
+            color: #1f2937;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .container {
+            max-width: 800px;
+            width: 100%;
+        }
+        
+        header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+        
+        .logo {
+            font-weight: 800;
+            font-size: 24px;
+            color: #0ea5a4;
+            margin-right: 12px;
+        }
+        
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            padding: 8px 16px;
+            background-color: white;
+            color: #4b5563;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-weight: 500;
+            text-decoration: none;
+            margin-bottom: 20px;
+            transition: all 0.2s ease;
+        }
+        
+        .back-button:hover {
+            background-color: #f3f4f6;
+            border-color: #9ca3af;
+        }
+        
+        .card {
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            padding: 32px;
+            margin-bottom: 32px;
+        }
+        
+        .tool-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+        
+        .tool-emoji {
+            font-size: 32px;
+            margin-right: 12px;
+        }
+        
+        .tool-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: #111827;
+        }
+        
+        .tool-description {
+            color: #6b7280;
+            margin-bottom: 24px;
+            font-size: 16px;
+        }
+        
+        .meme-generator {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+        
+        @media (max-width: 768px) {
+            .meme-generator {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .meme-controls {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .meme-preview {
+            position: relative;
+            background-color: #f8fafc;
+            border-radius: 8px;
+            overflow: hidden;
+            min-height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #e5e7eb;
+        }
+        
+        .meme-image {
+            max-width: 100%;
+            max-height: 300px;
+            display: block;
+        }
+        
+        .meme-text {
+            position: absolute;
+            left: 0;
+            right: 0;
+            text-align: center;
+            color: white;
+            font-weight: 700;
+            font-size: 24px;
+            text-shadow: 2px 2px 0 #000, -2px -2px 0 #000, 2px -2px 0 #000, -2px 2px 0 #000;
+            padding: 10px;
+            font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+            word-wrap: break-word;
+        }
+        
+        .top-text {
+            top: 10px;
+        }
+        
+        .bottom-text {
+            bottom: 10px;
+        }
+        
+        .setting-group {
+            margin-bottom: 16px;
+        }
+        
+        .setting-label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #374151;
+        }
+        
+        .setting-select, .setting-input, .color-input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+        
+        .setting-select:focus, .setting-input:focus, .color-input:focus {
+            outline: none;
+            border-color: #0ea5a4;
+            box-shadow: 0 0 0 3px rgba(14, 165, 164, 0.2);
+        }
+        
+        .color-input {
+            height: 45px;
+            padding: 3px;
+        }
+        
+        .file-input {
+            display: none;
+        }
+        
+        .file-input-label {
+            display: block;
+            background-color: #f3f4f6;
+            color: #4b5563;
+            padding: 12px;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+            margin-bottom: 16px;
+        }
+        
+        .file-input-label:hover {
+            background-color: #e5e7eb;
+        }
+        
+        .button-row {
+            display: flex;
+            gap: 12px;
+            margin-top: 24px;
+            flex-wrap: wrap;
+        }
+        
+        .button-primary {
+            background-color: #0ea5a4;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 12px 24px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+            flex: 1;
+        }
+        
+        .button-primary:hover {
+            background-color: #0d9488;
+        }
+        
+        .button-secondary {
+            background-color: white;
+            color: #4b5563;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            padding: 12px 24px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            flex: 1;
+        }
+        
+        .button-secondary:hover {
+            background-color: #f3f4f6;
+            border-color: #9ca3af;
+        }
+        
+        .download-container {
+            margin-top: 32px;
+            text-align: center;
+            display: none;
+        }
+        
+        .download-link {
+            display: inline-block;
+            background-color: #10b981;
+            color: white;
+            text-decoration: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            margin-top: 16px;
+        }
+        
+        .download-link:hover {
+            background-color: #059669;
+        }
+        
+        footer {
+            text-align: center;
+            color: #6b7280;
+            font-size: 14px;
+            margin-top: 20px;
+        }
+        
+        .text-controls {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        
+        .font-size-control {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .font-size-value {
+            min-width: 30px;
+            text-align: center;
+            font-weight: 600;
+        }
+        
+        input[type="range"] {
+            width: 100%;
+            height: 5px;
+            -webkit-appearance: none;
+            background: #e5e7eb;
+            border-radius: 5px;
+            outline: none;
+        }
+        
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #0ea5a4;
+            cursor: pointer;
+        }
+        
+        .placeholder-text {
+            color: #9ca3af;
+            font-style: italic;
+        }
+        
+        .sample-images {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 8px;
+        }
+        
+        .sample-image {
+            border-radius: 6px;
+            overflow: hidden;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.2s ease;
+        }
+        
+        .sample-image:hover {
+            transform: scale(1.05);
+        }
+        
+        .sample-image.selected {
+            border-color: #0ea5a4;
+        }
+        
+        .sample-img {
+            width: 100%;
+            height: 70px;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .error-message {
+            color: #ef4444;
+            margin: 10px 0;
+            display: none;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .canvas-container {
+            width: 100%;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+        
+        #meme-canvas {
+            max-width: 100%;
+            border-radius: 8px;
+            background: #f8fafc;
+            border: 1px solid #e5e7eb;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="index.html" class="back-button">← Back</a>
+        
+        <header>
+            <div class="logo">POWERtool</div>
+        </header>
+        
+        <div class="card">
+            <div class="tool-header">
+                <div class="tool-emoji">🖼️</div>
+                <h1 class="tool-title">Meme Generator</h1>
+            </div>
+            <p class="tool-description">Create your own memes. Upload an image or use a sample, then add custom text and download your creation!</p>
+            
+            <div class="meme-generator">
+                <div class="meme-controls">
+                    <div class="setting-group">
+                        <label class="setting-label">Upload Your Image</label>
+                        <label for="image-upload" class="file-input-label">Choose Image</label>
+                        <input type="file" id="image-upload" class="file-input" accept="image/*">
+                    </div>
+                    
+                    <div class="setting-group">
+                        <label class="setting-label">Or Select a Sample Image</label>
+                        <div class="sample-images" id="sample-images">
+                            <!-- Sample images will be added by JavaScript -->
+                        </div>
+                    </div>
+                    
+                    <div class="setting-group">
+                        <label class="setting-label">Top Text</label>
+                        <input type="text" class="setting-input" id="top-text" placeholder="Enter top text">
+                    </div>
+                    
+                    <div class="setting-group">
+                        <label class="setting-label">Bottom Text</label>
+                        <input type="text" class="setting-input" id="bottom-text" placeholder="Enter bottom text">
+                    </div>
+                    
+                    <div class="text-controls">
+                        <div class="setting-group">
+                            <label class="setting-label">Text Color</label>
+                            <input type="color" class="color-input" id="text-color" value="#ffffff">
+                        </div>
+                        
+                        <div class="setting-group">
+                            <label class="setting-label">Font Size</label>
+                            <div class="font-size-control">
+                                <input type="range" id="font-size" min="16" max="40" value="24">
+                                <span class="font-size-value" id="font-size-value">24px</span>
+                            </div>
+                        </div>
+                        
+                        <div class="setting-group">
+                            <label class="setting-label">Outline Color</label>
+                            <input type="color" class="color-input" id="outline-color" value="#000000">
+                        </div>
+                        
+                        <div class="setting-group">
+                            <label class="setting-label">Outline Thickness</label>
+                            <input type="range" id="outline-thickness" min="2" max="12" value="4">
+                        </div>
+                        
+                        <div class="setting-group">
+                            <label class="setting-label">Font Family</label>
+                            <select class="setting-select" id="font-family">
+                                <option value="Impact, Arial Narrow Bold, Arial, sans-serif">Impact</option>
+                                <option value="Arial, sans-serif">Arial</option>
+                                <option value="Comic Sans MS, cursive, sans-serif">Comic Sans</option>
+                                <option value="Times New Roman, serif">Times New Roman</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="error-message" id="meme-error"></div>
+                    
+                    <div class="button-row">
+                        <button class="button-primary" id="generate-btn">Generate Meme</button>
+                        <button class="button-secondary" id="reset-btn">Reset</button>
+                    </div>
+                </div>
+                
+                <div class="meme-preview">
+                    <div class="canvas-container">
+                        <canvas id="meme-canvas" width="400" height="300"></canvas>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="download-container" id="download-container">
+                <p>Your meme is ready! Click below to download:</p>
+                <button class="download-link" id="download-btn">Download Meme</button>
+            </div>
+        </div>
+        
+        <footer>
+            <p>POWERtool © 2025</p>
+        </footer>
+    </div>
+
+    <script>
+        // Sample images data
+        const sampleImages = [
+            {
+                name: 'Doge',
+                url: 'https://i.imgur.com/3J3w3Qj.jpg'
+            },
+            {
+                name: 'Grumpy Cat',
+                url: 'https://i.imgur.com/3J3w3Qj.jpg'
+            },
+            {
+                name: 'Distracted Boyfriend',
+                url: 'https://i.imgur.com/3J3w3Qj.jpg'
+            },
+            {
+                name: 'Drake',
+                url: 'https://i.imgur.com/3J3w3Qj.jpg'
+            },
+            {
+                name: 'Two Buttons',
+                url: 'https://i.imgur.com/3J3w3Qj.jpg'
+            },
+            {
+                name: 'Change My Mind',
+                url: 'https://i.imgur.com/3J3w3Qj.jpg'
+            }
+        ];
+
+        // DOM elements
+        const memeCanvas = document.getElementById('meme-canvas');
+        const ctx = memeCanvas.getContext('2d');
+        const topTextInput = document.getElementById('top-text');
+        const bottomTextInput = document.getElementById('bottom-text');
+        const generateBtn = document.getElementById('generate-btn');
+        const resetBtn = document.getElementById('reset-btn');
+        const downloadContainer = document.getElementById('download-container');
+        const downloadBtn = document.getElementById('download-btn');
+        const textColorInput = document.getElementById('text-color');
+        const fontSizeInput = document.getElementById('font-size');
+        const fontSizeValue = document.getElementById('font-size-value');
+        const imageUpload = document.getElementById('image-upload');
+        const outlineColorInput = document.getElementById('outline-color');
+        const outlineThicknessInput = document.getElementById('outline-thickness');
+        const fontFamilySelect = document.getElementById('font-family');
+        const errorDiv = document.getElementById('meme-error');
+        const sampleImagesContainer = document.getElementById('sample-images');
+
+        let uploadedImage = null;
+        let selectedSampleImage = null;
+
+        // Initialize sample images
+        function initSampleImages() {
+            sampleImages.forEach((image, index) => {
+                const sampleDiv = document.createElement('div');
+                sampleDiv.className = 'sample-image';
+                sampleDiv.dataset.index = index;
+                
+                const img = document.createElement('img');
+                img.className = 'sample-img';
+                img.src = image.url;
+                img.alt = image.name;
+                img.title = image.name;
+                
+                sampleDiv.appendChild(img);
+                sampleImagesContainer.appendChild(sampleDiv);
+                
+                // Add click event
+                sampleDiv.addEventListener('click', function() {
+                    // Remove selected class from all samples
+                    document.querySelectorAll('.sample-image').forEach(el => {
+                        el.classList.remove('selected');
+                    });
+                    
+                    // Add selected class to clicked sample
+                    this.classList.add('selected');
+                    
+                    // Load the selected image
+                    loadImageFromUrl(image.url);
+                    selectedSampleImage = image;
+                });
+            });
+        }
+
+        // Load image from URL
+        function loadImageFromUrl(url) {
+            const img = new Image();
+            img.crossOrigin = 'anonymous';
+            img.onload = function() {
+                uploadedImage = img;
+                // Resize canvas to image while maintaining aspect ratio
+                const maxWidth = 400;
+                const maxHeight = 300;
+                
+                let width = img.width;
+                let height = img.height;
+                
+                if (width > maxWidth) {
+                    height = (maxWidth / width) * height;
+                    width = maxWidth;
+                }
+                
+                if (height > maxHeight) {
+                    width = (maxHeight / height) * width;
+                    height = maxHeight;
+                }
+                
+                memeCanvas.width = width;
+                memeCanvas.height = height;
+                drawMeme();
+            };
+            img.onerror = function() {
+                showError('Failed to load sample image. Please try another one.');
+            };
+            img.src = url;
+        }
+
+        // Update font size display
+        fontSizeInput.addEventListener('input', function() {
+            fontSizeValue.textContent = `${this.value}px`;
+            drawMeme();
+        });
+
+        // Update text color
+        textColorInput.addEventListener('input', drawMeme);
+
+        // Update outline color/thickness
+        outlineColorInput.addEventListener('input', drawMeme);
+        outlineThicknessInput.addEventListener('input', drawMeme);
+
+        // Update font family
+        fontFamilySelect.addEventListener('change', drawMeme);
+
+        // Update text
+        topTextInput.addEventListener('input', drawMeme);
+        bottomTextInput.addEventListener('input', drawMeme);
+
+        // Handle image upload
+        imageUpload.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                // Clear any selected sample image
+                document.querySelectorAll('.sample-image').forEach(el => {
+                    el.classList.remove('selected');
+                });
+                selectedSampleImage = null;
+                
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    const img = new Image();
+                    img.onload = function() {
+                        uploadedImage = img;
+                        // Resize canvas to image while maintaining aspect ratio
+                        const maxWidth = 400;
+                        const maxHeight = 300;
+                        
+                        let width = img.width;
+                        let height = img.height;
+                        
+                        if (width > maxWidth) {
+                            height = (maxWidth / width) * height;
+                            width = maxWidth;
+                        }
+                        
+                        if (height > maxHeight) {
+                            width = (maxHeight / height) * width;
+                            height = maxHeight;
+                        }
+                        
+                        memeCanvas.width = width;
+                        memeCanvas.height = height;
+                        drawMeme();
+                    };
+                    img.src = event.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        function drawMeme() {
+            ctx.clearRect(0, 0, memeCanvas.width, memeCanvas.height);
+            if (!uploadedImage) {
+                ctx.fillStyle = "#e5e7eb";
+                ctx.fillRect(0, 0, memeCanvas.width, memeCanvas.height);
+                ctx.fillStyle = "#666";
+                ctx.font = "bold 24px Arial";
+                ctx.textAlign = "center";
+                ctx.fillText("Upload an image to start!", memeCanvas.width / 2, memeCanvas.height / 2);
+                return;
+            }
+            
+            // Draw the image
+            ctx.drawImage(uploadedImage, 0, 0, memeCanvas.width, memeCanvas.height);
+
+            // Text settings
+            const fontSize = parseInt(fontSizeInput.value) * (memeCanvas.width / 400);
+            const fontFamily = fontFamilySelect.value;
+            ctx.font = `bold ${fontSize}px ${fontFamily}`;
+            ctx.textAlign = 'center';
+            ctx.lineJoin = 'round';
+            ctx.strokeStyle = outlineColorInput.value;
+            ctx.lineWidth = parseInt(outlineThicknessInput.value);
+            ctx.fillStyle = textColorInput.value;
+
+            // Draw top text
+            if (topTextInput.value.trim()) {
+                const topText = topTextInput.value.trim().toUpperCase();
+                ctx.strokeText(topText, memeCanvas.width / 2, fontSize * 1.2);
+                ctx.fillText(topText, memeCanvas.width / 2, fontSize * 1.2);
+            }
+            
+            // Draw bottom text
+            if (bottomTextInput.value.trim()) {
+                const bottomText = bottomTextInput.value.trim().toUpperCase();
+                ctx.strokeText(bottomText, memeCanvas.width / 2, memeCanvas.height - fontSize / 2);
+                ctx.fillText(bottomText, memeCanvas.width / 2, memeCanvas.height - fontSize / 2);
+            }
+        }
+
+        // Show error message
+        function showError(message) {
+            errorDiv.textContent = message;
+            errorDiv.style.display = 'block';
+        }
+
+        // Hide error message
+        function hideError() {
+            errorDiv.style.display = 'none';
+        }
+
+        // Generate meme function
+        function generateMeme() {
+            hideError();
+            if (!uploadedImage) {
+                showError('Please upload an image or select a sample image first!');
+                return;
+            }
+            drawMeme();
+            downloadContainer.style.display = 'block';
+        }
+
+        // Download meme function
+        function downloadMeme() {
+            hideError();
+            if (!uploadedImage) {
+                showError('Please upload an image or select a sample image first!');
+                return;
+            }
+            const dataURL = memeCanvas.toDataURL('image/png');
+            const link = document.createElement('a');
+            link.download = 'my-meme.png';
+            link.href = dataURL;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        // Reset meme function
+        function resetMeme() {
+            topTextInput.value = '';
+            bottomTextInput.value = '';
+            textColorInput.value = '#ffffff';
+            outlineColorInput.value = '#000000';
+            outlineThicknessInput.value = 4;
+            fontSizeInput.value = 24;
+            fontSizeValue.textContent = '24px';
+            fontFamilySelect.selectedIndex = 0;
+            uploadedImage = null;
+            selectedSampleImage = null;
+            
+            // Clear selected sample
+            document.querySelectorAll('.sample-image').forEach(el => {
+                el.classList.remove('selected');
+            });
+            
+            // Reset canvas
+            memeCanvas.width = 400;
+            memeCanvas.height = 300;
+            drawMeme();
+            downloadContainer.style.display = 'none';
+            hideError();
+        }
+
+        // Event listeners
+        generateBtn.addEventListener('click', generateMeme);
+        resetBtn.addEventListener('click', resetMeme);
+        downloadBtn.addEventListener('click', downloadMeme);
+
+        // Initialize
+        initSampleImages();
+        drawMeme();
+    </script>
+</body>
+</html>

@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Markdown Viewer - NFNG PowerTool | Free Online Markdown Editor & Preview</title>
+    <meta name="description" content="Free Markdown Viewer & Editor - Preview your Markdown content in real-time with syntax highlighting. Supports all Markdown features including tables, code blocks, and more.">
+    <meta name="keywords" content="markdown viewer, markdown editor, markdown preview, online markdown, markdown parser, markdown syntax">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css">
+    <style>
+        :root {
+            --primary: #0ea5a4;
+            --primary-light: #6ee7e7;
+            --secondary: #0c8f8b;
+            --accent: #ff6a3d;
+            --dark: #0f172a;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --gray-light: #e2e8f0;
+            --success: #10b981;
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --card-shadow: 0 10px 25px rgba(2, 6, 23, 0.1);
+            --glass-bg: rgba(255, 255, 255, 0.25);
+            --glass-border: rgba(255, 255, 255, 0.18);
+            --transition: all 0.3s ease;
+        }
+
+        .dark-mode {
+            --primary: #6ee7e7;
+            --primary-light: #0ea5a4;
+            --secondary: #0c8f8b;
+            --accent: #ff6a3d;
+            --dark: #f8fafc;
+            --light: #0f172a;
+            --gray: #94a3b8;
+            --gray-light: #1e293b;
+            --card-bg: rgba(15, 23, 42, 0.95);
+            --card-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            --glass-bg: rgba(15, 23, 42, 0.5);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            color: var(--dark);
+            line-height: 1.6;
+            transition: var(--transition);
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .dark-mode body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        }
+
+        /* Header & Navigation */
+        header {
+            position: sticky;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--glass-border);
+            transition: var(--transition);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 800;
+            font-size: 1.8rem;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 12px rgba(14, 165, 164, 0.3);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.2;
+        }
+
+        .logo-main {
+            font-size: 1.8rem;
+        }
+
+        .logo-sub {
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--gray);
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 35px;
+        }
+
+        .nav-links a {
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            position: relative;
+            padding: 8px 0;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--primary);
+            transition: var(--transition);
+            border-radius: 3px;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            font-size: 1.3rem;
+            color: var(--dark);
+            cursor: pointer;
+            transition: var(--transition);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--card-bg);
+            box-shadow: var(--card-shadow);
+        }
+
+        .theme-toggle:hover {
+            color: var(--primary);
+            transform: rotate(15deg);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--dark);
+            cursor: pointer;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--card-bg);
+            box-shadow: var(--card-shadow);
+        }
+
+        /* Tool Container */
+        .tool-container {
+            max-width: 1400px;
+            width: 100%;
+            margin: 40px auto;
+            padding: 0 20px;
+            flex: 1;
+        }
+
+        .tool-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .tool-title {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .tool-subtitle {
+            font-size: 1.2rem;
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Tool Content */
+        .tool-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        @media (max-width: 992px) {
+            .tool-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .editor-card, .preview-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: var(--card-shadow);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--gray-light);
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card-title i {
+            font-size: 1.3rem;
+        }
+
+        .editor-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .action-btn {
+            background: var(--glass-bg);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--dark);
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 1.1rem;
+        }
+
+        .action-btn:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        textarea {
+            width: 100%;
+            flex: 1;
+            min-height: 400px;
+            padding: 20px;
+            border: 2px solid var(--gray-light);
+            border-radius: 15px;
+            resize: vertical;
+            font-family: 'Courier New', monospace;
+            font-size: 15px;
+            line-height: 1.6;
+            background: var(--light);
+            color: var(--dark);
+            transition: var(--transition);
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(14, 165, 164, 0.2);
+        }
+
+        .preview-content {
+            flex: 1;
+            min-height: 400px;
+            padding: 20px;
+            border: 2px solid var(--gray-light);
+            border-radius: 15px;
+            background: var(--light);
+            overflow: auto;
+            transition: var(--transition);
+        }
+
+        /* Markdown Preview Styles */
+        .markdown-preview h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin: 1.5rem 0 1rem 0;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--primary);
+            color: var(--dark);
+        }
+
+        .markdown-preview h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin: 1.3rem 0 0.8rem 0;
+            color: var(--dark);
+        }
+
+        .markdown-preview h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin: 1.1rem 0 0.6rem 0;
+            color: var(--dark);
+        }
+
+        .markdown-preview p {
+            margin-bottom: 1rem;
+            line-height: 1.7;
+        }
+
+        .markdown-preview code {
+            background: var(--gray-light);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            color: var(--accent);
+        }
+
+        .markdown-preview pre {
+            background: #1f2937;
+            color: #f9fafb;
+            padding: 20px;
+            border-radius: 10px;
+            overflow: auto;
+            margin: 1.2rem 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .markdown-preview pre code {
+            background: none;
+            padding: 0;
+            border-radius: 0;
+            color: inherit;
+            font-size: 14px;
+        }
+
+        .markdown-preview blockquote {
+            border-left: 4px solid var(--primary);
+            padding: 15px 20px;
+            margin: 1.2rem 0;
+            background: var(--glass-bg);
+            border-radius: 0 8px 8px 0;
+            font-style: italic;
+        }
+
+        .markdown-preview table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 1.2rem 0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .markdown-preview table th, .markdown-preview table td {
+            border: 1px solid var(--gray-light);
+            padding: 12px 15px;
+            text-align: left;
+        }
+
+        .markdown-preview table th {
+            background: var(--primary);
+            color: white;
+            font-weight: 600;
+        }
+
+        .markdown-preview table tr:nth-child(even) {
+            background: var(--glass-bg);
+        }
+
+        .markdown-preview ul, .markdown-preview ol {
+            margin: 1rem 0 1rem 1.5rem;
+        }
+
+        .markdown-preview li {
+            margin-bottom: 0.5rem;
+            line-height: 1.6;
+        }
+
+        .markdown-preview a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .markdown-preview a:hover {
+            color: var(--accent);
+            text-decoration: underline;
+        }
+
+        .markdown-preview img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            margin: 1rem 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .markdown-preview hr {
+            border: none;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--primary), transparent);
+            margin: 2rem 0;
+        }
+
+        /* Controls Section */
+        .controls-section {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: var(--card-shadow);
+            margin-top: 30px;
+        }
+
+        .controls-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            background: linear-gradient(to bottom, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex: 1;
+            justify-content: center;
+            min-width: 160px;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(14, 165, 164, 0.3);
+        }
+
+        button.secondary {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        button.secondary:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        button.accent {
+            background: linear-gradient(to bottom, var(--accent), #ff8a65);
+        }
+
+        button.accent:hover {
+            box-shadow: 0 8px 20px rgba(255, 106, 61, 0.3);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 20px 30px;
+            margin-top: auto;
+        }
+
+        .dark-mode footer {
+            background: #0a0a1a;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 50px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.4rem;
+            margin-bottom: 25px;
+            color: var(--primary-light);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+
+        .footer-links a {
+            color: var(--gray);
+            text-decoration: none;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-light);
+            transform: translateX(5px);
+        }
+
+        .footer-links a i {
+            font-size: 0.9rem;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: flex;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background: var(--card-bg);
+                backdrop-filter: blur(15px);
+                flex-direction: column;
+                padding: 25px;
+                gap: 20px;
+                transform: translateY(-100%);
+                opacity: 0;
+                transition: var(--transition);
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+                border-top: 1px solid var(--glass-border);
+            }
+            
+            .nav-links.active {
+                transform: translateY(0);
+                opacity: 1;
+            }
+            
+            .tool-title {
+                font-size: 2.2rem;
+            }
+            
+            .tool-subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .button-group {
+                flex-direction: column;
+            }
+            
+            button {
+                width: 100%;
+            }
+            
+            .editor-card, .preview-card, .controls-section {
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .tool-title {
+                font-size: 1.9rem;
+            }
+
+            .tool-subtitle {
+                font-size: 1rem;
+            }
+            
+            .card-header {
+                flex-direction: column;
+                gap: 15px;
+                align-items: flex-start;
+            }
+            
+            .editor-actions {
+                align-self: flex-end;
+            }
+            
+            .nav-container {
+                padding: 0 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-bolt"></i>
+                </div>
+                <div class="logo-text">
+                    <span class="logo-main">NFNG PowerTool</span>
+                    <span class="logo-sub">NEW FOR NEW GEN</span>
+                </div>
+            </a>
+            
+            <nav class="nav-links">
+                <a href="index.html"><i class="fas fa-home"></i> Home</a>
+                <a href="index.html#tools"><i class="fas fa-tools"></i> All Tools</a>
+                <a href="index.html#new-features"><i class="fas fa-star"></i> New Features</a>
+                <a href="blog.html"><i class="fas fa-blog"></i> Blog</a>
+                <a href="index.html#about"><i class="fas fa-info-circle"></i> About</a>
+            </nav>
+            
+            <div class="nav-actions">
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-sun"></i>
+                </button>
+                
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Tool Container -->
+    <div class="tool-container">
+        <div class="tool-header">
+            <h1 class="tool-title">Markdown Viewer</h1>
+            <p class="tool-subtitle">Preview your Markdown content in real-time with syntax highlighting. Type or paste Markdown on the left and see the rendered result instantly.</p>
+        </div>
+        
+        <div class="tool-content">
+            <div class="editor-card">
+                <div class="card-header">
+                    <h3 class="card-title"><i class="fas fa-edit"></i> Markdown Editor</h3>
+                    <div class="editor-actions">
+                        <button class="action-btn" id="format-btn" title="Format Markdown">
+                            <i class="fas fa-magic"></i>
+                        </button>
+                        <button class="action-btn" id="word-count-btn" title="Word Count">
+                            <i class="fas fa-font"></i>
+                        </button>
+                    </div>
+                </div>
+                <textarea id="markdown-input" placeholder="Enter your Markdown here..."># Welcome to Markdown Viewer
+
+## Features
+- **Real-time preview** of your Markdown
+- Supports all basic Markdown syntax
+- Clean, professional design
+- Syntax highlighting for code blocks
+- Export to HTML functionality
+
+### Code Example
+\`\`\`javascript
+function greet() {
+    console.log("Hello, Markdown!");
+    return "Welcome to NFNG PowerTool!";
+}
+\`\`\`
+
+### Formatting Tips
+*Italic* and **bold** text
+~~Strikethrough~~ and \`inline code\`
+
+> "Blockquotes are supported too! This is a great way to highlight important information."
+
+### Table Example
+| Feature | Status | Description |
+|---------|--------|-------------|
+| Real-time Preview | ✅ | Instant rendering |
+| Syntax Highlighting | ✅ | Code blocks with colors |
+| Export Options | ✅ | Save as HTML |
+| Mobile Friendly | ✅ | Responsive design |
+
+### Links and Images
+[NFNG PowerTool](https://nfng-powertool.com) - Your ultimate tool collection!
+
+![Markdown Logo](https://markdown-here.com/img/icon256.png)
+
+---
+
+**Enjoy using our Markdown Viewer!**</textarea>
+            </div>
+            
+            <div class="preview-card">
+                <div class="card-header">
+                    <h3 class="card-title"><i class="fas fa-eye"></i> Live Preview</h3>
+                    <div class="editor-actions">
+                        <button class="action-btn" id="fullscreen-btn" title="Toggle Fullscreen">
+                            <i class="fas fa-expand"></i>
+                        </button>
+                        <button class="action-btn" id="refresh-btn" title="Refresh Preview">
+                            <i class="fas fa-sync-alt"></i>
+                        </button>
+                    </div>
+                </div>
+                <div id="markdown-preview" class="preview-content markdown-preview">
+                    <!-- Preview will be rendered here -->
+                </div>
+            </div>
+        </div>
+        
+        <div class="controls-section">
+            <h3 class="controls-title"><i class="fas fa-cogs"></i> Actions</h3>
+            <div class="button-group">
+                <button class="primary" id="clear-button">
+                    <i class="fas fa-eraser"></i> Clear Editor
+                </button>
+                <button class="secondary" id="example-button">
+                    <i class="fas fa-file-alt"></i> Load Example
+                </button>
+                <button class="accent" id="export-button">
+                    <i class="fas fa-download"></i> Export as HTML
+                </button>
+                <button class="secondary" id="copy-button">
+                    <i class="fas fa-copy"></i> Copy HTML
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>NFNG PowerTool</h3>
+                <p>Your one-stop solution for all online tools. Completely free, forever. New tools added every week!</p>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+                    <li><a href="index.html#tools"><i class="fas fa-chevron-right"></i> Tools</a></li>
+                    <li><a href="index.html#new-features"><i class="fas fa-chevron-right"></i> New Features</a></li>
+                    <li><a href="blog.html"><i class="fas fa-chevron-right"></i> Blog</a></li>
+                    <li><a href="index.html#about"><i class="fas fa-chevron-right"></i> About</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Support</h3>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Help Center</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Privacy Policy</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Terms of Service</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Report Issue</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Connect</h3>
+                <ul class="footer-links">
+                    <li><a href="https://youtube.com/@nfng-v?si=z8EMT9f3tN2AgN9d" target="_blank" rel="noopener noreferrer"><i class="fas fa-chevron-right"></i> YouTube</a></li>
+                    <li><a href="https://www.instagram.com/nfng_v1?igsh=MTdjNmNrbnE1dHdqNA==" target="_blank" rel="noopener noreferrer"><i class="fas fa-chevron-right"></i> Instagram</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Telegram</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2023 NFNG PowerTool. All rights reserved. | New For New Generation</p>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+    <script>
+        // Initialize highlight.js
+        hljs.highlightAll();
+        
+        // Enhanced Markdown parser
+        function parseMarkdown(markdown) {
+            // Headers
+            markdown = markdown.replace(/^# (.*$)/gim, '<h1>$1</h1>');
+            markdown = markdown.replace(/^## (.*$)/gim, '<h2>$1</h2>');
+            markdown = markdown.replace(/^### (.*$)/gim, '<h3>$1</h3>');
+            markdown = markdown.replace(/^#### (.*$)/gim, '<h4>$1</h4>');
+            markdown = markdown.replace(/^##### (.*$)/gim, '<h5>$1</h5>');
+            markdown = markdown.replace(/^###### (.*$)/gim, '<h6>$1</h6>');
+            
+            // Bold and Italic
+            markdown = markdown.replace(/\*\*(.*?)\*\*/gim, '<strong>$1</strong>');
+            markdown = markdown.replace(/\*(.*?)\*/gim, '<em>$1</em>');
+            markdown = markdown.replace(/_(.*?)_/gim, '<em>$1</em>');
+            
+            // Strikethrough
+            markdown = markdown.replace(/~~(.*?)~~/gim, '<del>$1</del>');
+            
+            // Links
+            markdown = markdown.replace(/\[(.*?)\]\((.*?)\)/gim, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+            
+            // Images
+            markdown = markdown.replace(/!\[(.*?)\]\((.*?)\)/gim, '<img src="$2" alt="$1" style="max-width:100%;height:auto;" />');
+            
+            // Blockquotes
+            markdown = markdown.replace(/^> (.*$)/gim, '<blockquote>$1</blockquote>');
+            
+            // Horizontal Rule
+            markdown = markdown.replace(/^---$/gim, '<hr>');
+            markdown = markdown.replace(/^\-\-\-$/gim, '<hr>');
+            markdown = markdown.replace(/^\*\*\*$/gim, '<hr>');
+            
+            // Unordered Lists
+            markdown = markdown.replace(/^\s*\* (.*$)/gim, '<ul><li>$1</li></ul>');
+            markdown = markdown.replace(/^\s*\- (.*$)/gim, '<ul><li>$1</li></ul>');
+            markdown = markdown.replace(/^\s*\+ (.*$)/gim, '<ul><li>$1</li></ul>');
+            markdown = markdown.replace(/<\/ul>\s*<ul>/gim, '');
+            
+            // Ordered Lists
+            markdown = markdown.replace(/^\s*\d+\. (.*$)/gim, '<ol><li>$1</li></ol>');
+            markdown = markdown.replace(/<\/ol>\s*<ol>/gim, '');
+            
+            // Line breaks (two spaces at end of line)
+            markdown = markdown.replace(/  \n/gim, '<br>');
+            
+            // Code blocks with language specification
+            markdown = markdown.replace(/```(\w+)?\s*([\s\S]*?)```/gim, function(match, language, code) {
+                const langClass = language ? `class="language-${language}"` : '';
+                return `<pre><code ${langClass}>${code.trim()}</code></pre>`;
+            });
+            
+            // Inline code
+            markdown = markdown.replace(/`(.*?)`/gim, '<code>$1</code>');
+            
+            // Tables
+            markdown = markdown.replace(/\n(\|.+\|)\n\|(?:\s*:?-+:?\s*\|)+\n((?:\|.+\|\n?)+)/gim, function(match, header, rows) {
+                const headerCells = header.split('|').slice(1, -1).map(cell => `<th>${cell.trim()}</th>`).join('');
+                const rowLines = rows.trim().split('\n');
+                const tableRows = rowLines.map(row => {
+                    const cells = row.split('|').slice(1, -1).map(cell => `<td>${cell.trim()}</td>`).join('');
+                    return `<tr>${cells}</tr>`;
+                }).join('');
+                
+                return `<table><thead><tr>${headerCells}</tr></thead><tbody>${tableRows}</tbody></table>`;
+            });
+            
+            return markdown;
+        }
+        
+        // Update preview function
+        function updatePreview() {
+            const input = document.getElementById('markdown-input').value;
+            const preview = document.getElementById('markdown-preview');
+            preview.innerHTML = parseMarkdown(input);
+            
+            // Re-run syntax highlighting
+            document.querySelectorAll('pre code').forEach((block) => {
+                hljs.highlightElement(block);
+            });
+        }
+        
+        // Format Markdown (basic formatting)
+        function formatMarkdown() {
+            const textarea = document.getElementById('markdown-input');
+            let content = textarea.value;
+            
+            // Add proper line breaks after headings
+            content = content.replace(/(#+ .*)\n([^#\n])/g, '$1\n\n$2');
+            
+            // Add proper line breaks after lists
+            content = content.replace(/(\* .*)\n([^*\n])/g, '$1\n\n$2');
+            
+            // Add proper line breaks after code blocks
+            content = content.replace(/(```.*?```)\n([^`\n])/gs, '$1\n\n$2');
+            
+            textarea.value = content;
+            updatePreview();
+        }
+        
+        // Word count function
+        function showWordCount() {
+            const content = document.getElementById('markdown-input').value;
+            const words = content.trim() ? content.trim().split(/\s+/).length : 0;
+            const characters = content.length;
+            const lines = content.split('\n').length;
+            
+            alert(`Word Count:\nWords: ${words}\nCharacters: ${characters}\nLines: ${lines}`);
+        }
+        
+        // Export as HTML
+        function exportAsHTML() {
+            const content = document.getElementById('markdown-preview').innerHTML;
+            const blob = new Blob([`<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Exported Markdown</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; line-height: 1.6; }
+        pre { background: #f4f4f4; padding: 15px; border-radius: 5px; overflow: auto; }
+        code { background: #f4f4f4; padding: 2px 5px; border-radius: 3px; }
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+        blockquote { border-left: 4px solid #ccc; margin: 0; padding-left: 16px; }
+    </style>
+</head>
+<body>
+    ${content}
+</body>
+</html>`], { type: 'text/html' });
+            
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'markdown-export.html';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+        
+        // Copy HTML to clipboard
+        function copyHTML() {
+            const content = document.getElementById('markdown-preview').innerHTML;
+            navigator.clipboard.writeText(content).then(() => {
+                alert('HTML copied to clipboard!');
+            }).catch(err => {
+                alert('Failed to copy HTML: ' + err);
+            });
+        }
+        
+        // Toggle fullscreen preview
+        function toggleFullscreen() {
+            const preview = document.getElementById('markdown-preview');
+            preview.classList.toggle('fullscreen-preview');
+        }
+        
+        // Initial update
+        updatePreview();
+        
+        // Event listeners
+        document.getElementById('markdown-input').addEventListener('input', updatePreview);
+        document.getElementById('clear-button').addEventListener('click', function() {
+            document.getElementById('markdown-input').value = '';
+            updatePreview();
+        });
+        
+        document.getElementById('example-button').addEventListener('click', function() {
+            document.getElementById('markdown-input').value = `# Welcome to Markdown Viewer
+
+## Features
+- **Real-time preview** of your Markdown
+- Supports all basic Markdown syntax
+- Clean, professional design
+- Syntax highlighting for code blocks
+- Export to HTML functionality
+
+### Code Example
+\`\`\`javascript
+function greet() {
+    console.log("Hello, Markdown!");
+    return "Welcome to NFNG PowerTool!";
+}
+\`\`\`
+
+### Formatting Tips
+*Italic* and **bold** text
+~~Strikethrough~~ and \`inline code\`
+
+> "Blockquotes are supported too! This is a great way to highlight important information."
+
+### Table Example
+| Feature | Status | Description |
+|---------|--------|-------------|
+| Real-time Preview | ✅ | Instant rendering |
+| Syntax Highlighting | ✅ | Code blocks with colors |
+| Export Options | ✅ | Save as HTML |
+| Mobile Friendly | ✅ | Responsive design |
+
+### Links and Images
+[NFNG PowerTool](https://nfng-powertool.com) - Your ultimate tool collection!
+
+![Markdown Logo](https://markdown-here.com/img/icon256.png)
+
+---
+
+**Enjoy using our Markdown Viewer!**`;
+            updatePreview();
+        });
+        
+        document.getElementById('export-button').addEventListener('click', exportAsHTML);
+        document.getElementById('copy-button').addEventListener('click', copyHTML);
+        document.getElementById('format-btn').addEventListener('click', formatMarkdown);
+        document.getElementById('word-count-btn').addEventListener('click', showWordCount);
+        document.getElementById('refresh-btn').addEventListener('click', updatePreview);
+        
+        // Theme toggle functionality
+        const themeToggle = document.getElementById('themeToggle');
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.querySelector('.nav-links');
+        
+        function toggleTheme() {
+            document.body.classList.toggle('dark-mode');
+            const themeIcon = themeToggle.querySelector('i');
+            
+            if (document.body.classList.contains('dark-mode')) {
+                themeIcon.classList.remove('fa-sun');
+                themeIcon.classList.add('fa-moon');
+                localStorage.setItem('theme', 'dark');
+            } else {
+                themeIcon.classList.remove('fa-moon');
+                themeIcon.classList.add('fa-sun');
+                localStorage.setItem('theme', 'light');
+            }
+        }
+        
+        function toggleMobileMenu() {
+            navLinks.classList.toggle('active');
+        }
+        
+        themeToggle.addEventListener('click', toggleTheme);
+        mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+        
+        // Check for saved theme preference
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'dark') {
+            document.body.classList.add('dark-mode');
+            themeToggle.querySelector('i').classList.remove('fa-sun');
+            themeToggle.querySelector('i').classList.add('fa-moon');
+        }
+        
+        // Focus on input when page loads
+        document.getElementById('markdown-input').focus();
+    </script>
+</body>
+</html>

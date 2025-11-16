@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Calculator - Scientific & Basic Math Tool | POWERtool</title>
+    <meta name="description" content="Free online calculator with scientific functions, memory operations, and beautiful dark/light themes. Perfect for students, engineers, and everyday calculations.">
+    <meta name="keywords" content="calculator, scientific calculator, math tool, online calculator, power tool, calculator app">
+    <meta name="author" content="POWERtool">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="Advanced Calculator - Scientific & Basic Math Tool">
+    <meta property="og:description" content="Free online calculator with scientific functions, memory operations, and beautiful themes.">
+    <meta property="og:type" content="website">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧮</text></svg>">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #0ea5a4;
+            --primary-dark: #0d9488;
+            --secondary: #f8fafc;
+            --text: #1f2937;
+            --text-light: #6b7280;
+            --border: #e5e7eb;
+            --bg: #ffffff;
+            --card-bg: #ffffff;
+            --display-bg: #f8fafc;
+            --button-bg: #ffffff;
+            --button-hover: #f9fafb;
+            --operator-bg: #f0fdfa;
+            --operator-hover: #ccfbf1;
+            --equals-bg: #0ea5a4;
+            --equals-hover: #0d9488;
+            --clear-bg: #fef2f2;
+            --clear-hover: #fee2e2;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --radius: 12px;
+        }
+
+        [data-theme="dark"] {
+            --primary: #0ea5a4;
+            --primary-dark: #0d9488;
+            --secondary: #1f2937;
+            --text: #f9fafb;
+            --text-light: #d1d5db;
+            --border: #374151;
+            --bg: #111827;
+            --card-bg: #1f2937;
+            --display-bg: #374151;
+            --button-bg: #1f2937;
+            --button-hover: #374151;
+            --operator-bg: #0f766e;
+            --operator-hover: #115e59;
+            --equals-bg: #0ea5a4;
+            --equals-hover: #0d9488;
+            --clear-bg: #7f1d1d;
+            --clear-hover: #991b1b;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, transform 0.1s ease;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 24px;
+            width: 100%;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo {
+            font-weight: 800;
+            font-size: 24px;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo i {
+            font-size: 1.5rem;
+        }
+
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            padding: 8px 16px;
+            background-color: var(--card-bg);
+            color: var(--primary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+        }
+
+        .back-button:hover {
+            background-color: var(--button-hover);
+            transform: translateY(-1px);
+        }
+
+        .theme-toggle {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 50px;
+            padding: 0.5rem;
+            cursor: pointer;
+            color: var(--text);
+            transition: all 0.3s ease;
+        }
+
+        .theme-toggle:hover {
+            background: var(--primary);
+            color: white;
+            transform: rotate(15deg);
+        }
+
+        /* Card */
+        .card {
+            background-color: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 24px;
+            margin-bottom: 32px;
+            border: 1px solid var(--border);
+        }
+
+        .tool-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .tool-title-section {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .tool-emoji {
+            font-size: 28px;
+        }
+
+        .tool-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .mode-toggle {
+            display: flex;
+            background: var(--secondary);
+            border-radius: 8px;
+            padding: 4px;
+            border: 1px solid var(--border);
+        }
+
+        .mode-btn {
+            padding: 6px 12px;
+            border: none;
+            background: transparent;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            color: var(--text-light);
+        }
+
+        .mode-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Calculator Display */
+        .calculator {
+            width: 100%;
+        }
+
+        .display {
+            background-color: var(--display-bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 16px;
+            text-align: right;
+            font-size: 24px;
+            font-weight: 600;
+            min-height: 100px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+        }
+
+        .memory-indicator {
+            font-size: 14px;
+            color: var(--primary);
+            margin-bottom: 8px;
+            min-height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 4px;
+        }
+
+        .previous-operand {
+            font-size: 16px;
+            color: var(--text-light);
+            min-height: 24px;
+            margin-bottom: 4px;
+        }
+
+        .current-operand {
+            font-size: 32px;
+            color: var(--text);
+            min-height: 38px;
+            word-break: break-all;
+        }
+
+        /* Buttons Grid */
+        .buttons-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+        }
+
+        .scientific-buttons {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .button {
+            padding: 16px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: 1px solid var(--border);
+            background-color: var(--button-bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            user-select: none;
+        }
+
+        .button:hover {
+            background-color: var(--button-hover);
+            transform: translateY(-2px);
+        }
+
+        .button:active {
+            transform: translateY(0);
+        }
+
+        .button.operator {
+            background-color: var(--operator-bg);
+            color: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .button.operator:hover {
+            background-color: var(--operator-hover);
+        }
+
+        .button.equals {
+            background-color: var(--equals-bg);
+            color: white;
+            border-color: var(--equals-bg);
+        }
+
+        .button.equals:hover {
+            background-color: var(--equals-hover);
+        }
+
+        .button.clear, .button.delete {
+            background-color: var(--clear-bg);
+            color: #ef4444;
+            border-color: #ef4444;
+        }
+
+        .button.clear:hover, .button.delete:hover {
+            background-color: var(--clear-hover);
+        }
+
+        .button.memory {
+            background-color: var(--secondary);
+            color: var(--text);
+            font-size: 14px;
+        }
+
+        .button.scientific {
+            background-color: var(--secondary);
+            color: var(--text);
+            font-size: 14px;
+        }
+
+        .span-two {
+            grid-column: span 2;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            color: var(--text-light);
+            margin-top: 20px;
+            font-size: 14px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 480px) {
+            .card {
+                padding: 16px;
+            }
+            
+            .button {
+                padding: 14px;
+                font-size: 16px;
+            }
+            
+            .scientific-buttons .button {
+                padding: 10px;
+                font-size: 14px;
+            }
+            
+            .display {
+                padding: 12px;
+                font-size: 20px;
+                min-height: 90px;
+            }
+            
+            .current-operand {
+                font-size: 24px;
+            }
+            
+            .header {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+            
+            .tool-header {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        @media (max-width: 350px) {
+            .buttons-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            
+            .scientific-buttons {
+                grid-template-columns: repeat(5, 1fr);
+            }
+            
+            .button {
+                padding: 12px 8px;
+                font-size: 14px;
+            }
+        }
+
+        /* Animation for button press */
+        @keyframes buttonPress {
+            0% { transform: scale(1); }
+            50% { transform: scale(0.95); }
+            100% { transform: scale(1); }
+        }
+
+        .button.pressed {
+            animation: buttonPress 0.1s ease;
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--primary);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            display: none;
+            z-index: 1000;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo-section">
+                <a href="index.html" class="back-button">
+                    <i class="fas fa-arrow-left"></i> Back
+                </a>
+                <div class="logo">
+                    <i class="fas fa-bolt"></i>
+                    POWERtool
+                </div>
+            </div>
+            <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+                <i class="fas fa-moon"></i>
+            </button>
+        </div>
+        
+        <!-- Calculator Card -->
+        <div class="card">
+            <div class="tool-header">
+                <div class="tool-title-section">
+                    <div class="tool-emoji">🧮</div>
+                    <h1 class="tool-title">Advanced Calculator</h1>
+                </div>
+                <div class="mode-toggle">
+                    <button class="mode-btn active" data-mode="basic">Basic</button>
+                    <button class="mode-btn" data-mode="scientific">Scientific</button>
+                </div>
+            </div>
+            
+            <div class="calculator">
+                <!-- Display -->
+                <div class="display">
+                    <div class="memory-indicator" id="memory-indicator"></div>
+                    <div class="previous-operand" id="previous-operand"></div>
+                    <div class="current-operand" id="current-operand">0</div>
+                </div>
+                
+                <!-- Scientific Buttons (Hidden by default) -->
+                <div class="scientific-buttons" id="scientific-buttons" style="display: none;">
+                    <button class="button scientific" data-operation="sin">sin</button>
+                    <button class="button scientific" data-operation="cos">cos</button>
+                    <button class="button scientific" data-operation="tan">tan</button>
+                    <button class="button scientific" data-operation="log">log</button>
+                    <button class="button scientific" data-operation="ln">ln</button>
+                    <button class="button scientific" data-operation="sqrt">√</button>
+                    <button class="button scientific" data-operation="pow">x²</button>
+                    <button class="button scientific" data-operation="pow3">x³</button>
+                    <button class="button scientific" data-operation="powY">x^y</button>
+                    <button class="button scientific" data-operation="pi">π</button>
+                </div>
+                
+                <!-- Memory Buttons -->
+                <div class="buttons-grid" style="margin-bottom: 8px;">
+                    <button class="button memory" data-action="mc">MC</button>
+                    <button class="button memory" data-action="mr">MR</button>
+                    <button class="button memory" data-action="m-plus">M+</button>
+                    <button class="button memory" data-action="m-minus">M-</button>
+                    <button class="button memory" data-action="ms">MS</button>
+                </div>
+                
+                <!-- Main Buttons Grid -->
+                <div class="buttons-grid">
+                    <button class="button clear" data-action="clear">AC</button>
+                    <button class="button delete" data-action="delete">DEL</button>
+                    <button class="button operator" data-operation="%">%</button>
+                    <button class="button operator" data-operation="÷">÷</button>
+                    
+                    <button class="button" data-number="7">7</button>
+                    <button class="button" data-number="8">8</button>
+                    <button class="button" data-number="9">9</button>
+                    <button class="button operator" data-operation="*">×</button>
+                    
+                    <button class="button" data-number="4">4</button>
+                    <button class="button" data-number="5">5</button>
+                    <button class="button" data-number="6">6</button>
+                    <button class="button operator" data-operation="-">−</button>
+                    
+                    <button class="button" data-number="1">1</button>
+                    <button class="button" data-number="2">2</button>
+                    <button class="button" data-number="3">3</button>
+                    <button class="button operator" data-operation="+">+</button>
+                    
+                    <button class="button" data-number="0">0</button>
+                    <button class="button" data-number=".">.</button>
+                    <button class="button operator" data-operation="+/-">±</button>
+                    <button class="button equals" data-action="equals">=</button>
+                </div>
+            </div>
+        </div>
+        
+        <footer class="footer">
+            <p>POWERtool © 2025 - Your All-in-One Online Tool Suite</p>
+        </footer>
+        
+        <!-- Notification -->
+        <div class="notification" id="notification"></div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // DOM elements
+            const previousOperandElement = document.getElementById('previous-operand');
+            const currentOperandElement = document.getElementById('current-operand');
+            const memoryIndicator = document.getElementById('memory-indicator');
+            const buttons = document.querySelectorAll('.button');
+            const themeToggle = document.getElementById('theme-toggle');
+            const modeButtons = document.querySelectorAll('.mode-btn');
+            const scientificButtons = document.getElementById('scientific-buttons');
+            const notification = document.getElementById('notification');
+            
+            // Calculator state
+            let currentOperand = '0';
+            let previousOperand = '';
+            let operation = undefined;
+            let shouldResetScreen = false;
+            let memoryValue = 0;
+            let isScientificMode = false;
+            
+            // Load theme preference
+            loadTheme();
+            
+            // Update display
+            function updateDisplay() {
+                currentOperandElement.textContent = currentOperand;
+                if (operation != null) {
+                    previousOperandElement.textContent = `${previousOperand} ${getOperationSymbol(operation)}`;
+                } else {
+                    previousOperandElement.textContent = '';
+                }
+                
+                // Update memory indicator
+                if (memoryValue !== 0) {
+                    memoryIndicator.innerHTML = `<i class="fas fa-memory"></i> M: ${memoryValue}`;
+                } else {
+                    memoryIndicator.textContent = '';
+                }
+            }
+            
+            // Get symbol for operation
+            function getOperationSymbol(operation) {
+                switch(operation) {
+                    case '+': return '+';
+                    case '-': return '−';
+                    case '*': return '×';
+                    case '÷': return '÷';
+                    case '%': return '%';
+                    default: return operation;
+                }
+            }
+            
+            // Add number
+            function appendNumber(number) {
+                if (shouldResetScreen) {
+                    resetCalculator();
+                }
+                
+                if (number === '.' && currentOperand.includes('.')) return;
+                if (currentOperand === '0' && number !== '.') {
+                    currentOperand = number;
+                } else {
+                    currentOperand += number;
+                }
+            }
+            
+            // Choose operation
+            function chooseOperation(op) {
+                if (currentOperand === '') return;
+                if (previousOperand !== '') {
+                    compute();
+                }
+                
+                operation = op;
+                previousOperand = currentOperand;
+                currentOperand = '';
+            }
+            
+            // Compute calculation
+            function compute() {
+                let computation;
+                const prev = parseFloat(previousOperand);
+                const current = parseFloat(currentOperand);
+                
+                if (isNaN(prev) || isNaN(current)) return;
+                
+                switch (operation) {
+                    case '+':
+                        computation = prev + current;
+                        break;
+                    case '-':
+                        computation = prev - current;
+                        break;
+                    case '*':
+                        computation = prev * current;
+                        break;
+                    case '÷':
+                        if (current === 0) {
+                            computation = 'Error';
+                        } else {
+                            computation = prev / current;
+                        }
+                        break;
+                    case '%':
+                        computation = prev % current;
+                        break;
+                    default:
+                        return;
+                }
+                
+                currentOperand = computation.toString();
+                operation = undefined;
+                previousOperand = '';
+                shouldResetScreen = true;
+            }
+            
+            // Scientific functions
+            function computeScientific(func) {
+                const current = parseFloat(currentOperand);
+                
+                if (isNaN(current)) return;
+                
+                switch (func) {
+                    case 'sin':
+                        currentOperand = Math.sin(current * Math.PI / 180).toString();
+                        break;
+                    case 'cos':
+                        currentOperand = Math.cos(current * Math.PI / 180).toString();
+                        break;
+                    case 'tan':
+                        currentOperand = Math.tan(current * Math.PI / 180).toString();
+                        break;
+                    case 'log':
+                        if (current <= 0) {
+                            currentOperand = 'Error';
+                        } else {
+                            currentOperand = Math.log10(current).toString();
+                        }
+                        break;
+                    case 'ln':
+                        if (current <= 0) {
+                            currentOperand = 'Error';
+                        } else {
+                            currentOperand = Math.log(current).toString();
+                        }
+                        break;
+                    case 'sqrt':
+                        if (current < 0) {
+                            currentOperand = 'Error';
+                        } else {
+                            currentOperand = Math.sqrt(current).toString();
+                        }
+                        break;
+                    case 'pow':
+                        currentOperand = Math.pow(current, 2).toString();
+                        break;
+                    case 'pow3':
+                        currentOperand = Math.pow(current, 3).toString();
+                        break;
+                    case 'pi':
+                        currentOperand = Math.PI.toString();
+                        break;
+                }
+                
+                shouldResetScreen = true;
+            }
+            
+            // Reset calculator
+            function resetCalculator() {
+                currentOperand = '0';
+                previousOperand = '';
+                operation = undefined;
+                shouldResetScreen = false;
+            }
+            
+            // Delete last character
+            function deleteNumber() {
+                if (shouldResetScreen) {
+                    resetCalculator();
+                    return;
+                }
+                
+                if (currentOperand.length === 1) {
+                    currentOperand = '0';
+                } else {
+                    currentOperand = currentOperand.slice(0, -1);
+                }
+            }
+            
+            // Toggle positive/negative
+            function toggleSign() {
+                if (currentOperand === '0') return;
+                
+                if (currentOperand.startsWith('-')) {
+                    currentOperand = currentOperand.substring(1);
+                } else {
+                    currentOperand = '-' + currentOperand;
+                }
+            }
+            
+            // Memory functions
+            function memoryClear() {
+                memoryValue = 0;
+                showNotification('Memory cleared');
+            }
+            
+            function memoryRecall() {
+                currentOperand = memoryValue.toString();
+                shouldResetScreen = true;
+                showNotification('Memory recalled');
+            }
+            
+            function memoryAdd() {
+                const current = parseFloat(currentOperand);
+                if (!isNaN(current)) {
+                    memoryValue += current;
+                    showNotification('Added to memory');
+                }
+            }
+            
+            function memorySubtract() {
+                const current = parseFloat(currentOperand);
+                if (!isNaN(current)) {
+                    memoryValue -= current;
+                    showNotification('Subtracted from memory');
+                }
+            }
+            
+            function memoryStore() {
+                const current = parseFloat(currentOperand);
+                if (!isNaN(current)) {
+                    memoryValue = current;
+                    showNotification('Stored in memory');
+                shouldResetScreen = true;
+                updateDisplay();
+                setTimeout(() => {
+                    resetCalculator();
+                    updateDisplay();
+                }, 100);
+            }
+            }
+            
+            // Show notification
+            function showNotification(message) {
+                notification.textContent = message;
+                notification.style.display = 'block';
+                setTimeout(() => {
+                    notification.style.display = 'none';
+                }, 2000);
+            }
+            
+            // Theme functionality
+            function loadTheme() {
+                const savedTheme = localStorage.getItem('calculator-theme') || 'light';
+                document.documentElement.setAttribute('data-theme', savedTheme);
+                updateThemeIcon(savedTheme);
+            }
+            
+            function toggleTheme() {
+                const currentTheme = document.documentElement.getAttribute('data-theme');
+                const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+                
+                document.documentElement.setAttribute('data-theme', newTheme);
+                localStorage.setItem('calculator-theme', newTheme);
+                updateThemeIcon(newTheme);
+            }
+            
+            function updateThemeIcon(theme) {
+                const icon = themeToggle.querySelector('i');
+                icon.className = theme === 'light' ? 'fas fa-moon' : 'fas fa-sun';
+            }
+            
+            // Mode toggle
+            function toggleMode(mode) {
+                isScientificMode = mode === 'scientific';
+                scientificButtons.style.display = isScientificMode ? 'grid' : 'none';
+                
+                modeButtons.forEach(btn => {
+                    btn.classList.toggle('active', btn.dataset.mode === mode);
+                });
+                
+                showNotification(`${mode === 'scientific' ? 'Scientific' : 'Basic'} mode activated`);
+            }
+            
+            // Handle button clicks
+            buttons.forEach(button => {
+                button.addEventListener('click', (e) => {
+                    // Add press animation
+                    e.target.classList.add('pressed');
+                    setTimeout(() => {
+                        e.target.classList.remove('pressed');
+                    }, 100);
+                    
+                    if (button.dataset.number) {
+                        appendNumber(button.dataset.number);
+                        updateDisplay();
+                    } else if (button.dataset.operation) {
+                        if (['sin', 'cos', 'tan', 'log', 'ln', 'sqrt', 'pow', 'pow3', 'pi'].includes(button.dataset.operation)) {
+                            computeScientific(button.dataset.operation);
+                            updateDisplay();
+                        } else if (button.dataset.operation === '+/-') {
+                            toggleSign();
+                            updateDisplay();
+                        } else {
+                            chooseOperation(button.dataset.operation);
+                            updateDisplay();
+                        }
+                    } else if (button.dataset.action === 'equals') {
+                        compute();
+                        updateDisplay();
+                    } else if (button.dataset.action === 'clear') {
+                        resetCalculator();
+                        updateDisplay();
+                    } else if (button.dataset.action === 'delete') {
+                        deleteNumber();
+                        updateDisplay();
+                    } else if (button.dataset.action.startsWith('m-')) {
+                        // Memory functions
+                        switch(button.dataset.action) {
+                            case 'mc': memoryClear(); break;
+                            case 'mr': memoryRecall(); break;
+                            case 'm-plus': memoryAdd(); break;
+                            case 'm-minus': memorySubtract(); break;
+                            case 'ms': memoryStore(); break;
+                        }
+                        updateDisplay();
+                    }
+                });
+            });
+            
+            // Mode toggle event listeners
+            modeButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    toggleMode(button.dataset.mode);
+                });
+            });
+            
+            // Theme toggle
+            themeToggle.addEventListener('click', toggleTheme);
+            
+            // Keyboard support
+            document.addEventListener('keydown', (e) => {
+                // Prevent default for calculator keys
+                if (/[0-9+\-*/.=]|Enter|Backspace|Delete|Escape/.test(e.key)) {
+                    e.preventDefault();
+                }
+                
+                // Map keys to calculator functions
+                if (e.key >= '0' && e.key <= '9') {
+                    appendNumber(e.key);
+                    updateDisplay();
+                } else if (e.key === '.') {
+                    appendNumber('.');
+                    updateDisplay();
+                } else if (e.key === '+') {
+                    chooseOperation('+');
+                    updateDisplay();
+                } else if (e.key === '-') {
+                    chooseOperation('-');
+                    updateDisplay();
+                } else if (e.key === '*') {
+                    chooseOperation('*');
+                    updateDisplay();
+                } else if (e.key === '/') {
+                    chooseOperation('÷');
+                    updateDisplay();
+                } else if (e.key === 'Enter' || e.key === '=') {
+                    compute();
+                    updateDisplay();
+                } else if (e.key === 'Escape' || e.key === 'Delete') {
+                    resetCalculator();
+                    updateDisplay();
+                } else if (e.key === 'Backspace') {
+                    deleteNumber();
+                    updateDisplay();
+                } else if (e.key === '%') {
+                    chooseOperation('%');
+                    updateDisplay();
+                }
+            });
+            
+            // Initialize display
+            updateDisplay();
+        });
+    </script>
+</body>
+</html>

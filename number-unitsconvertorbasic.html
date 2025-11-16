@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Number Converter - POWERtool</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        body {
+            background-color: #f9fafb;
+            color: #1f2937;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: #0ea5a4;
+            margin-right: 12px;
+        }
+        
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            padding: 8px 16px;
+            background-color: white;
+            color: #0ea5a4;
+            border: 1px solid #0ea5a4;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            margin-right: auto;
+        }
+        
+        .back-btn:hover {
+            background-color: #f0fdfa;
+        }
+        
+        .tool-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            padding: 32px;
+            margin-bottom: 32px;
+        }
+        
+        .tool-header {
+            margin-bottom: 24px;
+        }
+        
+        .tool-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: #0ea5a4;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .tool-title span {
+            margin-right: 12px;
+            font-size: 32px;
+        }
+        
+        .tool-description {
+            color: #64748b;
+            font-size: 16px;
+        }
+        
+        .conversion-type {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+        
+        .conv-btn {
+            padding: 10px 20px;
+            background-color: white;
+            color: #0ea5a4;
+            border: 1px solid #0ea5a4;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .conv-btn.active {
+            background-color: #0ea5a4;
+            color: white;
+        }
+        
+        .conv-btn:hover {
+            background-color: #f0fdfa;
+        }
+        
+        .conv-btn.active:hover {
+            background-color: #0d9488;
+        }
+        
+        .converter {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+        
+        .input-group {
+            margin-bottom: 16px;
+        }
+        
+        .input-label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #374151;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+        
+        .result-box {
+            background-color: #f0fdfa;
+            border: 1px solid #0ea5a4;
+            border-radius: 8px;
+            padding: 16px;
+            margin-top: 8px;
+            min-height: 52px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .conversion-formula {
+            margin-top: 24px;
+            padding: 16px;
+            background-color: #f8fafc;
+            border-radius: 8px;
+            font-size: 14px;
+            color: #64748b;
+        }
+        
+        footer {
+            text-align: center;
+            color: #64748b;
+            padding: 24px 0;
+            margin-top: auto;
+        }
+        
+        @media (max-width: 768px) {
+            .converter {
+                grid-template-columns: 1fr;
+            }
+            
+            .tool-card {
+                padding: 24px;
+            }
+            
+            .conversion-type {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <a href="index.html" class="back-btn">← Back</a>
+            <div class="logo">POWERtool</div>
+        </header>
+        
+        <main>
+            <div class="tool-card">
+                <div class="tool-header">
+                    <h1 class="tool-title"><span>🔢</span> Number Converter</h1>
+                    <p class="tool-description">Convert between different units of length, weight, temperature, and more</p>
+                </div>
+                
+                <div class="conversion-type">
+                    <button class="conv-btn active" data-type="length">Length</button>
+                    <button class="conv-btn" data-type="weight">Weight</button>
+                    <button class="conv-btn" data-type="temperature">Temperature</button>
+                    <button class="conv-btn" data-type="area">Area</button>
+                    <button class="conv-btn" data-type="volume">Volume</button>
+                </div>
+                
+                <div class="converter">
+                    <div class="input-group">
+                        <label class="input-label">From</label>
+                        <input type="number" id="from-value" value="1" step="any">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label class="input-label">To</label>
+                        <div class="result-box" id="result">1</div>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label class="input-label">From Unit</label>
+                        <select id="from-unit"></select>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label class="input-label">To Unit</label>
+                        <select id="to-unit"></select>
+                    </div>
+                </div>
+                
+                <div class="conversion-formula" id="formula">
+                    Conversion formula will appear here
+                </div>
+            </div>
+        </main>
+        
+        <footer>
+            <p>POWERtool © 2025</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Conversion factors and units
+            const conversionData = {
+                length: {
+                    units: ['Meter', 'Kilometer', 'Centimeter', 'Millimeter', 'Mile', 'Yard', 'Foot', 'Inch'],
+                    factors: {
+                        Meter: 1,
+                        Kilometer: 0.001,
+                        Centimeter: 100,
+                        Millimeter: 1000,
+                        Mile: 0.000621371,
+                        Yard: 1.09361,
+                        Foot: 3.28084,
+                        Inch: 39.3701
+                    },
+                    formulas: {
+                        Meter: {
+                            Kilometer: value => value * 0.001,
+                            Centimeter: value => value * 100,
+                            Millimeter: value => value * 1000,
+                            Mile: value => value * 0.000621371,
+                            Yard: value => value * 1.09361,
+                            Foot: value => value * 3.28084,
+                            Inch: value => value * 39.3701
+                        }
+                    }
+                },
+                weight: {
+                    units: ['Kilogram', 'Gram', 'Milligram', 'Pound', 'Ounce', 'Ton'],
+                    factors: {
+                        Kilogram: 1,
+                        Gram: 1000,
+                        Milligram: 1000000,
+                        Pound: 2.20462,
+                        Ounce: 35.274,
+                        Ton: 0.00110231
+                    }
+                },
+                temperature: {
+                    units: ['Celsius', 'Fahrenheit', 'Kelvin'],
+                    formulas: {
+                        Celsius: {
+                            Fahrenheit: value => (value * 9/5) + 32,
+                            Kelvin: value => value + 273.15
+                        },
+                        Fahrenheit: {
+                            Celsius: value => (value - 32) * 5/9,
+                            Kelvin: value => (value - 32) * 5/9 + 273.15
+                        },
+                        Kelvin: {
+                            Celsius: value => value - 273.15,
+                            Fahrenheit: value => (value - 273.15) * 9/5 + 32
+                        }
+                    }
+                },
+                area: {
+                    units: ['Square Meter', 'Square Kilometer', 'Square Mile', 'Square Yard', 'Square Foot', 'Acre', 'Hectare'],
+                    factors: {
+                        'Square Meter': 1,
+                        'Square Kilometer': 0.000001,
+                        'Square Mile': 3.861e-7,
+                        'Square Yard': 1.19599,
+                        'Square Foot': 10.7639,
+                        'Acre': 0.000247105,
+                        'Hectare': 0.0001
+                    }
+                },
+                volume: {
+                    units: ['Cubic Meter', 'Liter', 'Milliliter', 'Gallon', 'Quart', 'Pint', 'Cup', 'Fluid Ounce'],
+                    factors: {
+                        'Cubic Meter': 1,
+                        'Liter': 1000,
+                        'Milliliter': 1000000,
+                        'Gallon': 264.172,
+                        'Quart': 1056.69,
+                        'Pint': 2113.38,
+                        'Cup': 4226.75,
+                        'Fluid Ounce': 33814
+                    }
+                }
+            };
+            
+            let currentType = 'length';
+            const fromValue = document.getElementById('from-value');
+            const fromUnit = document.getElementById('from-unit');
+            const toUnit = document.getElementById('to-unit');
+            const result = document.getElementById('result');
+            const formula = document.getElementById('formula');
+            const convBtns = document.querySelectorAll('.conv-btn');
+            
+            // Initialize units
+            updateUnits();
+            
+            // Add event listeners
+            fromValue.addEventListener('input', convert);
+            fromUnit.addEventListener('change', convert);
+            toUnit.addEventListener('change', convert);
+            
+            convBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    convBtns.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    currentType = this.dataset.type;
+                    updateUnits();
+                    convert();
+                });
+            });
+            
+            function updateUnits() {
+                // Clear existing options
+                fromUnit.innerHTML = '';
+                toUnit.innerHTML = '';
+                
+                // Add new options
+                conversionData[currentType].units.forEach(unit => {
+                    const fromOption = document.createElement('option');
+                    fromOption.value = unit;
+                    fromOption.textContent = unit;
+                    
+                    const toOption = document.createElement('option');
+                    toOption.value = unit;
+                    toOption.textContent = unit;
+                    
+                    fromUnit.appendChild(fromOption);
+                    toUnit.appendChild(toOption);
+                });
+                
+                // Set default "to" unit to the second option
+                if (conversionData[currentType].units.length > 1) {
+                    toUnit.selectedIndex = 1;
+                }
+                
+                convert();
+            }
+            
+            function convert() {
+                const value = parseFloat(fromValue.value);
+                const fromUnitVal = fromUnit.value;
+                const toUnitVal = toUnit.value;
+                
+                if (isNaN(value)) {
+                    result.textContent = 'Please enter a valid number';
+                    return;
+                }
+                
+                let convertedValue;
+                
+                // Special handling for temperature
+                if (currentType === 'temperature') {
+                    if (fromUnitVal === toUnitVal) {
+                        convertedValue = value;
+                    } else {
+                        convertedValue = conversionData.temperature.formulas[fromUnitVal][toUnitVal](value);
+                    }
+                    formula.textContent = `${value}° ${fromUnitVal} = ${convertedValue.toFixed(6)}° ${toUnitVal}`;
+                } 
+                // Standard conversion for other types
+                else {
+                    // Convert to base unit first
+                    const baseValue = value / conversionData[currentType].factors[fromUnitVal];
+                    // Convert from base unit to target unit
+                    convertedValue = baseValue * conversionData[currentType].factors[toUnitVal];
+                    
+                    formula.textContent = `Formula: ${value} ${fromUnitVal} × (${conversionData[currentType].factors[toUnitVal]} / ${conversionData[currentType].factors[fromUnitVal]}) = ${convertedValue.toFixed(6)} ${toUnitVal}`;
+                }
+                
+                result.textContent = convertedValue.toFixed(6);
+            }
+            
+            // Initial conversion
+            convert();
+        });
+    </script>
+</body>
+</html>

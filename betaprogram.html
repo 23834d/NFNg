@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join Beta Program - Just ₹15 for Students | NFNG PowerTool</title>
+    <meta name="description" content="Special student offer! Join NFNG PowerTool Beta Program for only ₹15. Get early access to new tools, exclusive features, and shape our development.">
+    <style>
+        :root {
+            --primary: #0ea5a4;
+            --primary-light: #6ee7e7;
+            --secondary: #0c8f8b;
+            --accent: #ff6a3d;
+            --dark: #0f172a;
+            --light: #f8fafc;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        /* Student Hero Section */
+        .student-hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 150px 0 80px;
+            text-align: center;
+            margin-top: 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .student-badge {
+            background: #ff6a3d;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            display: inline-block;
+            margin-bottom: 20px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .student-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            font-weight: 800;
+        }
+
+        .student-hero p {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .price-comparison {
+            background: rgba(255,255,255,0.2);
+            padding: 20px;
+            border-radius: 15px;
+            display: inline-block;
+            margin-bottom: 30px;
+            backdrop-filter: blur(10px);
+        }
+
+        .original-price {
+            text-decoration: line-through;
+            opacity: 0.7;
+            font-size: 1.2rem;
+        }
+
+        .student-price {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #ffeb3b;
+            margin: 0 15px;
+        }
+
+        .price-note {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            margin-top: 10px;
+        }
+
+        /* Why Join Section */
+        .why-join {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .reasons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .reason-card {
+            text-align: center;
+            padding: 40px 30px;
+            border-radius: 15px;
+            background: var(--light);
+            transition: transform 0.3s ease;
+        }
+
+        .reason-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .reason-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            color: white;
+            font-size: 2rem;
+        }
+
+        .reason-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+
+        /* Payment Section */
+        .payment-section {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .payment-container {
+            max-width: 500px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.1);
+            padding: 50px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .student-benefits {
+            text-align: left;
+            margin: 30px 0;
+        }
+
+        .student-benefits li {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+        }
+
+        .razorpay-btn {
+            background: #ffeb3b;
+            color: #333;
+            border: none;
+            padding: 18px 40px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .razorpay-btn:hover {
+            transform: translateY(-5px);
+            background: #ffd600;
+        }
+
+        .money-back {
+            background: rgba(255,255,255,0.2);
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            font-size: 0.9rem;
+        }
+
+        /* Student Testimonials */
+        .student-testimonials {
+            padding: 80px 0;
+            background: var(--light);
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .testimonial-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        .testimonial-card.student {
+            border-left: 5px solid #ff6a3d;
+        }
+
+        .student-tag {
+            background: #ff6a3d;
+            color: white;
+            padding: 3px 10px;
+            border-radius: 10px;
+            font-size: 0.7rem;
+            position: absolute;
+            top: 15px;
+            right: 15px;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+            color: var(--dark);
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+        }
+
+        /* FAQ Section */
+        .faq {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .faq-item {
+            background: var(--light);
+            margin-bottom: 15px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .faq-question {
+            padding: 20px;
+            background: var(--primary);
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .faq-answer {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+        }
+
+        .faq-answer.active {
+            padding: 20px;
+            max-height: 200px;
+        }
+
+        /* CTA Section */
+        .final-cta {
+            background: linear-gradient(135deg, #ff6a3d 0%, #ff8a65 100%);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .final-cta h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .urgency-badge {
+            background: rgba(255,255,255,0.2);
+            padding: 10px 20px;
+            border-radius: 20px;
+            display: inline-block;
+            margin: 20px 0;
+            font-weight: 600;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 50px 0 30px;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .student-hero h1 {
+                font-size: 2rem;
+            }
+            
+            .payment-container {
+                padding: 30px 20px;
+            }
+            
+            .price-comparison {
+                padding: 15px;
+            }
+            
+            .student-price {
+                font-size: 2rem;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-bolt"></i>
+                NFNG PowerTool
+            </a>
+            <a href="index.html" style="color: var(--primary); text-decoration: none; font-weight: 600;">
+                <i class="fas fa-arrow-left"></i> Back to Tools
+            </a>
+        </div>
+    </header>
+
+    <!-- Student Hero Section -->
+    <section class="student-hero">
+        <div class="container">
+            <div class="student-badge">
+                <i class="fas fa-graduation-cap"></i> SPECIAL STUDENT OFFER
+            </div>
+            <h1>Join Our Exclusive Beta Program</h1>
+            <p>Get behind-the-scenes access to new tools and features before anyone else. Perfect for students who love technology!</p>
+            
+            <div class="price-comparison">
+                <span class="original-price">₹99</span>
+                <span class="student-price">Just ₹15</span>
+                <div class="price-note">One-time payment • Lifetime access</div>
+            </div>
+            
+            <div style="margin-bottom: 30px;">
+                <div style="display: flex; justify-content: center; gap: 15px; flex-wrap: wrap;">
+                    <span><i class="fas fa-check"></i> Early Access</span>
+                    <span><i class="fas fa-check"></i> Exclusive Features</span>
+                    <span><i class="fas fa-check"></i> Direct Influence</span>
+                    <span><i class="fas fa-check"></i> Special Badges</span>
+                </div>
+            </div>
+            
+            <a href="#payment" class="razorpay-btn">
+                <i class="fas fa-rocket"></i>
+                Join Now - ₹15 Only
+            </a>
+        </div>
+    </section>
+
+    <!-- Why Join Section -->
+    <section class="why-join">
+        <div class="container">
+            <h2 style="text-align: center; font-size: 2.5rem; margin-bottom: 20px;">Why Students Love Our Beta Program</h2>
+            <p style="text-align: center; font-size: 1.2rem; color: var(--gray); max-width: 800px; margin: 0 auto 50px;">
+                Perfect for tech enthusiasts, computer science students, and anyone who wants to be at the forefront of digital tools
+            </p>
+            
+            <div class="reasons-grid">
+                <div class="reason-card">
+                    <div class="reason-icon">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <h3>Build Your Portfolio</h3>
+                    <p>Gain experience with cutting-edge tools and add beta testing experience to your resume</p>
+                </div>
+                
+                <div class="reason-card">
+                    <div class="reason-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Join Tech Community</h3>
+                    <p>Connect with other students and professionals passionate about technology and innovation</p>
+                </div>
+                
+                <div class="reason-card">
+                    <div class="reason-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3>Stay Ahead</h3>
+                    <p>Access tools months before public release and learn about upcoming tech trends</p>
+                </div>
+                
+                <div class="reason-card">
+                    <div class="reason-icon">
+                        <i class="fas fa-gem"></i>
+                    </div>
+                    <h3>Exclusive Perks</h3>
+                    <p>Get special badges, recognition, and opportunities to shape future tools</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Payment Section -->
+    <section class="payment-section" id="payment">
+        <div class="container">
+            <h2 style="margin-bottom: 10px;">Ready to Join?</h2>
+            <p style="margin-bottom: 30px; opacity: 0.9;">One-time payment of ₹15 for lifetime beta access</p>
+            
+            <div class="payment-container">
+                <h3 style="margin-bottom: 30px;">Student Beta Program</h3>
+                
+                <div class="student-benefits">
+                    <li><i class="fas fa-check"></i> Early access to all new tools (2-3 per month)</li>
+                    <li><i class="fas fa-check"></i> Beta-only exclusive features</li>
+                    <li><i class="fas fa-check"></i> Direct chat with developers</li>
+                    <li><i class="fas fa-check"></i> Special "Beta Tester" badge on profile</li>
+                    <li><i class="fas fa-check"></i> Private community access</li>
+                    <li><i class="fas fa-check"></i> Influence tool development</li>
+                    <li><i class="fas fa-check"></i> Lifetime access - no renewal fees</li>
+                </div>
+
+                <!-- Razorpay Payment Button -->
+                <a href="https://rzp.io/rzp/DsHZSrS" class="razorpay-btn">
+                    <i class="fas fa-lock"></i>
+                    Pay ₹15 with Razorpay
+                </a>
+                
+                <div class="money-back">
+                    <i class="fas fa-shield-alt"></i>
+                    <strong>100% Safe Payment</strong> - Processed securely by Razorpay
+                </div>
+                
+                <p style="margin-top: 20px; font-size: 0.9rem; opacity: 0.8;">
+                    <i class="fas fa-info-circle"></i>
+                    All regular tools remain completely free. This is only for beta program access.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Student Testimonials -->
+    <section class="student-testimonials">
+        <div class="container">
+            <h2 style="text-align: center; font-size: 2.5rem; margin-bottom: 20px;">What Student Beta Testers Say</h2>
+            <p style="text-align: center; color: var(--gray); margin-bottom: 50px;">
+                Join hundreds of students who are already part of our exclusive beta community
+            </p>
+            
+            <div class="testimonial-grid">
+                <div class="testimonial-card student">
+                    <div class="student-tag">Computer Science</div>
+                    <p class="testimonial-text">"The beta program helped me understand real-world tool development. I've added this experience to my resume and already got internship offers!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">AK</div>
+                        <div>
+                            <strong>Amit Kumar</strong>
+                            <div>BTech Student</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card student">
+                    <div class="student-tag">Design Student</div>
+                    <p class="testimonial-text">"As a design student, getting early access to image tools has been incredible. I use them for all my college projects now!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">PS</div>
+                        <div>
+                            <strong>Priya Sharma</strong>
+                            <div>Design Student</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card student">
+                    <div class="student-tag">MBA Student</div>
+                    <p class="testimonial-text">"The business tools in beta have helped me with case studies and presentations. Best ₹15 I've spent as a student!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">RS</div>
+                        <div>
+                            <strong>Rohan Singh</strong>
+                            <div>MBA Student</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq">
+        <div class="container">
+            <h2 style="text-align: center; font-size: 2.5rem; margin-bottom: 50px;">Frequently Asked Questions</h2>
+            
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    Will I still have access to all the free tools?
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <strong>Yes, absolutely!</strong> All 44+ tools remain completely free for everyone. The beta program gives you additional early access to new tools and exclusive features.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    Is this really just ₹15 forever?
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    Yes! This is a one-time payment of ₹15 for lifetime access to the beta program. No hidden fees, no recurring charges, no renewal payments.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    What if I'm not a student? Can I still join?
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    Of course! While we offer special student pricing, anyone can join the beta program. The ₹15 price is available to everyone who wants to support our development.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    How often will I get new tools to test?
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    We release 2-3 new tools to beta testers every month. You'll always be the first to try our latest creations and your feedback will help shape them.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="final-cta">
+        <div class="container">
+            <h2>Don't Miss This Opportunity!</h2>
+            <p style="font-size: 1.2rem; margin-bottom: 30px; opacity: 0.9;">
+                Join hundreds of students and tech enthusiasts in our exclusive beta program
+            </p>
+            
+            <div class="urgency-badge">
+                <i class="fas fa-clock"></i> Limited time student pricing - ₹15 only
+            </div>
+            
+            <a href="https://rzp.io/rzp/DsHZSrS" class="razorpay-btn" style="background: #333; color: white;">
+                <i class="fas fa-rocket"></i>
+                Join Beta Program Now - ₹15
+            </a>
+            
+            <p style="margin-top: 20px; opacity: 0.8;">
+                <i class="fas fa-lock"></i> Secure payment • One-time fee • Lifetime access
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 NFNG PowerTool. All rights reserved.</p>
+            <p style="margin-top: 10px; opacity: 0.7; font-size: 0.9rem;">
+                All regular tools remain completely free forever. Beta program is optional.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        function toggleFAQ(element) {
+            const answer = element.nextElementSibling;
+            const icon = element.querySelector('i');
+            
+            answer.classList.toggle('active');
+            icon.classList.toggle('fa-chevron-down');
+            icon.classList.toggle('fa-chevron-up');
+        }
+
+        // Add some interactive elements
+        document.addEventListener('DOMContentLoaded', function() {
+            // Countdown timer for urgency (optional)
+            const urgencyBadge = document.querySelector('.urgency-badge');
+            if (urgencyBadge) {
+                setInterval(() => {
+                    urgencyBadge.style.transform = 'scale(1.05)';
+                    setTimeout(() => {
+                        urgencyBadge.style.transform = 'scale(1)';
+                    }, 500);
+                }, 3000);
+            }
+        });
+
+        // Google AdSense
+        (adsbygoogle = window.adsbygoogle || []).push({});
+    </script>
+
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+</body>
+</html>

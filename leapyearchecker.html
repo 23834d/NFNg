@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leap Year Checker - NFNG PowerTool | Free Online Tool</title>
+    <meta name="description" content="Free Leap Year Checker - Check if any year is a leap year according to Gregorian calendar rules. Learn about leap year calculations and see upcoming leap years.">
+    <meta name="keywords" content="leap year checker, leap year calculator, is leap year, leap year rules, gregorian calendar, year calculator">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0ea5a4;
+            --primary-light: #6ee7e7;
+            --secondary: #0c8f8b;
+            --accent: #ff6a3d;
+            --dark: #0f172a;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --gray-light: #e2e8f0;
+            --success: #10b981;
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --card-shadow: 0 10px 25px rgba(2, 6, 23, 0.1);
+            --glass-bg: rgba(255, 255, 255, 0.25);
+            --glass-border: rgba(255, 255, 255, 0.18);
+            --transition: all 0.3s ease;
+        }
+
+        .dark-mode {
+            --primary: #6ee7e7;
+            --primary-light: #0ea5a4;
+            --secondary: #0c8f8b;
+            --accent: #ff6a3d;
+            --dark: #f8fafc;
+            --light: #0f172a;
+            --gray: #94a3b8;
+            --gray-light: #1e293b;
+            --card-bg: rgba(15, 23, 42, 0.95);
+            --card-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            --glass-bg: rgba(15, 23, 42, 0.5);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            color: var(--dark);
+            line-height: 1.6;
+            transition: var(--transition);
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .dark-mode body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        }
+
+        /* Header & Navigation */
+        header {
+            position: sticky;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--glass-border);
+            transition: var(--transition);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 800;
+            font-size: 1.8rem;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 12px rgba(14, 165, 164, 0.3);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.2;
+        }
+
+        .logo-main {
+            font-size: 1.8rem;
+        }
+
+        .logo-sub {
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--gray);
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 35px;
+        }
+
+        .nav-links a {
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            position: relative;
+            padding: 8px 0;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--primary);
+            transition: var(--transition);
+            border-radius: 3px;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            font-size: 1.3rem;
+            color: var(--dark);
+            cursor: pointer;
+            transition: var(--transition);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--card-bg);
+            box-shadow: var(--card-shadow);
+        }
+
+        .theme-toggle:hover {
+            color: var(--primary);
+            transform: rotate(15deg);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--dark);
+            cursor: pointer;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--card-bg);
+            box-shadow: var(--card-shadow);
+        }
+
+        /* Tool Container */
+        .tool-container {
+            max-width: 1000px;
+            width: 100%;
+            margin: 40px auto;
+            padding: 0 20px;
+            flex: 1;
+        }
+
+        .tool-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .tool-title {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .tool-subtitle {
+            font-size: 1.2rem;
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Tool Content */
+        .tool-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .tool-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .input-card, .info-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: var(--card-shadow);
+        }
+
+        .input-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--dark);
+            font-size: 1.1rem;
+        }
+
+        input[type="number"] {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid var(--gray-light);
+            border-radius: 12px;
+            font-size: 1.1rem;
+            transition: var(--transition);
+            background: var(--light);
+            color: var(--dark);
+            font-family: 'Poppins', sans-serif;
+        }
+
+        input[type="number"]:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(14, 165, 164, 0.2);
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            background: linear-gradient(to bottom, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex: 1;
+            justify-content: center;
+            min-width: 140px;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(14, 165, 164, 0.3);
+        }
+
+        button.secondary {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        button.secondary:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .result-container {
+            margin-top: 25px;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .result-container.leap {
+            background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+            border: 2px solid #10b981;
+            color: #065f46;
+        }
+
+        .dark-mode .result-container.leap {
+            background: linear-gradient(135deg, #064e3b, #047857);
+            color: #d1fae5;
+        }
+
+        .result-container.not-leap {
+            background: linear-gradient(135deg, #fef2f2, #fecaca);
+            border: 2px solid #f87171;
+            color: #991b1b;
+        }
+
+        .dark-mode .result-container.not-leap {
+            background: linear-gradient(135deg, #7f1d1d, #991b1b);
+            color: #fecaca;
+        }
+
+        .result-icon {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+
+        .result-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .result-text {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+
+        .rule-explanation {
+            background: rgba(255, 255, 255, 0.7);
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 20px;
+            text-align: left;
+        }
+
+        .dark-mode .rule-explanation {
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        .rule-title {
+            font-weight: 600;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .rule-list {
+            padding-left: 20px;
+            margin-bottom: 15px;
+        }
+
+        .rule-list li {
+            margin-bottom: 8px;
+            line-height: 1.5;
+        }
+
+        /* Info Card */
+        .info-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .info-card h3 i {
+            font-size: 1.3rem;
+        }
+
+        .info-section {
+            margin-bottom: 25px;
+        }
+
+        .info-section h4 {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .info-section p {
+            margin-bottom: 15px;
+            color: var(--gray);
+        }
+
+        .years-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .year-item {
+            padding: 12px 8px;
+            text-align: center;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.9rem;
+        }
+
+        .year-item.leap {
+            background: linear-gradient(135deg, #a7f3d0, #6ee7b7);
+            color: #065f46;
+            border: 1px solid #10b981;
+        }
+
+        .dark-mode .year-item.leap {
+            background: linear-gradient(135deg, #065f46, #047857);
+            color: #a7f3d0;
+        }
+
+        .year-item.not-leap {
+            background: linear-gradient(135deg, #fecaca, #fca5a5);
+            color: #991b1b;
+            border: 1px solid #f87171;
+        }
+
+        .dark-mode .year-item.not-leap {
+            background: linear-gradient(135deg, #7f1d1d, #991b1b);
+            color: #fecaca;
+        }
+
+        .year-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 20px 30px;
+            margin-top: auto;
+        }
+
+        .dark-mode footer {
+            background: #0a0a1a;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 50px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.4rem;
+            margin-bottom: 25px;
+            color: var(--primary-light);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+
+        .footer-links a {
+            color: var(--gray);
+            text-decoration: none;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-light);
+            transform: translateX(5px);
+        }
+
+        .footer-links a i {
+            font-size: 0.9rem;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: flex;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background: var(--card-bg);
+                backdrop-filter: blur(15px);
+                flex-direction: column;
+                padding: 25px;
+                gap: 20px;
+                transform: translateY(-100%);
+                opacity: 0;
+                transition: var(--transition);
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+                border-top: 1px solid var(--glass-border);
+            }
+            
+            .nav-links.active {
+                transform: translateY(0);
+                opacity: 1;
+            }
+            
+            .tool-title {
+                font-size: 2.2rem;
+            }
+            
+            .tool-subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .button-group {
+                flex-direction: column;
+            }
+            
+            .years-grid {
+                grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
+            }
+        }
+
+        @media (max-width: 576px) {
+            .tool-title {
+                font-size: 1.9rem;
+            }
+
+            .tool-subtitle {
+                font-size: 1rem;
+            }
+            
+            .input-card, .info-card {
+                padding: 20px;
+            }
+            
+            .result-icon {
+                font-size: 2.8rem;
+            }
+            
+            .result-title {
+                font-size: 1.5rem;
+            }
+            
+            .nav-container {
+                padding: 0 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-bolt"></i>
+                </div>
+                <div class="logo-text">
+                    <span class="logo-main">NFNG PowerTool</span>
+                    <span class="logo-sub">NEW FOR NEW GEN</span>
+                </div>
+            </a>
+            
+            <nav class="nav-links">
+                <a href="index.html"><i class="fas fa-home"></i> Home</a>
+                <a href="index.html#tools"><i class="fas fa-tools"></i> All Tools</a>
+                <a href="index.html#new-features"><i class="fas fa-star"></i> New Features</a>
+                <a href="blog.html"><i class="fas fa-blog"></i> Blog</a>
+                <a href="index.html#about"><i class="fas fa-info-circle"></i> About</a>
+            </nav>
+            
+            <div class="nav-actions">
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-sun"></i>
+                </button>
+                
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Tool Container -->
+    <div class="tool-container">
+        <div class="tool-header">
+            <h1 class="tool-title">Leap Year Checker</h1>
+            <p class="tool-subtitle">Check if any year is a leap year according to Gregorian calendar rules. Learn about leap year calculations and see upcoming leap years.</p>
+        </div>
+        
+        <div class="tool-content">
+            <div class="input-card">
+                <div class="input-group">
+                    <label for="year-input"><i class="fas fa-calendar-alt"></i> Enter a Year</label>
+                    <input type="number" id="year-input" min="1" max="10000" placeholder="Enter a year (e.g., 2024)" value="">
+                </div>
+                
+                <div class="button-group">
+                    <button class="primary" id="check-button">
+                        <i class="fas fa-check-circle"></i> Check Year
+                    </button>
+                    <button class="secondary" id="current-year-button">
+                        <i class="fas fa-clock"></i> Current Year
+                    </button>
+                    <button class="secondary" id="clear-button">
+                        <i class="fas fa-eraser"></i> Clear
+                    </button>
+                </div>
+                
+                <div class="result-container" id="result-container">
+                    <div class="result-icon" id="result-icon">📅</div>
+                    <div class="result-title" id="result-title"></div>
+                    <div class="result-text" id="result-text"></div>
+                    
+                    <div class="rule-explanation">
+                        <div class="rule-title">Leap Year Rules:</div>
+                        <ul class="rule-list">
+                            <li>The year must be evenly divisible by 4</li>
+                            <li>If the year is divisible by 100, it must also be divisible by 400</li>
+                        </ul>
+                        <div id="detailed-explanation"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="info-card">
+                <h3><i class="fas fa-info-circle"></i> About Leap Years</h3>
+                
+                <div class="info-section">
+                    <h4><i class="fas fa-history"></i> Why Leap Years Exist</h4>
+                    <p>Leap years exist to keep our calendar in alignment with the Earth's revolutions around the Sun. It takes approximately 365.25 days for Earth to orbit the Sun — a solar year.</p>
+                    <p>Without an extra day every four years, we would lose almost six hours every year. After 100 years, our calendar would be off by approximately 24 days.</p>
+                </div>
+                
+                <div class="info-section">
+                    <h4><i class="fas fa-list"></i> Recent & Upcoming Leap Years</h4>
+                    <div class="years-grid" id="years-grid">
+                        <!-- Years will be populated by JavaScript -->
+                    </div>
+                </div>
+                
+                <div class="info-section">
+                    <h4><i class="fas fa-lightbulb"></i> Did You Know?</h4>
+                    <p>People born on February 29 are called "leaplings" or "leapers." They usually celebrate their birthday on February 28 or March 1 in non-leap years.</p>
+                    <p>The concept of leap years was first introduced by Julius Caesar in 45 BCE with the Julian calendar.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>NFNG PowerTool</h3>
+                <p>Your one-stop solution for all online tools. Completely free, forever. New tools added every week!</p>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+                    <li><a href="index.html#tools"><i class="fas fa-chevron-right"></i> Tools</a></li>
+                    <li><a href="index.html#new-features"><i class="fas fa-chevron-right"></i> New Features</a></li>
+                    <li><a href="blog.html"><i class="fas fa-chevron-right"></i> Blog</a></li>
+                    <li><a href="index.html#about"><i class="fas fa-chevron-right"></i> About</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Support</h3>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Help Center</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Privacy Policy</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Terms of Service</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Report Issue</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Connect</h3>
+                <ul class="footer-links">
+                    <li><a href="https://youtube.com/@nfng-v?si=z8EMT9f3tN2AgN9d" target="_blank" rel="noopener noreferrer"><i class="fas fa-chevron-right"></i> YouTube</a></li>
+                    <li><a href="https://www.instagram.com/nfng_v1?igsh=MTdjNmNrbnE1dHdqNA==" target="_blank" rel="noopener noreferrer"><i class="fas fa-chevron-right"></i> Instagram</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Telegram</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2023 NFNG PowerTool. All rights reserved. | New For New Generation</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const yearInput = document.getElementById('year-input');
+            const checkButton = document.getElementById('check-button');
+            const currentYearButton = document.getElementById('current-year-button');
+            const clearButton = document.getElementById('clear-button');
+            const resultContainer = document.getElementById('result-container');
+            const resultIcon = document.getElementById('result-icon');
+            const resultTitle = document.getElementById('result-title');
+            const resultText = document.getElementById('result-text');
+            const detailedExplanation = document.getElementById('detailed-explanation');
+            const yearsGrid = document.getElementById('years-grid');
+            const themeToggle = document.getElementById('themeToggle');
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const navLinks = document.querySelector('.nav-links');
+            
+            // Generate recent and upcoming years for quick selection
+            const currentYear = new Date().getFullYear();
+            const years = [];
+            for (let i = currentYear - 10; i <= currentYear + 10; i++) {
+                years.push(i);
+            }
+            
+            // Populate years grid
+            years.forEach(year => {
+                const yearItem = document.createElement('div');
+                yearItem.className = `year-item ${isLeapYear(year) ? 'leap' : 'not-leap'}`;
+                yearItem.textContent = year;
+                yearItem.addEventListener('click', () => {
+                    yearInput.value = year;
+                    checkLeapYear();
+                });
+                yearsGrid.appendChild(yearItem);
+            });
+            
+            // Check if a year is a leap year
+            function isLeapYear(year) {
+                if (year % 4 !== 0) return false;
+                if (year % 100 !== 0) return true;
+                if (year % 400 !== 0) return false;
+                return true;
+            }
+            
+            // Check and display leap year result
+            function checkLeapYear() {
+                const year = parseInt(yearInput.value);
+                
+                if (isNaN(year) || year < 1) {
+                    alert('Please enter a valid year (positive number)');
+                    return;
+                }
+                
+                const isLeap = isLeapYear(year);
+                
+                // Update result display
+                if (isLeap) {
+                    resultContainer.className = 'result-container leap';
+                    resultIcon.textContent = '🎉';
+                    resultTitle.textContent = `${year} is a Leap Year!`;
+                    resultText.textContent = `February has 29 days in ${year}.`;
+                    detailedExplanation.innerHTML = `
+                        <strong>Why ${year} is a leap year:</strong><br>
+                        ${year} is divisible by 4${year % 100 === 0 ? 
+                        `, and although it's divisible by 100, it's also divisible by 400` : 
+                        ''}.
+                    `;
+                } else {
+                    resultContainer.className = 'result-container not-leap';
+                    resultIcon.textContent = '📅';
+                    resultTitle.textContent = `${year} is not a Leap Year`;
+                    resultText.textContent = `February has 28 days in ${year}.`;
+                    
+                    let reason = '';
+                    if (year % 4 !== 0) {
+                        reason = `${year} is not divisible by 4.`;
+                    } else if (year % 100 === 0 && year % 400 !== 0) {
+                        reason = `${year} is divisible by 100 but not by 400.`;
+                    }
+                    
+                    detailedExplanation.innerHTML = `
+                        <strong>Why ${year} is not a leap year:</strong><br>
+                        ${reason}
+                    `;
+                }
+                
+                resultContainer.style.display = 'block';
+                
+                // Scroll to result
+                resultContainer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+            
+            // Use current year
+            function useCurrentYear() {
+                yearInput.value = currentYear;
+                checkLeapYear();
+            }
+            
+            // Clear input and result
+            function clearInput() {
+                yearInput.value = '';
+                resultContainer.style.display = 'none';
+                yearInput.focus();
+            }
+            
+            // Toggle theme
+            function toggleTheme() {
+                document.body.classList.toggle('dark-mode');
+                const themeIcon = themeToggle.querySelector('i');
+                
+                if (document.body.classList.contains('dark-mode')) {
+                    themeIcon.classList.remove('fa-sun');
+                    themeIcon.classList.add('fa-moon');
+                    localStorage.setItem('theme', 'dark');
+                } else {
+                    themeIcon.classList.remove('fa-moon');
+                    themeIcon.classList.add('fa-sun');
+                    localStorage.setItem('theme', 'light');
+                }
+            }
+            
+            // Toggle mobile menu
+            function toggleMobileMenu() {
+                navLinks.classList.toggle('active');
+            }
+            
+            // Event listeners
+            checkButton.addEventListener('click', checkLeapYear);
+            currentYearButton.addEventListener('click', useCurrentYear);
+            clearButton.addEventListener('click', clearInput);
+            themeToggle.addEventListener('click', toggleTheme);
+            mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+            
+            yearInput.addEventListener('keyup', function(event) {
+                if (event.key === 'Enter') {
+                    checkLeapYear();
+                }
+            });
+            
+            // Check for saved theme preference
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark') {
+                document.body.classList.add('dark-mode');
+                themeToggle.querySelector('i').classList.remove('fa-sun');
+                themeToggle.querySelector('i').classList.add('fa-moon');
+            }
+            
+            // Focus on input when page loads
+            yearInput.focus();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Number Converter | POWERtool</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        body {
+            background-color: #f9fafb;
+            color: #1f2937;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            padding: 8px 16px;
+            background-color: white;
+            color: #0ea5a4;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            margin-bottom: 20px;
+            transition: all 0.2s ease;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+        }
+        
+        .back-button:hover {
+            background-color: #f8fafc;
+            border-color: #cbd5e1;
+        }
+        
+        .card {
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            padding: 32px;
+            margin-bottom: 32px;
+        }
+        
+        .tool-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+        
+        .tool-emoji {
+            font-size: 28px;
+            margin-right: 12px;
+        }
+        
+        .tool-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1f2937;
+        }
+        
+        .converter-type {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .converter-option {
+            padding: 12px 16px;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            flex: 1;
+            text-align: center;
+            min-width: 120px;
+        }
+        
+        .converter-option.active {
+            background-color: #0ea5a4;
+            color: white;
+            border-color: #0ea5a4;
+        }
+        
+        .input-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #374151;
+        }
+        
+        input[type="text"], select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.2s ease;
+        }
+        
+        input[type="text"]:focus, select:focus {
+            outline: none;
+            border-color: #0ea5a4;
+            box-shadow: 0 0 0 3px rgba(14, 165, 164, 0.2);
+        }
+        
+        .input-hint {
+            font-size: 12px;
+            color: #6b7280;
+            margin-top: 4px;
+        }
+        
+        .error-message {
+            color: #ef4444;
+            font-size: 14px;
+            margin-top: 4px;
+            display: none;
+        }
+        
+        .button {
+            width: 100%;
+            padding: 16px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: none;
+            background-color: #0ea5a4;
+            color: white;
+            margin-top: 8px;
+        }
+        
+        .button:hover {
+            background-color: #0d9488;
+        }
+        
+        .button:disabled {
+            background-color: #9ca3af;
+            cursor: not-allowed;
+        }
+        
+        .result-container {
+            margin-top: 24px;
+            padding: 20px;
+            border-radius: 12px;
+            background-color: #f0fdfa;
+            display: none;
+        }
+        
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        
+        .result-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .result-label {
+            font-weight: 600;
+            color: #374151;
+        }
+        
+        .result-value {
+            font-weight: 700;
+            color: #0ea5a4;
+            font-family: 'Courier New', monospace;
+            font-size: 16px;
+        }
+        
+        .calculator {
+            margin-top: 32px;
+            padding-top: 32px;
+            border-top: 1px solid #e5e7eb;
+        }
+        
+        .calculator-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+        
+        .calculator-display {
+            background-color: #f8fafc;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 16px;
+            text-align: right;
+            font-size: 24px;
+            font-weight: 600;
+            min-height: 60px;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+            white-space: nowrap;
+        }
+        
+        .calculator-buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+        }
+        
+        .calc-btn {
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: 1px solid #e5e7eb;
+            background-color: white;
+        }
+        
+        .calc-btn:hover {
+            background-color: #f9fafb;
+        }
+        
+        .calc-btn.operator {
+            background-color: #f0fdfa;
+            color: #0ea5a4;
+            border-color: #cffafe;
+        }
+        
+        .calc-btn.equals {
+            background-color: #0ea5a4;
+            color: white;
+            border-color: #0ea5a4;
+        }
+        
+        .calc-btn.clear {
+            background-color: #fef2f2;
+            color: #ef4444;
+            border-color: #fecaca;
+        }
+        
+        .calc-btn:disabled {
+            background-color: #f3f4f6;
+            color: #9ca3af;
+            cursor: not-allowed;
+        }
+        
+        .copy-btn {
+            background: none;
+            border: none;
+            color: #6b7280;
+            cursor: pointer;
+            margin-left: 8px;
+            font-size: 14px;
+            transition: color 0.2s ease;
+        }
+        
+        .copy-btn:hover {
+            color: #0ea5a4;
+        }
+        
+        .copy-notification {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #10b981;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            display: none;
+            z-index: 100;
+        }
+        
+        footer {
+            text-align: center;
+            color: #6b7280;
+            margin-top: 20px;
+        }
+        
+        @media (max-width: 480px) {
+            .card {
+                padding: 24px;
+            }
+            
+            .converter-type {
+                flex-direction: column;
+            }
+            
+            .calculator-buttons {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="index.html" class="back-button">← Back to Home</a>
+        
+        <div class="card">
+            <div class="tool-header">
+                <div class="tool-emoji">🔢</div>
+                <h1 class="tool-title">Number Converter</h1>
+            </div>
+            
+            <div class="converter-type">
+                <div class="converter-option active" data-type="dec">Decimal</div>
+                <div class="converter-option" data-type="bin">Binary</div>
+                <div class="converter-option" data-type="hex">Hexadecimal</div>
+                <div class="converter-option" data-type="oct">Octal</div>
+            </div>
+            
+            <div class="input-group">
+                <label for="input-value">Enter Value</label>
+                <input type="text" id="input-value" placeholder="Enter a number" value="42">
+                <div class="input-hint" id="input-hint">Enter a decimal number (0-9)</div>
+                <div class="error-message" id="error-message"></div>
+            </div>
+            
+            <button class="button" id="convert-button">Convert</button>
+            
+            <div class="result-container" id="result-container">
+                <div class="result-item">
+                    <span class="result-label">Decimal:</span>
+                    <div>
+                        <span class="result-value" id="decimal-result">42</span>
+                        <button class="copy-btn" data-target="decimal-result">Copy</button>
+                    </div>
+                </div>
+                
+                <div class="result-item">
+                    <span class="result-label">Binary:</span>
+                    <div>
+                        <span class="result-value" id="binary-result">101010</span>
+                        <button class="copy-btn" data-target="binary-result">Copy</button>
+                    </div>
+                </div>
+                
+                <div class="result-item">
+                    <span class="result-label">Hexadecimal:</span>
+                    <div>
+                        <span class="result-value" id="hexadecimal-result">2A</span>
+                        <button class="copy-btn" data-target="hexadecimal-result">Copy</button>
+                    </div>
+                </div>
+                
+                <div class="result-item">
+                    <span class="result-label">Octal:</span>
+                    <div>
+                        <span class="result-value" id="octal-result">52</span>
+                        <button class="copy-btn" data-target="octal-result">Copy</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="calculator">
+                <div class="calculator-header">
+                    <h3>Calculator</h3>
+                    <button class="button" id="use-result-btn" style="width: auto; padding: 8px 16px;" disabled>Use in Converter</button>
+                </div>
+                <div class="calculator-display" id="calc-display">0</div>
+                
+                <div class="calculator-buttons">
+                    <button class="calc-btn clear" data-action="clear">C</button>
+                    <button class="calc-btn" data-action="backspace">⌫</button>
+                    <button class="calc-btn operator" data-operator="%">%</button>
+                    <button class="calc-btn operator" data-operator="/">/</button>
+                    
+                    <button class="calc-btn" data-number="7">7</button>
+                    <button class="calc-btn" data-number="8">8</button>
+                    <button class="calc-btn" data-number="9">9</button>
+                    <button class="calc-btn operator" data-operator="*">×</button>
+                    
+                    <button class="calc-btn" data-number="4">4</button>
+                    <button class="calc-btn" data-number="5">5</button>
+                    <button class="calc-btn" data-number="6">6</button>
+                    <button class="calc-btn operator" data-operator="-">−</button>
+                    
+                    <button class="calc-btn" data-number="1">1</button>
+                    <button class="calc-btn" data-number="2">2</button>
+                    <button class="calc-btn" data-number="3">3</button>
+                    <button class="calc-btn operator" data-operator="+">+</button>
+                    
+                    <button class="calc-btn" data-number="0">0</button>
+                    <button class="calc-btn" data-number=".">.</button>
+                    <button class="calc-btn equals" data-action="equals">=</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="copy-notification" id="copy-notification">Copied to clipboard!</div>
+        
+        <footer>
+            <p>POWERtool © 2025</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const converterOptions = document.querySelectorAll('.converter-option');
+            const inputValue = document.getElementById('input-value');
+            const convertButton = document.getElementById('convert-button');
+            const decimalResult = document.getElementById('decimal-result');
+            const binaryResult = document.getElementById('binary-result');
+            const hexadecimalResult = document.getElementById('hexadecimal-result');
+            const octalResult = document.getElementById('octal-result');
+            const resultContainer = document.getElementById('result-container');
+            const errorMessage = document.getElementById('error-message');
+            const inputHint = document.getElementById('input-hint');
+            
+            const calcDisplay = document.getElementById('calc-display');
+            const calcButtons = document.querySelectorAll('.calc-btn');
+            const useResultBtn = document.getElementById('use-result-btn');
+            const copyButtons = document.querySelectorAll('.copy-btn');
+            const copyNotification = document.getElementById('copy-notification');
+            
+            let currentType = 'dec';
+            let currentInput = '';
+            let currentOperator = '';
+            let previousInput = '';
+            let shouldResetScreen = false;
+            
+            // Set converter type
+            converterOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    converterOptions.forEach(opt => opt.classList.remove('active'));
+                    this.classList.add('active');
+                    currentType = this.dataset.type;
+                    updateInputHint();
+                    validateInput();
+                    convertNumber();
+                });
+            });
+            
+            // Update input hint based on current type
+            function updateInputHint() {
+                switch(currentType) {
+                    case 'dec':
+                        inputHint.textContent = 'Enter a decimal number (0-9)';
+                        break;
+                    case 'bin':
+                        inputHint.textContent = 'Enter a binary number (0-1)';
+                        break;
+                    case 'hex':
+                        inputHint.textContent = 'Enter a hexadecimal number (0-9, A-F)';
+                        break;
+                    case 'oct':
+                        inputHint.textContent = 'Enter an octal number (0-7)';
+                        break;
+                }
+            }
+            
+            // Validate input based on current type
+            function validateInput() {
+                const value = inputValue.value.trim();
+                let isValid = true;
+                let errorMsg = '';
+                
+                if (value === '') {
+                    isValid = false;
+                    errorMsg = 'Please enter a value';
+                } else {
+                    switch(currentType) {
+                        case 'dec':
+                            if (!/^-?\d+$/.test(value)) {
+                                isValid = false;
+                                errorMsg = 'Please enter a valid decimal number';
+                            }
+                            break;
+                        case 'bin':
+                            if (!/^[01]+$/.test(value)) {
+                                isValid = false;
+                                errorMsg = 'Please enter a valid binary number (only 0 and 1)';
+                            }
+                            break;
+                        case 'hex':
+                            if (!/^[0-9A-Fa-f]+$/.test(value)) {
+                                isValid = false;
+                                errorMsg = 'Please enter a valid hexadecimal number (0-9, A-F)';
+                            }
+                            break;
+                        case 'oct':
+                            if (!/^[0-7]+$/.test(value)) {
+                                isValid = false;
+                                errorMsg = 'Please enter a valid octal number (0-7)';
+                            }
+                            break;
+                    }
+                }
+                
+                if (isValid) {
+                    errorMessage.style.display = 'none';
+                    convertButton.disabled = false;
+                } else {
+                    errorMessage.textContent = errorMsg;
+                    errorMessage.style.display = 'block';
+                    convertButton.disabled = true;
+                }
+                
+                return isValid;
+            }
+            
+            // Convert number on button click
+            convertButton.addEventListener('click', convertNumber);
+            
+            // Convert number on input change
+            inputValue.addEventListener('input', function() {
+                validateInput();
+                convertNumber();
+            });
+            
+            // Convert number function
+            function convertNumber() {
+                if (!validateInput()) {
+                    resultContainer.style.display = 'none';
+                    return;
+                }
+                
+                let value = inputValue.value.trim();
+                let decimalValue;
+                
+                try {
+                    switch(currentType) {
+                        case 'dec':
+                            decimalValue = parseInt(value, 10);
+                            break;
+                        case 'bin':
+                            decimalValue = parseInt(value, 2);
+                            break;
+                        case 'hex':
+                            decimalValue = parseInt(value, 16);
+                            break;
+                        case 'oct':
+                            decimalValue = parseInt(value, 8);
+                            break;
+                    }
+                    
+                    if (isNaN(decimalValue)) {
+                        throw new Error('Invalid number');
+                    }
+                    
+                    // Update results
+                    decimalResult.textContent = decimalValue.toString(10);
+                    binaryResult.textContent = decimalValue.toString(2);
+                    hexadecimalResult.textContent = decimalValue.toString(16).toUpperCase();
+                    octalResult.textContent = decimalValue.toString(8);
+                    
+                    resultContainer.style.display = 'block';
+                } catch (error) {
+                    decimalResult.textContent = 'Error';
+                    binaryResult.textContent = 'Error';
+                    hexadecimalResult.textContent = 'Error';
+                    octalResult.textContent = 'Error';
+                    resultContainer.style.display = 'block';
+                }
+            }
+            
+            // Copy to clipboard functionality
+            copyButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const targetId = this.getAttribute('data-target');
+                    const targetElement = document.getElementById(targetId);
+                    const textToCopy = targetElement.textContent;
+                    
+                    navigator.clipboard.writeText(textToCopy).then(() => {
+                        // Show copy notification
+                        copyNotification.style.display = 'block';
+                        setTimeout(() => {
+                            copyNotification.style.display = 'none';
+                        }, 2000);
+                    }).catch(err => {
+                        console.error('Failed to copy text: ', err);
+                    });
+                });
+            });
+            
+            // Calculator functionality
+            calcButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    if (button.dataset.number) {
+                        appendNumber(button.dataset.number);
+                        updateCalcDisplay();
+                    } else if (button.dataset.operator) {
+                        chooseOperator(button.dataset.operator);
+                    } else if (button.dataset.action === 'equals') {
+                        compute();
+                        updateCalcDisplay();
+                    } else if (button.dataset.action === 'clear') {
+                        clearCalculator();
+                        updateCalcDisplay();
+                    } else if (button.dataset.action === 'backspace') {
+                        backspace();
+                        updateCalcDisplay();
+                    }
+                    
+                    // Enable/disable use result button
+                    useResultBtn.disabled = currentInput === '0' || currentInput === '';
+                });
+            });
+            
+            // Use calculator result in converter
+            useResultBtn.addEventListener('click', function() {
+                if (currentInput !== '0' && currentInput !== '') {
+                    inputValue.value = currentInput;
+                    validateInput();
+                    convertNumber();
+                }
+            });
+            
+            function appendNumber(number) {
+                if (currentInput === '0' || shouldResetScreen) {
+                    resetCalculatorScreen();
+                }
+                
+                if (number === '.' && currentInput.includes('.')) return;
+                
+                currentInput += number;
+            }
+            
+            function chooseOperator(operator) {
+                if (currentInput === '') return;
+                
+                if (previousInput !== '') {
+                    compute();
+                }
+                
+                currentOperator = operator;
+                previousInput = currentInput;
+                shouldResetScreen = true;
+            }
+            
+            function compute() {
+                let computation;
+                const prev = parseFloat(previousInput);
+                const current = parseFloat(currentInput);
+                
+                if (isNaN(prev) || isNaN(current)) return;
+                
+                switch (currentOperator) {
+                    case '+':
+                        computation = prev + current;
+                        break;
+                    case '-':
+                        computation = prev - current;
+                        break;
+                    case '*':
+                        computation = prev * current;
+                        break;
+                    case '/':
+                        if (current === 0) {
+                            computation = 'Error';
+                        } else {
+                            computation = prev / current;
+                        }
+                        break;
+                    case '%':
+                        computation = prev % current;
+                        break;
+                    default:
+                        return;
+                }
+                
+                currentInput = computation.toString();
+                currentOperator = '';
+                previousInput = '';
+                shouldResetScreen = true;
+            }
+            
+            function clearCalculator() {
+                currentInput = '0';
+                previousInput = '';
+                currentOperator = '';
+                shouldResetScreen = false;
+                useResultBtn.disabled = true;
+            }
+            
+            function resetCalculatorScreen() {
+                currentInput = '';
+                shouldResetScreen = false;
+            }
+            
+            function backspace() {
+                currentInput = currentInput.slice(0, -1);
+                if (currentInput === '') {
+                    currentInput = '0';
+                }
+            }
+            
+            function updateCalcDisplay() {
+                calcDisplay.textContent = currentInput;
+            }
+            
+            // Keyboard support
+            document.addEventListener('keydown', function(event) {
+                // Number keys
+                if (event.key >= '0' && event.key <= '9') {
+                    appendNumber(event.key);
+                    updateCalcDisplay();
+                }
+                
+                // Decimal point
+                if (event.key === '.') {
+                    appendNumber('.');
+                    updateCalcDisplay();
+                }
+                
+                // Operators
+                if (['+', '-', '*', '/', '%'].includes(event.key)) {
+                    chooseOperator(event.key);
+                }
+                
+                // Equals/Enter
+                if (event.key === '=' || event.key === 'Enter') {
+                    compute();
+                    updateCalcDisplay();
+                }
+                
+                // Clear
+                if (event.key === 'Escape') {
+                    clearCalculator();
+                    updateCalcDisplay();
+                }
+                
+                // Backspace
+                if (event.key === 'Backspace') {
+                    backspace();
+                    updateCalcDisplay();
+                }
+            });
+            
+            // Initialize
+            updateInputHint();
+            validateInput();
+            convertNumber();
+            clearCalculator();
+        });
+    </script>
+</body>
+</html>

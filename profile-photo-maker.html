@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile Photo Maker - NFNG PowerTool | Create Amazing Profile Pictures</title>
+    <meta name="description" content="Create stunning profile pictures with our free Profile Photo Maker. Add filters, frames, text overlays and download for social media.">
+    <meta name="keywords" content="profile photo maker, profile picture, avatar creator, social media photo, image editor, free online tool">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        :root {
+            --primary: #0ea5a4;
+            --primary-light: #6ee7e7;
+            --secondary: #0c8f8b;
+            --accent: #ff6a3d;
+            --dark: #0f172a;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --gray-light: #e2e8f0;
+            --success: #10b981;
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --card-shadow: 0 10px 25px rgba(2, 6, 23, 0.1);
+            --glass-bg: rgba(255, 255, 255, 0.25);
+            --glass-border: rgba(255, 255, 255, 0.18);
+            --transition: all 0.3s ease;
+        }
+
+        .dark-mode {
+            --primary: #6ee7e7;
+            --primary-light: #0ea5a4;
+            --secondary: #0c8f8b;
+            --accent: #ff6a3d;
+            --dark: #f8fafc;
+            --light: #0f172a;
+            --gray: #94a3b8;
+            --gray-light: #1e293b;
+            --card-bg: rgba(15, 23, 42, 0.95);
+            --card-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            --glass-bg: rgba(15, 23, 42, 0.5);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            color: var(--dark);
+            line-height: 1.6;
+            transition: var(--transition);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .dark-mode body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        }
+
+        /* Header & Navigation */
+        header {
+            position: relative;
+            width: 100%;
+            z-index: 1000;
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--glass-border);
+            transition: var(--transition);
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 12px rgba(14, 165, 164, 0.3);
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.2;
+        }
+
+        .logo-main {
+            font-size: 1.5rem;
+        }
+
+        .logo-sub {
+            font-size: 0.6rem;
+            font-weight: 600;
+            color: var(--gray);
+            letter-spacing: 1.5px;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            color: var(--dark);
+            cursor: pointer;
+            transition: var(--transition);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--card-bg);
+            box-shadow: var(--card-shadow);
+        }
+
+        .theme-toggle:hover {
+            color: var(--primary);
+            transform: rotate(15deg);
+        }
+
+        .back-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .back-btn:hover {
+            background: var(--secondary);
+            transform: translateY(-3px);
+        }
+
+        /* Main Container */
+        .container {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: var(--card-shadow);
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        h1 {
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 2.5rem;
+            font-weight: 800;
+        }
+
+        .subtitle {
+            color: var(--gray);
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        .app-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .controls {
+            flex: 1;
+            min-width: 300px;
+            text-align: left;
+        }
+
+        .preview {
+            flex: 1;
+            min-width: 300px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(5px);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: var(--card-shadow);
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        input, select, button, textarea {
+            width: 100%;
+            padding: 14px;
+            border-radius: 10px;
+            border: 2px solid var(--gray-light);
+            font-size: 1rem;
+            transition: var(--transition);
+            background: var(--card-bg);
+            color: var(--dark);
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(14, 165, 164, 0.2);
+        }
+
+        button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            transition: var(--transition);
+        }
+
+        button:hover {
+            background: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        button.secondary {
+            background: var(--gray-light);
+            color: var(--dark);
+        }
+
+        button.secondary:hover {
+            background: var(--gray);
+            color: white;
+        }
+
+        .avatar-container {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            margin-bottom: 25px;
+            border-radius: 50%;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+            background: var(--gray-light);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .avatar-container:hover {
+            transform: scale(1.05);
+        }
+
+        .avatar-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: none;
+        }
+
+        .avatar-placeholder {
+            font-size: 5rem;
+            color: var(--gray);
+        }
+
+        .avatar-text {
+            position: absolute;
+            bottom: 20px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            color: white;
+            font-weight: 600;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+            font-size: 1.5rem;
+        }
+
+        .filter-options, .frame-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .filter-option {
+            width: 60px;
+            height: 60px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 3px solid transparent;
+            overflow: hidden;
+        }
+
+        .filter-option:hover {
+            transform: scale(1.1);
+        }
+
+        .filter-option.active {
+            border: 3px solid var(--primary);
+            box-shadow: 0 0 10px rgba(14, 165, 164, 0.5);
+        }
+
+        .filter-1 { background: linear-gradient(to right, var(--primary), var(--primary-light)); }
+        .filter-2 { background: linear-gradient(to right, #ff9966, #ff5e62); }
+        .filter-3 { background: linear-gradient(to right, #00c9ff, #92fe9d); }
+        .filter-4 { background: linear-gradient(to right, #f2709c, #ff9472); }
+        .filter-5 { background: linear-gradient(to right, #a8ff78, #78ffd6); }
+
+        .frame-option {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 3px solid transparent;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5rem;
+            background: var(--card-bg);
+        }
+
+        .frame-option:hover {
+            transform: scale(1.1);
+        }
+
+        .frame-option.active {
+            border: 3px solid var(--primary);
+            box-shadow: 0 0 10px rgba(14, 165, 164, 0.5);
+        }
+
+        .download-btn {
+            background: var(--success);
+            margin-top: 20px;
+            padding: 16px;
+        }
+
+        .download-btn:hover {
+            background: #0d966b;
+        }
+
+        .upload-btn {
+            background: var(--accent);
+        }
+
+        .upload-btn:hover {
+            background: #e55a2e;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .social-icons a {
+            color: var(--primary);
+            font-size: 1.5rem;
+            transition: var(--transition);
+        }
+
+        .social-icons a:hover {
+            color: var(--accent);
+            transform: translateY(-5px);
+        }
+
+        .slider-container {
+            margin-top: 10px;
+        }
+
+        .slider {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 10px;
+            border-radius: 5px;
+            background: var(--gray-light);
+            outline: none;
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--primary);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .slider::-webkit-slider-thumb:hover {
+            background: var(--secondary);
+            transform: scale(1.2);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 40px 20px 20px;
+            border-radius: 15px;
+            margin-top: 50px;
+        }
+
+        .dark-mode footer {
+            background: #0a0a1a;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--primary-light);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: var(--gray);
+            text-decoration: none;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-light);
+            transform: translateX(5px);
+        }
+
+        .footer-links a i {
+            font-size: 0.8rem;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .app-container {
+                flex-direction: column;
+            }
+            
+            .controls, .preview {
+                width: 100%;
+            }
+            
+            .avatar-container {
+                width: 250px;
+                height: 250px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .nav-container {
+                padding: 0 15px;
+            }
+            
+            .logo-main {
+                font-size: 1.3rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .avatar-container {
+                width: 200px;
+                height: 200px;
+            }
+            
+            .filter-option, .frame-option {
+                width: 50px;
+                height: 50px;
+            }
+            
+            .form-group {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-bolt"></i>
+                </div>
+                <div class="logo-text">
+                    <span class="logo-main">NFNG PowerTool</span>
+                    <span class="logo-sub">NEW FOR NEW GEN</span>
+                </div>
+            </a>
+            
+            <div class="nav-actions">
+                <a href="index.html" class="back-btn">
+                    <i class="fas fa-arrow-left"></i> Back to Tools
+                </a>
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-sun"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container">
+        <h1>Profile Photo Maker</h1>
+        <p class="subtitle">Upload your photo and create an amazing profile picture for social media</p>
+        
+        <div class="app-container">
+            <div class="controls">
+                <div class="form-group">
+                    <label for="upload-btn">Upload Your Photo</label>
+                    <input type="file" id="upload-input" accept="image/*" style="display: none;">
+                    <button id="upload-btn" class="upload-btn">
+                        <i class="fas fa-upload"></i> Choose Photo
+                    </button>
+                </div>
+                
+                <div class="form-group">
+                    <label for="filter-select">Photo Filters</label>
+                    <div class="filter-options">
+                        <div class="filter-option active" data-filter="none" style="background: var(--gray-light);"></div>
+                        <div class="filter-option filter-1" data-filter="filter-1"></div>
+                        <div class="filter-option filter-2" data-filter="filter-2"></div>
+                        <div class="filter-option filter-3" data-filter="filter-3"></div>
+                        <div class="filter-option filter-4" data-filter="filter-4"></div>
+                        <div class="filter-option filter-5" data-filter="filter-5"></div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="frame-select">Photo Frames</label>
+                    <div class="frame-options">
+                        <div class="frame-option active" data-frame="none">None</div>
+                        <div class="frame-option" data-frame="heart" style="color: #e91e63;">❤️</div>
+                        <div class="frame-option" data-frame="star" style="color: #ffc107;">⭐</div>
+                        <div class="frame-option" data-frame="circle" style="color: var(--primary);">⭕</div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="brightness">Brightness</label>
+                    <div class="slider-container">
+                        <input type="range" min="0" max="200" value="100" class="slider" id="brightness">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="contrast">Contrast</label>
+                    <div class="slider-container">
+                        <input type="range" min="0" max="200" value="100" class="slider" id="contrast">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="text-overlay">Text Overlay (Optional)</label>
+                    <input type="text" id="text-overlay" placeholder="Enter text to display on image">
+                    <div class="slider-container">
+                        <label>Text Size</label>
+                        <input type="range" min="10" max="40" value="24" class="slider" id="text-size">
+                    </div>
+                </div>
+                
+                <button id="random-btn" class="secondary">
+                    <i class="fas fa-random"></i> Randomize
+                </button>
+            </div>
+            
+            <div class="preview">
+                <div class="avatar-container" id="avatar-container">
+                    <img src="" alt="Profile Photo" class="avatar-image" id="avatar-image">
+                    <div class="avatar-placeholder" id="avatar-placeholder">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="avatar-text" id="avatar-text"></div>
+                </div>
+                
+                <button id="download-btn" class="download-btn">
+                    <i class="fas fa-download"></i> Download Profile Picture
+                </button>
+                
+                <p style="margin-top: 15px; color: var(--gray); font-size: 0.9rem;">
+                    Perfect for Instagram, WhatsApp, Twitter, and more!
+                </p>
+            </div>
+        </div>
+        
+        <div class="social-icons">
+            <a href="https://www.instagram.com/nfng_v1?igsh=MTdjNmNrbnE1dHdqNA==" title="Instagram" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i></a>
+            <a href="#" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" title="Facebook"><i class="fab fa-facebook"></i></a>
+            <a href="#" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>NFNG PowerTool</h3>
+                <p>Your one-stop solution for all online tools. Completely free, forever. New tools added every week!</p>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+                    <li><a href="index.html#tools"><i class="fas fa-chevron-right"></i> All Tools</a></li>
+                    <li><a href="index.html#new-features"><i class="fas fa-chevron-right"></i> New Features</a></li>
+                    <li><a href="blog.html"><i class="fas fa-chevron-right"></i> Blog</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Support</h3>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Help Center</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Privacy Policy</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Terms of Service</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Report Issue</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Connect</h3>
+                <ul class="footer-links">
+                    <li><a href="https://youtube.com/@nfng-v?si=z8EMT9f3tN2AgN9d" target="_blank" rel="noopener noreferrer"><i class="fas fa-chevron-right"></i> YouTube</a></li>
+                    <li><a href="https://www.instagram.com/nfng_v1?igsh=MTdjNmNrbnE1dHdqNA==" target="_blank" rel="noopener noreferrer"><i class="fas fa-chevron-right"></i> Instagram</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Telegram</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2023 NFNG PowerTool. All rights reserved. | New For New Generation</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Get DOM elements
+            const uploadInput = document.getElementById('upload-input');
+            const uploadBtn = document.getElementById('upload-btn');
+            const avatarContainer = document.getElementById('avatar-container');
+            const avatarImage = document.getElementById('avatar-image');
+            const avatarPlaceholder = document.getElementById('avatar-placeholder');
+            const avatarText = document.getElementById('avatar-text');
+            const filterOptions = document.querySelectorAll('.filter-option');
+            const frameOptions = document.querySelectorAll('.frame-option');
+            const brightnessSlider = document.getElementById('brightness');
+            const contrastSlider = document.getElementById('contrast');
+            const textOverlay = document.getElementById('text-overlay');
+            const textSize = document.getElementById('text-size');
+            const randomBtn = document.getElementById('random-btn');
+            const downloadBtn = document.getElementById('download-btn');
+            const themeToggle = document.getElementById('themeToggle');
+            const themeIcon = themeToggle.querySelector('i');
+            
+            // Current settings
+            let currentFilter = 'none';
+            let currentFrame = 'none';
+            
+            // Theme Toggle
+            // Set light mode as default
+            document.body.classList.remove('dark-mode');
+            themeIcon.classList.remove('fa-moon');
+            themeIcon.classList.add('fa-sun');
+            localStorage.setItem('theme', 'light');
+            
+            themeToggle.addEventListener('click', () => {
+                document.body.classList.toggle('dark-mode');
+                
+                if (document.body.classList.contains('dark-mode')) {
+                    themeIcon.classList.remove('fa-sun');
+                    themeIcon.classList.add('fa-moon');
+                    localStorage.setItem('theme', 'dark');
+                } else {
+                    themeIcon.classList.remove('fa-moon');
+                    themeIcon.classList.add('fa-sun');
+                    localStorage.setItem('theme', 'light');
+                }
+            });
+            
+            // Event listeners
+            uploadBtn.addEventListener('click', function() {
+                uploadInput.click();
+            });
+            
+            uploadInput.addEventListener('change', function(e) {
+                if (e.target.files && e.target.files[0]) {
+                    const reader = new FileReader();
+                    
+                    reader.onload = function(e) {
+                        avatarImage.src = e.target.result;
+                        avatarImage.style.display = 'block';
+                        avatarPlaceholder.style.display = 'none';
+                    }
+                    
+                    reader.readAsDataURL(e.target.files[0]);
+                }
+            });
+            
+            // Filter selection
+            filterOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    // Remove active class from all options
+                    filterOptions.forEach(opt => opt.classList.remove('active'));
+                    
+                    // Add active class to clicked option
+                    this.classList.add('active');
+                    
+                    // Update filter
+                    currentFilter = this.dataset.filter;
+                    updateAvatarStyle();
+                });
+            });
+            
+            // Frame selection
+            frameOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    // Remove active class from all options
+                    frameOptions.forEach(opt => opt.classList.remove('active'));
+                    
+                    // Add active class to clicked option
+                    this.classList.add('active');
+                    
+                    // Update frame
+                    currentFrame = this.dataset.frame;
+                    updateAvatarStyle();
+                });
+            });
+            
+            // Sliders and text
+            brightnessSlider.addEventListener('input', updateAvatarStyle);
+            contrastSlider.addEventListener('input', updateAvatarStyle);
+            textOverlay.addEventListener('input', updateAvatarText);
+            textSize.addEventListener('input', updateAvatarText);
+            
+            // Randomize button
+            randomBtn.addEventListener('click', function() {
+                // Random filter
+                const randomFilter = Math.floor(Math.random() * filterOptions.length);
+                filterOptions.forEach((opt, index) => {
+                    opt.classList.remove('active');
+                    if (index === randomFilter) {
+                        opt.classList.add('active');
+                        currentFilter = opt.dataset.filter;
+                    }
+                });
+                
+                // Random frame
+                const randomFrame = Math.floor(Math.random() * frameOptions.length);
+                frameOptions.forEach((opt, index) => {
+                    opt.classList.remove('active');
+                    if (index === randomFrame) {
+                        opt.classList.add('active');
+                        currentFrame = opt.dataset.frame;
+                    }
+                });
+                
+                // Random brightness and contrast
+                brightnessSlider.value = Math.floor(Math.random() * 101) + 50;
+                contrastSlider.value = Math.floor(Math.random() * 101) + 50;
+                
+                // Update avatar
+                updateAvatarStyle();
+            });
+            
+            // Download button
+            downloadBtn.addEventListener('click', function() {
+                html2canvas(avatarContainer).then(canvas => {
+                    const downloadLink = document.createElement('a');
+                    downloadLink.href = canvas.toDataURL('image/png');
+                    downloadLink.download = 'profile-picture.png';
+                    downloadLink.click();
+                });
+            });
+            
+            // Function to update avatar style
+            function updateAvatarStyle() {
+                let filterStyle = '';
+                
+                // Apply filter
+                switch(currentFilter) {
+                    case 'filter-1':
+                        filterStyle = 'sepia(0.5) saturate(2) hue-rotate(220deg)';
+                        break;
+                    case 'filter-2':
+                        filterStyle = 'sepia(0.3) saturate(1.5) hue-rotate(320deg)';
+                        break;
+                    case 'filter-3':
+                        filterStyle = 'sepia(0.2) saturate(1.8) hue-rotate(120deg)';
+                        break;
+                    case 'filter-4':
+                        filterStyle = 'sepia(0.4) saturate(2) hue-rotate(290deg)';
+                        break;
+                    case 'filter-5':
+                        filterStyle = 'sepia(0.1) saturate(2) hue-rotate(80deg)';
+                        break;
+                    default:
+                        filterStyle = 'none';
+                }
+                
+                // Apply brightness and contrast
+                filterStyle += ` brightness(${brightnessSlider.value}%) contrast(${contrastSlider.value}%)`;
+                
+                avatarImage.style.filter = filterStyle;
+                
+                // Apply frame
+                avatarContainer.style.border = 'none';
+                avatarContainer.style.boxShadow = 'var(--card-shadow)';
+                
+                switch(currentFrame) {
+                    case 'heart':
+                        avatarContainer.style.boxShadow = '0 0 0 10px #e91e63';
+                        break;
+                    case 'star':
+                        avatarContainer.style.boxShadow = '0 0 0 10px #ffc107';
+                        break;
+                    case 'circle':
+                        avatarContainer.style.boxShadow = `0 0 0 10px var(--primary)`;
+                        break;
+                    default:
+                        // No frame
+                }
+            }
+            
+            // Function to update avatar text
+            function updateAvatarText() {
+                avatarText.textContent = textOverlay.value;
+                avatarText.style.fontSize = `${textSize.value}px`;
+            }
+        });
+    </script>
+</body>
+</html>

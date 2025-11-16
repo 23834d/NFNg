@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notepad | NFNG PowerTool - Free Online Text Editor</title>
+    <meta name="description" content="Free online notepad and text editor. Create, edit, and save documents with formatting options. No registration required.">
+    <meta name="keywords" content="free notepad, online text editor, document editor, text formatting, save notes">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono&family=Comic+Neue&family=Playfair+Display&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0ea5a4;
+            --primary-light: #6ee7e7;
+            --secondary: #0c8f8b;
+            --accent: #ff6a3d;
+            --dark: #0f172a;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --gray-light: #e2e8f0;
+            --success: #10b981;
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --card-shadow: 0 10px 25px rgba(2, 6, 23, 0.1);
+            --glass-bg: rgba(255, 255, 255, 0.25);
+            --glass-border: rgba(255, 255, 255, 0.18);
+            --transition: all 0.3s ease;
+        }
+
+        .dark-mode {
+            --primary: #6ee7e7;
+            --primary-light: #0ea5a4;
+            --secondary: #0c8f8b;
+            --accent: #ff6a3d;
+            --dark: #f8fafc;
+            --light: #0f172a;
+            --gray: #94a3b8;
+            --gray-light: #1e293b;
+            --card-bg: rgba(15, 23, 42, 0.95);
+            --card-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            --glass-bg: rgba(15, 23, 42, 0.5);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            color: var(--dark);
+            line-height: 1.6;
+            transition: var(--transition);
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .dark-mode body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        }
+
+        /* Header & Navigation */
+        header {
+            width: 100%;
+            max-width: 1200px;
+            margin-bottom: 24px;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 800;
+            font-size: 1.8rem;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 12px rgba(14, 165, 164, 0.3);
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.2;
+        }
+
+        .logo-main {
+            font-size: 1.8rem;
+        }
+
+        .logo-sub {
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--gray);
+            letter-spacing: 2px;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            font-size: 1.3rem;
+            color: var(--dark);
+            cursor: pointer;
+            transition: var(--transition);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--card-bg);
+            box-shadow: var(--card-shadow);
+        }
+
+        .theme-toggle:hover {
+            color: var(--primary);
+            transform: rotate(15deg);
+        }
+
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: var(--card-bg);
+            color: var(--dark);
+            border: none;
+            border-radius: 8px;
+            font-weight: 500;
+            text-decoration: none;
+            margin-bottom: 20px;
+            transition: var(--transition);
+            box-shadow: var(--card-shadow);
+            backdrop-filter: blur(10px);
+        }
+
+        .back-button:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .container {
+            max-width: 900px;
+            width: 100%;
+        }
+
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 32px;
+            margin-bottom: 32px;
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--primary-light));
+        }
+
+        .tool-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .tool-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            color: white;
+            font-size: 1.8rem;
+            box-shadow: 0 8px 20px rgba(14, 165, 164, 0.3);
+        }
+
+        .tool-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .free-badge {
+            background: linear-gradient(90deg, var(--primary-light), var(--primary));
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-left: 10px;
+        }
+
+        .tool-description {
+            color: var(--gray);
+            margin-bottom: 24px;
+            font-size: 16px;
+        }
+
+        .notepad-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .document-name {
+            font-weight: 600;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .document-input {
+            border: 1px solid var(--gray-light);
+            border-radius: 6px;
+            padding: 8px 12px;
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--dark);
+            width: 200px;
+            background: var(--card-bg);
+            transition: var(--transition);
+        }
+
+        .document-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(14, 165, 164, 0.2);
+        }
+
+        .notepad-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .notepad-toolbar {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+            padding: 12px;
+            background: var(--glass-bg);
+            border-radius: 8px;
+            backdrop-filter: blur(10px);
+        }
+
+        .toolbar-button {
+            background: var(--card-bg);
+            color: var(--dark);
+            border: 1px solid var(--gray-light);
+            border-radius: 6px;
+            padding: 8px 12px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .toolbar-button:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .toolbar-button.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .font-select {
+            padding: 8px 12px;
+            border: 1px solid var(--gray-light);
+            border-radius: 6px;
+            background: var(--card-bg);
+            font-size: 14px;
+            color: var(--dark);
+        }
+
+        .font-option-inter {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .font-option-mono {
+            font-family: 'Roboto Mono', monospace;
+        }
+
+        .font-option-comic {
+            font-family: 'Comic Neue', cursive;
+        }
+
+        .font-option-serif {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .notepad-content {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        #notepad-textarea {
+            width: 100%;
+            min-height: 400px;
+            padding: 20px;
+            border: 1px solid var(--gray-light);
+            border-radius: 8px;
+            font-size: 16px;
+            line-height: 1.6;
+            resize: vertical;
+            font-family: 'Poppins', sans-serif;
+            background: var(--card-bg);
+            color: var(--dark);
+            transition: var(--transition);
+        }
+
+        #notepad-textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(14, 165, 164, 0.2);
+        }
+
+        .word-count {
+            position: absolute;
+            bottom: 12px;
+            right: 12px;
+            background-color: rgba(255, 255, 255, 0.8);
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 14px;
+            color: var(--gray);
+        }
+
+        .dark-mode .word-count {
+            background-color: rgba(15, 23, 42, 0.8);
+        }
+
+        .notepad-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .button-primary {
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 10px 20px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 5px 15px rgba(14, 165, 164, 0.3);
+        }
+
+        .button-primary:hover {
+            background: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(14, 165, 164, 0.4);
+        }
+
+        .button-secondary {
+            background: var(--card-bg);
+            color: var(--dark);
+            border: 1px solid var(--gray-light);
+            border-radius: 8px;
+            padding: 10px 20px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .button-secondary:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .status-message {
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 14px;
+            margin-top: 12px;
+            display: none;
+        }
+
+        .status-success {
+            background-color: #f0fdf4;
+            color: #166534;
+            border: 1px solid #bbf7d0;
+        }
+
+        .dark-mode .status-success {
+            background-color: rgba(21, 128, 61, 0.2);
+            color: #86efac;
+            border: 1px solid #15803d;
+        }
+
+        .status-error {
+            background-color: #fef2f2;
+            color: #dc2626;
+            border: 1px solid #fecaca;
+        }
+
+        .dark-mode .status-error {
+            background-color: rgba(185, 28, 28, 0.2);
+            color: #fca5a5;
+            border: 1px solid #b91c1c;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            color: var(--gray);
+            font-size: 14px;
+            margin-top: 20px;
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        @media (max-width: 768px) {
+            .notepad-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .notepad-footer {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .action-buttons {
+                width: 100%;
+                justify-content: space-between;
+            }
+            
+            .document-input {
+                width: 100%;
+            }
+            
+            .tool-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .tool-icon {
+                margin-bottom: 15px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .card {
+                padding: 20px;
+            }
+            
+            .notepad-toolbar {
+                justify-content: center;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+                width: 100%;
+            }
+            
+            .button-primary, .button-secondary {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-bolt"></i>
+                </div>
+                <div class="logo-text">
+                    <span class="logo-main">NFNG PowerTool</span>
+                    <span class="logo-sub">NEW FOR NEW GEN</span>
+                </div>
+            </a>
+            
+            <div class="nav-actions">
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-sun"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <a href="index.html" class="back-button">
+            <i class="fas fa-arrow-left"></i> Back to All Tools
+        </a>
+        
+        <div class="card">
+            <div class="tool-header">
+                <div class="tool-icon">
+                    <i class="fas fa-sticky-note"></i>
+                </div>
+                <h1 class="tool-title">Notepad <span class="free-badge">FREE</span></h1>
+            </div>
+            <p class="tool-description">A simple text editor for your notes. Create, edit, and save your documents with formatting options.</p>
+            
+            <div class="notepad-header">
+                <div class="document-name">
+                    <span>Document:</span>
+                    <input type="text" class="document-input" id="document-name" value="Untitled.txt" placeholder="Document name">
+                </div>
+                
+                <div class="notepad-actions">
+                    <select class="font-select" id="font-select">
+                        <option value="inter" class="font-option-inter">Poppins</option>
+                        <option value="mono" class="font-option-mono">Roboto Mono</option>
+                        <option value="comic" class="font-option-comic">Comic Neue</option>
+                        <option value="serif" class="font-option-serif">Playfair Display</option>
+                    </select>
+                    
+                    <button class="toolbar-button" id="toggle-bold" title="Bold">
+                        <i class="fas fa-bold"></i>
+                    </button>
+                    <button class="toolbar-button" id="toggle-italic" title="Italic">
+                        <i class="fas fa-italic"></i>
+                    </button>
+                    <button class="toolbar-button" id="toggle-underline" title="Underline">
+                        <i class="fas fa-underline"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="notepad-toolbar">
+                <button class="toolbar-button" id="new-document" title="New Document">
+                    <i class="fas fa-file"></i> New
+                </button>
+                <button class="toolbar-button" id="save-document" title="Save Document">
+                    <i class="fas fa-save"></i> Save
+                </button>
+                <button class="toolbar-button" id="print-document" title="Print Document">
+                    <i class="fas fa-print"></i> Print
+                </button>
+            </div>
+            
+            <div class="notepad-content">
+                <div id="notepad-textarea" contenteditable="true"></div>
+                <div class="word-count" id="word-count">0 words, 0 characters</div>
+            </div>
+            
+            <div class="status-message" id="status-message"></div>
+            
+            <div class="notepad-footer">
+                <div class="document-info">
+                    Last saved: <span id="last-saved">Never</span>
+                </div>
+                
+                <div class="action-buttons">
+                    <button class="button-primary" id="download-button">
+                        <i class="fas fa-download"></i> Download
+                    </button>
+                    <button class="button-secondary" id="clear-button">
+                        <i class="fas fa-trash"></i> Clear
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>NFNG PowerTool © 2025 | New For New Generation</p>
+        </footer>
+    </div>
+
+    <script>
+        // DOM elements
+        const notepadTextarea = document.getElementById('notepad-textarea');
+        const documentNameInput = document.getElementById('document-name');
+        const wordCountElement = document.getElementById('word-count');
+        const lastSavedElement = document.getElementById('last-saved');
+        const statusMessage = document.getElementById('status-message');
+        const downloadButton = document.getElementById('download-button');
+        const clearButton = document.getElementById('clear-button');
+        const saveButton = document.getElementById('save-document');
+        const newButton = document.getElementById('new-document');
+        const printButton = document.getElementById('print-document');
+        const boldButton = document.getElementById('toggle-bold');
+        const italicButton = document.getElementById('toggle-italic');
+        const underlineButton = document.getElementById('toggle-underline');
+        const fontSelect = document.getElementById('font-select');
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = themeToggle.querySelector('i');
+        
+        // Theme Toggle
+        // Set light mode as default
+        document.body.classList.remove('dark-mode');
+        themeIcon.classList.remove('fa-moon');
+        themeIcon.classList.add('fa-sun');
+        localStorage.setItem('theme', 'light');
+        
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            
+            if (document.body.classList.contains('dark-mode')) {
+                themeIcon.classList.remove('fa-sun');
+                themeIcon.classList.add('fa-moon');
+                localStorage.setItem('theme', 'dark');
+            } else {
+                themeIcon.classList.remove('fa-moon');
+                themeIcon.classList.add('fa-sun');
+                localStorage.setItem('theme', 'light');
+            }
+        });
+        
+        // Initialize the notepad
+        function initNotepad() {
+            // Load saved content if available
+            const savedContent = localStorage.getItem('notepadContent');
+            const savedDocumentName = localStorage.getItem('notepadDocumentName');
+            const lastSaved = localStorage.getItem('notepadLastSaved');
+            const savedFont = localStorage.getItem('notepadFont');
+            
+            if (savedContent) {
+                notepadTextarea.innerHTML = savedContent;
+            } else {
+                notepadTextarea.innerHTML = '';
+            }
+            
+            if (savedDocumentName) {
+                documentNameInput.value = savedDocumentName;
+            }
+            
+            if (lastSaved) {
+                lastSavedElement.textContent = new Date(parseInt(lastSaved)).toLocaleString();
+            }
+            
+            if (savedFont) {
+                fontSelect.value = savedFont;
+                updateFont();
+            }
+            
+            // Update word count
+            updateWordCount();
+            
+            // Event listeners
+            notepadTextarea.addEventListener('input', function() {
+                updateWordCount();
+                autoSave();
+            });
+            
+            documentNameInput.addEventListener('change', autoSave);
+            
+            downloadButton.addEventListener('click', downloadDocument);
+            clearButton.addEventListener('click', clearDocument);
+            saveButton.addEventListener('click', saveDocument);
+            newButton.addEventListener('click', newDocument);
+            printButton.addEventListener('click', printDocument);
+            fontSelect.addEventListener('change', updateFont);
+            
+            // Formatting buttons
+            boldButton.addEventListener('click', function() {
+                document.execCommand('bold', false, null);
+                this.classList.toggle('active');
+                updateWordCount();
+                autoSave();
+            });
+            
+            italicButton.addEventListener('click', function() {
+                document.execCommand('italic', false, null);
+                this.classList.toggle('active');
+                updateWordCount();
+                autoSave();
+            });
+            
+            underlineButton.addEventListener('click', function() {
+                document.execCommand('underline', false, null);
+                this.classList.toggle('active');
+                updateWordCount();
+                autoSave();
+            });
+        }
+        
+        // Update font family
+        function updateFont() {
+            const font = fontSelect.value;
+            let fontFamily;
+            
+            switch(font) {
+                case 'inter':
+                    fontFamily = "'Poppins', sans-serif";
+                    break;
+                case 'mono':
+                    fontFamily = "'Roboto Mono', monospace";
+                    break;
+                case 'comic':
+                    fontFamily = "'Comic Neue', cursive";
+                    break;
+                case 'serif':
+                    fontFamily = "'Playfair Display', serif";
+                    break;
+                default:
+                    fontFamily = "'Poppins', sans-serif";
+            }
+            
+            notepadTextarea.style.fontFamily = fontFamily;
+            localStorage.setItem('notepadFont', font);
+            autoSave();
+        }
+        
+        // Update word count
+        function updateWordCount() {
+            const text = notepadTextarea.innerText || notepadTextarea.textContent;
+            const wordCount = text.trim() ? text.trim().split(/\s+/).length : 0;
+            const charCount = text.length;
+            
+            wordCountElement.textContent = `${wordCount} word${wordCount !== 1 ? 's' : ''}, ${charCount} character${charCount !== 1 ? 's' : ''}`;
+        }
+        
+        // Auto-save document
+        function autoSave() {
+            localStorage.setItem('notepadContent', notepadTextarea.innerHTML);
+            localStorage.setItem('notepadDocumentName', documentNameInput.value);
+            localStorage.setItem('notepadLastSaved', Date.now().toString());
+            
+            lastSavedElement.textContent = new Date().toLocaleString();
+        }
+        
+        // Save document
+        function saveDocument() {
+            autoSave();
+            showStatus('Document saved successfully', 'success');
+        }
+        
+        // New document
+        function newDocument() {
+            if (confirm('Create a new document? Current content will be lost.')) {
+                notepadTextarea.innerHTML = '';
+                documentNameInput.value = 'Untitled.txt';
+                updateWordCount();
+                autoSave();
+                showStatus('New document created', 'success');
+                
+                // Reset formatting buttons
+                boldButton.classList.remove('active');
+                italicButton.classList.remove('active');
+                underlineButton.classList.remove('active');
+            }
+        }
+        
+        // Clear document
+        function clearDocument() {
+            if (confirm('Clear the entire document?')) {
+                notepadTextarea.innerHTML = '';
+                updateWordCount();
+                autoSave();
+                showStatus('Document cleared', 'success');
+                
+                // Reset formatting buttons
+                boldButton.classList.remove('active');
+                italicButton.classList.remove('active');
+                underlineButton.classList.remove('active');
+            }
+        }
+        
+        // Print document
+        function printDocument() {
+            const printContent = notepadTextarea.innerHTML;
+            const printWindow = window.open('', '_blank');
+            
+            printWindow.document.write(`
+                <html>
+                    <head>
+                        <title>Print Document - ${documentNameInput.value}</title>
+                        <style>
+                            body { font-family: Arial, sans-serif; line-height: 1.6; padding: 20px; }
+                            .document-header { text-align: center; margin-bottom: 20px; }
+                            .document-content { white-space: pre-wrap; }
+                        </style>
+                    </head>
+                    <body>
+                        <div class="document-header">
+                            <h1>${documentNameInput.value}</h1>
+                            <p>Printed on ${new Date().toLocaleString()}</p>
+                        </div>
+                        <div class="document-content">${printContent}</div>
+                    </body>
+                </html>
+            `);
+            
+            printWindow.document.close();
+            printWindow.focus();
+            
+            setTimeout(() => {
+                printWindow.print();
+                printWindow.close();
+            }, 250);
+        }
+        
+        // Download document
+        function downloadDocument() {
+            const text = notepadTextarea.innerText || notepadTextarea.textContent;
+            const filename = documentNameInput.value;
+            
+            const element = document.createElement('a');
+            element.setAttribute('href', 'data:text/plain;charset=utf-8,' + encodeURIComponent(text));
+            element.setAttribute('download', filename);
+            
+            element.style.display = 'none';
+            document.body.appendChild(element);
+            
+            element.click();
+            
+            document.body.removeChild(element);
+            
+            showStatus('Document downloaded successfully', 'success');
+        }
+        
+        // Show status message
+        function showStatus(message, type) {
+            statusMessage.textContent = message;
+            statusMessage.className = 'status-message';
+            
+            if (type === 'success') {
+                statusMessage.classList.add('status-success');
+            } else if (type === 'error') {
+                statusMessage.classList.add('status-error');
+            }
+            
+            statusMessage.style.display = 'block';
+            
+            // Hide after 3 seconds
+            setTimeout(() => {
+                statusMessage.style.display = 'none';
+            }, 3000);
+        }
+        
+        // Initialize the notepad
+        initNotepad();
+    </script>
+</body>
+</html>
